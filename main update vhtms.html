@@ -4510,308 +4510,320 @@
 
 
     <!-- ============ BUSINESS DIRECTORY ============ -->
-    <section class="section container" aria-labelledby="dirTitle">
-      <div class="section-head">
-        <div class="section-head-text">
-          <p class="section-kicker">Local services</p>
-          <h2 class="section-title" id="dirTitle">Find a business in Vihiga</h2>
-          <p class="section-sub">Search fictional demo businesses by name, category or location.</p>
-        </div>
+
+    <section class="section container biz-directory" id="bizDirectory" aria-labelledby="bizDirTitle">
+
+  <div class="biz-directory__head">
+    <p class="biz-directory__kicker">Local services</p>
+    <h2 class="biz-directory__title" id="bizDirTitle">Find a business in Vihiga</h2>
+    <p class="biz-directory__sub">Search businesses by name, category, location or keyword.</p>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="biz-search">
+    <svg class="biz-search__icon" aria-hidden="true"><use href="#i-search" /></svg>
+    <label class="sr-only" for="bizDirectorySearch">Search businesses</label>
+    <input class="biz-search__input" id="bizDirectorySearch" type="search"
+           placeholder="Search businesses…" autocomplete="off" spellcheck="false">
+    <button class="biz-search__clear" id="bizDirectoryClear" type="button" hidden aria-label="Clear search">✕</button>
+  </div>
+
+  <!-- TABS — only "All" for now. To add a category tab later, copy the
+       button and set data-biz-filter="boutiques" etc. -->
+  <div class="biz-tabs" role="tablist" aria-label="Business categories">
+    <button class="biz-tab is-active" role="tab" aria-selected="true"
+            id="bizTabAll" data-biz-filter="all" type="button">All</button>
+  </div>
+
+  <!-- GRID -->
+  <div class="biz-grid" id="bizDirectoryGrid">
+
+    <!-- ============ BOUTIQUES ============ -->
+    <article class="biz-card"
+             data-biz-id="bella-boutique"
+             data-biz-category="Boutiques"
+             data-biz-search="bella boutique boutiques mbale ladies clothes dresses kitenge fashion shoes bags">
+      <div class="biz-card__head">
+        <span class="biz-card__avatar">
+          <span class="biz-card__initials" aria-hidden="true">BB</span>
+          <img class="biz-card__logo" src="assets/businesses/bella-boutique.jpg"
+               alt="Bella Boutique logo" width="56" height="56" loading="lazy" decoding="async">
+        </span>
+        <h3 class="biz-card__name">Bella Boutique</h3>
       </div>
+      <p class="biz-card__meta">
+        <span class="biz-card__cat">Boutiques</span>
+        <span class="biz-card__dot" aria-hidden="true"></span>
+        <span class="biz-card__loc">Mbale</span>
+      </p>
+      <a class="biz-card__wa"
+         href="https://wa.me/254700000001?text=Hello%20Bella%20Boutique%2C%20I%20found%20you%20on%20Vihiga%20Times."
+         target="_blank" rel="noopener noreferrer">
+        <svg class="biz-card__wa-icon" aria-hidden="true"><use href="#i-wa" /></svg>
+        <span>WhatsApp</span>
+      </a>
+    </article>
 
-      <div class="search-box" style="margin-bottom:14px">
-        <svg>
-          <use href="#i-search" />
-        </svg>
-        <label class="sr-only" for="bizSearch">Search businesses</label>
-        <input id="bizSearch" type="search" placeholder="Search businesses..." autocomplete="off">
+    <article class="biz-card"
+             data-biz-id="style-hub-vihiga"
+             data-biz-category="Boutiques"
+             data-biz-search="style hub vihiga boutiques luanda shoes bags accessories ladies wear mitumba fashion">
+      <div class="biz-card__head">
+        <span class="biz-card__avatar">
+          <span class="biz-card__initials" aria-hidden="true">SHV</span>
+          <img class="biz-card__logo" src="assets/businesses/style-hub-vihiga.jpg"
+               alt="Style Hub Vihiga logo" width="56" height="56" loading="lazy" decoding="async">
+        </span>
+        <h3 class="biz-card__name">Style Hub Vihiga</h3>
       </div>
+      <p class="biz-card__meta">
+        <span class="biz-card__cat">Boutiques</span>
+        <span class="biz-card__dot" aria-hidden="true"></span>
+        <span class="biz-card__loc">Luanda</span>
+      </p>
+      <a class="biz-card__wa"
+         href="https://wa.me/254700000002?text=Hello%20Style%20Hub%20Vihiga%2C%20I%20found%20you%20on%20Vihiga%20Times."
+         target="_blank" rel="noopener noreferrer">
+        <svg class="biz-card__wa-icon" aria-hidden="true"><use href="#i-wa" /></svg>
+        <span>WhatsApp</span>
+      </a>
+    </article>
 
-      <div class="chips" id="bizChips" role="tablist" aria-label="Business categories">
-        <button class="chip active" role="tab" aria-selected="true" data-biz="All">All</button>
-        <button class="chip" role="tab" aria-selected="false" data-biz="Restaurants">Restaurants</button>
-        <button class="chip" role="tab" aria-selected="false" data-biz="Hotels">Hotels</button>
-        <button class="chip" role="tab" aria-selected="false" data-biz="Hardware">Hardware</button>
-        <button class="chip" role="tab" aria-selected="false" data-biz="Salons">Salons</button>
-        <button class="chip" role="tab" aria-selected="false" data-biz="Electronics">Electronics</button>
-        <button class="chip" role="tab" aria-selected="false" data-biz="Mechanics">Mechanics</button>
-        <button class="chip" role="tab" aria-selected="false" data-biz="Shops">Shops</button>
-        <button class="chip" role="tab" aria-selected="false" data-biz="Professionals">Professionals</button>
-        <button class="chip" role="tab" aria-selected="false" data-biz="Farms">Farms</button>
-        <button class="chip" role="tab" aria-selected="false" data-biz="Services">Services</button>
+    <!-- ============ WELDERS & FABRICATORS ============ -->
+    <article class="biz-card"
+             data-biz-id="jolu-welding"
+             data-biz-category="Welders &amp; Fabricators"
+             data-biz-search="jolu welding fabricators chavakali gates grills metal doors burglar bars fabrication">
+      <div class="biz-card__head">
+        <span class="biz-card__avatar">
+          <span class="biz-card__initials" aria-hidden="true">JW</span>
+          <img class="biz-card__logo" src="assets/businesses/jolu-welding.jpg"
+               alt="Jolu Welding and Fabricators logo" width="56" height="56" loading="lazy" decoding="async">
+        </span>
+        <h3 class="biz-card__name">Jolu Welding &amp; Fabricators</h3>
       </div>
+      <p class="biz-card__meta">
+        <span class="biz-card__cat">Welders &amp; Fabricators</span>
+        <span class="biz-card__dot" aria-hidden="true"></span>
+        <span class="biz-card__loc">Chavakali</span>
+      </p>
+      <a class="biz-card__wa"
+         href="https://wa.me/254700000003?text=Hello%20Jolu%20Welding%2C%20I%20found%20you%20on%20Vihiga%20Times."
+         target="_blank" rel="noopener noreferrer">
+        <svg class="biz-card__wa-icon" aria-hidden="true"><use href="#i-wa" /></svg>
+        <span>WhatsApp</span>
+      </a>
+    </article>
 
-      <div class="biz-grid" id="bizGrid" style="margin-top:16px">
-
-        <article class="biz-card" data-biz-cat="Hardware"
-          data-biz-search="Example Business Vihiga Hardware Vihiga Town fictional hardware and agro-dealer serving local farmers and builders">
-          <div class="biz-main">
-            <div class="biz-head"><span class="biz-logo">EB</span>
-              <div style="min-width:0">
-                <h3 class="clamp-2">Example Business Vihiga</h3>
-                <div class="meta"><span>Hardware</span><span class="dot"></span><span class="clamp-1">Vihiga Town</span>
-                </div>
-              </div>
-            </div>
-            <p class="card-desc clamp-2">Fictional hardware and agro-dealer serving local farmers and builders.</p>
-            <div class="meta"><svg>
-                <use href="#i-phone" />
-              </svg><span class="clamp-1">+254 700 000 001</span></div>
-          </div>
-          <div class="biz-actions">
-            <a class="btn btn-wa btn-sm"
-              href="https://wa.me/254769882553?text=Hello%20Example%20Business%20Vihiga%2C%20I%20found%20you%20on%20Vihiga%20Times."
-              target="_blank" rel="noopener noreferrer"><svg>
-                <use href="#i-wa" />
-              </svg> WhatsApp</a>
-            <button class="btn btn-ghost btn-sm" data-modal="business" data-category="Hardware"
-              data-location="Vihiga Town" data-phone="+254 700 000 001">View profile</button>
-          </div>
-        </article>
-
-        <article class="biz-card" data-biz-cat="Farms"
-          data-biz-search="Sample Farmers Association Farms Sabatia fictional farmer cooperative offering inputs training and aggregation">
-          <div class="biz-main">
-            <div class="biz-head"><span class="biz-logo">SF</span>
-              <div style="min-width:0">
-                <h3 class="clamp-2">Sample Farmers Association</h3>
-                <div class="meta"><span>Farms</span><span class="dot"></span><span class="clamp-1">Sabatia</span></div>
-              </div>
-            </div>
-            <p class="card-desc clamp-2">Fictional farmer cooperative offering inputs, training and aggregation.</p>
-            <div class="meta"><svg>
-                <use href="#i-phone" />
-              </svg><span class="clamp-1">+254 700 000 002</span></div>
-          </div>
-          <div class="biz-actions">
-            <a class="btn btn-wa btn-sm"
-              href="https://wa.me/254769882553?text=Hello%20Sample%20Farmers%20Association%2C%20I%20found%20you%20on%20Vihiga%20Times."
-              target="_blank" rel="noopener noreferrer"><svg>
-                <use href="#i-wa" />
-              </svg> WhatsApp</a>
-            <button class="btn btn-ghost btn-sm" data-modal="business" data-category="Farms" data-location="Sabatia"
-              data-phone="+254 700 000 002">View profile</button>
-          </div>
-        </article>
-
-        <article class="biz-card" data-biz-cat="Restaurants"
-          data-biz-search="Vihiga Youth Forum Cafe Restaurants Mbale fictional cafe run by youth group local dishes snacks">
-          <div class="biz-main">
-            <div class="biz-head"><span class="biz-logo">VY</span>
-              <div style="min-width:0">
-                <h3 class="clamp-2">Vihiga Youth Forum Cafe</h3>
-                <div class="meta"><span>Restaurants</span><span class="dot"></span><span class="clamp-1">Mbale</span>
-                </div>
-              </div>
-            </div>
-            <p class="card-desc clamp-2">Fictional cafe run by a youth group, offering local dishes and snacks.</p>
-            <div class="meta"><svg>
-                <use href="#i-phone" />
-              </svg><span class="clamp-1">+254 700 000 003</span></div>
-          </div>
-          <div class="biz-actions">
-            <a class="btn btn-wa btn-sm"
-              href="https://wa.me/254769882553?text=Hello%20Vihiga%20Youth%20Forum%20Cafe%2C%20I%20found%20you%20on%20Vihiga%20Times."
-              target="_blank" rel="noopener noreferrer"><svg>
-                <use href="#i-wa" />
-              </svg> WhatsApp</a>
-            <button class="btn btn-ghost btn-sm" data-modal="business" data-category="Restaurants" data-location="Mbale"
-              data-phone="+254 700 000 003">View profile</button>
-          </div>
-        </article>
-
-        <article class="biz-card" data-biz-cat="Electronics"
-          data-biz-search="Demo Electronics Hub Electronics Luanda fictional electronics shop selling phones accessories solar kits">
-          <div class="biz-main">
-            <div class="biz-head"><span class="biz-logo">DE</span>
-              <div style="min-width:0">
-                <h3 class="clamp-2">Demo Electronics Hub</h3>
-                <div class="meta"><span>Electronics</span><span class="dot"></span><span class="clamp-1">Luanda</span>
-                </div>
-              </div>
-            </div>
-            <p class="card-desc clamp-2">Fictional electronics shop selling phones, accessories and solar kits.</p>
-            <div class="meta"><svg>
-                <use href="#i-phone" />
-              </svg><span class="clamp-1">+254 700 000 004</span></div>
-          </div>
-          <div class="biz-actions">
-            <a class="btn btn-wa btn-sm"
-              href="https://wa.me/254769882553?text=Hello%20Demo%20Electronics%20Hub%2C%20I%20found%20you%20on%20Vihiga%20Times."
-              target="_blank" rel="noopener noreferrer"><svg>
-                <use href="#i-wa" />
-              </svg> WhatsApp</a>
-            <button class="btn btn-ghost btn-sm" data-modal="business" data-category="Electronics"
-              data-location="Luanda" data-phone="+254 700 000 004">View profile</button>
-          </div>
-        </article>
-
-        <article class="biz-card biz-extra" hidden data-biz-cat="Mechanics"
-          data-biz-search="Placeholder Motor Garage Mechanics Hamisi fictional garage motorcycle small vehicle repairs">
-          <div class="biz-main">
-            <div class="biz-head"><span class="biz-logo">PM</span>
-              <div style="min-width:0">
-                <h3 class="clamp-2">Placeholder Motor Garage</h3>
-                <div class="meta"><span>Mechanics</span><span class="dot"></span><span class="clamp-1">Hamisi</span>
-                </div>
-              </div>
-            </div>
-            <p class="card-desc clamp-2">Fictional garage offering motorcycle and small vehicle repairs.</p>
-            <div class="meta"><svg>
-                <use href="#i-phone" />
-              </svg><span class="clamp-1">+254 700 000 005</span></div>
-          </div>
-          <div class="biz-actions">
-            <a class="btn btn-wa btn-sm"
-              href="https://wa.me/254769882553?text=Hello%20Placeholder%20Motor%20Garage%2C%20I%20found%20you%20on%20Vihiga%20Times."
-              target="_blank" rel="noopener noreferrer"><svg>
-                <use href="#i-wa" />
-              </svg> WhatsApp</a>
-            <button class="btn btn-ghost btn-sm" data-modal="business" data-category="Mechanics" data-location="Hamisi"
-              data-phone="+254 700 000 005">View profile</button>
-          </div>
-        </article>
-
-        <article class="biz-card biz-extra" hidden data-biz-cat="Salons"
-          data-biz-search="Chavakali Beauty Studio Salons Chavakali fictional salon hair styling braiding beauty">
-          <div class="biz-main">
-            <div class="biz-head"><span class="biz-logo">CB</span>
-              <div style="min-width:0">
-                <h3 class="clamp-2">Chavakali Beauty Studio</h3>
-                <div class="meta"><span>Salons</span><span class="dot"></span><span class="clamp-1">Chavakali</span>
-                </div>
-              </div>
-            </div>
-            <p class="card-desc clamp-2">Fictional salon offering hair styling, braiding and beauty services.</p>
-            <div class="meta"><svg>
-                <use href="#i-phone" />
-              </svg><span class="clamp-1">+254 700 000 006</span></div>
-          </div>
-          <div class="biz-actions">
-            <a class="btn btn-wa btn-sm"
-              href="https://wa.me/254769882553?text=Hello%20Chavakali%20Beauty%20Studio%2C%20I%20found%20you%20on%20Vihiga%20Times."
-              target="_blank" rel="noopener noreferrer"><svg>
-                <use href="#i-wa" />
-              </svg> WhatsApp</a>
-            <button class="btn btn-ghost btn-sm" data-modal="business" data-category="Salons" data-location="Chavakali"
-              data-phone="+254 700 000 006">View profile</button>
-          </div>
-        </article>
-
-        <article class="biz-card biz-extra" hidden data-biz-cat="Hotels"
-          data-biz-search="Emuhaya Guest Lodge Hotels Emuhaya fictional guest lodge rooms travellers conferences">
-          <div class="biz-main">
-            <div class="biz-head"><span class="biz-logo">EG</span>
-              <div style="min-width:0">
-                <h3 class="clamp-2">Emuhaya Guest Lodge</h3>
-                <div class="meta"><span>Hotels</span><span class="dot"></span><span class="clamp-1">Emuhaya</span></div>
-              </div>
-            </div>
-            <p class="card-desc clamp-2">Fictional guest lodge with rooms for travellers and small conferences.</p>
-            <div class="meta"><svg>
-                <use href="#i-phone" />
-              </svg><span class="clamp-1">+254 700 000 007</span></div>
-          </div>
-          <div class="biz-actions">
-            <a class="btn btn-wa btn-sm"
-              href="https://wa.me/254769882553?text=Hello%20Emuhaya%20Guest%20Lodge%2C%20I%20found%20you%20on%20Vihiga%20Times."
-              target="_blank" rel="noopener noreferrer"><svg>
-                <use href="#i-wa" />
-              </svg> WhatsApp</a>
-            <button class="btn btn-ghost btn-sm" data-modal="business" data-category="Hotels" data-location="Emuhaya"
-              data-phone="+254 700 000 007">View profile</button>
-          </div>
-        </article>
-
-        <article class="biz-card biz-extra" hidden data-biz-cat="Shops"
-          data-biz-search="Gisambai General Shop Shops Gisambai fictional general shop household goods farm supplies">
-          <div class="biz-main">
-            <div class="biz-head"><span class="biz-logo">GG</span>
-              <div style="min-width:0">
-                <h3 class="clamp-2">Gisambai General Shop</h3>
-                <div class="meta"><span>Shops</span><span class="dot"></span><span class="clamp-1">Gisambai</span></div>
-              </div>
-            </div>
-            <p class="card-desc clamp-2">Fictional general shop stocking household goods and farm supplies.</p>
-            <div class="meta"><svg>
-                <use href="#i-phone" />
-              </svg><span class="clamp-1">+254 700 000 008</span></div>
-          </div>
-          <div class="biz-actions">
-            <a class="btn btn-wa btn-sm"
-              href="https://wa.me/254769882553?text=Hello%20Gisambai%20General%20Shop%2C%20I%20found%20you%20on%20Vihiga%20Times."
-              target="_blank" rel="noopener noreferrer"><svg>
-                <use href="#i-wa" />
-              </svg> WhatsApp</a>
-            <button class="btn btn-ghost btn-sm" data-modal="business" data-category="Shops" data-location="Gisambai"
-              data-phone="+254 700 000 008">View profile</button>
-          </div>
-        </article>
-
-        <article class="biz-card biz-extra" hidden data-biz-cat="Professionals"
-          data-biz-search="Wodanga Legal Services Professionals Wodanga fictional legal documentation">
-          <div class="biz-main">
-            <div class="biz-head"><span class="biz-logo">WL</span>
-              <div style="min-width:0">
-                <h3 class="clamp-2">Wodanga Legal Services</h3>
-                <div class="meta"><span>Professionals</span><span class="dot"></span><span
-                    class="clamp-1">Wodanga</span></div>
-              </div>
-            </div>
-            <p class="card-desc clamp-2">Fictional professional office offering basic legal and documentation help.</p>
-            <div class="meta"><svg>
-                <use href="#i-phone" />
-              </svg><span class="clamp-1">+254 700 000 009</span></div>
-          </div>
-          <div class="biz-actions">
-            <a class="btn btn-wa btn-sm"
-              href="https://wa.me/254769882553?text=Hello%20Wodanga%20Legal%20Services%2C%20I%20found%20you%20on%20Vihiga%20Times."
-              target="_blank" rel="noopener noreferrer"><svg>
-                <use href="#i-wa" />
-              </svg> WhatsApp</a>
-            <button class="btn btn-ghost btn-sm" data-modal="business" data-category="Professionals"
-              data-location="Wodanga" data-phone="+254 700 000 009">View profile</button>
-          </div>
-        </article>
-
-        <article class="biz-card biz-extra" hidden data-biz-cat="Services"
-          data-biz-search="Shiru Transport Services Services Shiru fictional local transport delivery goods parcels">
-          <div class="biz-main">
-            <div class="biz-head"><span class="biz-logo">ST</span>
-              <div style="min-width:0">
-                <h3 class="clamp-2">Shiru Transport Services</h3>
-                <div class="meta"><span>Services</span><span class="dot"></span><span class="clamp-1">Shiru</span></div>
-              </div>
-            </div>
-            <p class="card-desc clamp-2">Fictional local transport and delivery service for goods and parcels.</p>
-            <div class="meta"><svg>
-                <use href="#i-phone" />
-              </svg><span class="clamp-1">+254 700 000 010</span></div>
-          </div>
-          <div class="biz-actions">
-            <a class="btn btn-wa btn-sm"
-              href="https://wa.me/254769882553?text=Hello%20Shiru%20Transport%20Services%2C%20I%20found%20you%20on%20Vihiga%20Times."
-              target="_blank" rel="noopener noreferrer"><svg>
-                <use href="#i-wa" />
-              </svg> WhatsApp</a>
-            <button class="btn btn-ghost btn-sm" data-modal="business" data-category="Services" data-location="Shiru"
-              data-phone="+254 700 000 010">View profile</button>
-          </div>
-        </article>
-
+    <article class="biz-card"
+             data-biz-id="vihiga-metal-works"
+             data-biz-category="Welders &amp; Fabricators"
+             data-biz-search="vihiga metal works fabricators mbale windows tanks welding grills steel">
+      <div class="biz-card__head">
+        <span class="biz-card__avatar">
+          <span class="biz-card__initials" aria-hidden="true">VM</span>
+          <img class="biz-card__logo" src="assets/businesses/vihiga-metal-works.jpg"
+               alt="Vihiga Metal Works logo" width="56" height="56" loading="lazy" decoding="async">
+        </span>
+        <h3 class="biz-card__name">Vihiga Metal Works</h3>
       </div>
-      <p class="small muted" id="bizEmpty" style="display:none;margin-top:16px">No businesses match your search. Try
-        another term.</p>
+      <p class="biz-card__meta">
+        <span class="biz-card__cat">Welders &amp; Fabricators</span>
+        <span class="biz-card__dot" aria-hidden="true"></span>
+        <span class="biz-card__loc">Mbale</span>
+      </p>
+      <a class="biz-card__wa"
+         href="https://wa.me/254700000004?text=Hello%20Vihiga%20Metal%20Works%2C%20I%20found%20you%20on%20Vihiga%20Times."
+         target="_blank" rel="noopener noreferrer">
+        <svg class="biz-card__wa-icon" aria-hidden="true"><use href="#i-wa" /></svg>
+        <span>WhatsApp</span>
+      </a>
+    </article>
 
-      <div style="display:flex;justify-content:center;margin-top:18px">
-        <button class="btn btn-ghost" id="bizToggle">
-          <span id="bizToggleText">View more</span>
-          <svg id="bizToggleIcon" style="transition:transform .25s">
-            <use href="#i-chev" />
-          </svg>
-        </button>
+    <!-- ============ FURNITURE ============ -->
+    <article class="biz-card" hidden
+             data-biz-id="mudavadi-furniture"
+             data-biz-category="Furniture"
+             data-biz-search="mudavadi furniture mart mbale sofas beds tables cabinets carpentry wardrobes">
+      <div class="biz-card__head">
+        <span class="biz-card__avatar">
+          <span class="biz-card__initials" aria-hidden="true">MF</span>
+          <img class="biz-card__logo" src="assets/businesses/mudavadi-furniture.jpg"
+               alt="Mudavadi Furniture Mart logo" width="56" height="56" loading="lazy" decoding="async">
+        </span>
+        <h3 class="biz-card__name">Mudavadi Furniture Mart</h3>
       </div>
-    </section>
+      <p class="biz-card__meta">
+        <span class="biz-card__cat">Furniture</span>
+        <span class="biz-card__dot" aria-hidden="true"></span>
+        <span class="biz-card__loc">Mbale</span>
+      </p>
+      <a class="biz-card__wa"
+         href="https://wa.me/254700000005?text=Hello%20Mudavadi%20Furniture%20Mart%2C%20I%20found%20you%20on%20Vihiga%20Times."
+         target="_blank" rel="noopener noreferrer">
+        <svg class="biz-card__wa-icon" aria-hidden="true"><use href="#i-wa" /></svg>
+        <span>WhatsApp</span>
+      </a>
+    </article>
+
+    <article class="biz-card" hidden
+             data-biz-id="sereni-furniture"
+             data-biz-category="Furniture"
+             data-biz-search="sereni furniture interiors luanda office chairs desks wardrobes beds sofas">
+      <div class="biz-card__head">
+        <span class="biz-card__avatar">
+          <span class="biz-card__initials" aria-hidden="true">SF</span>
+          <img class="biz-card__logo" src="assets/businesses/sereni-furniture.jpg"
+               alt="Sereni Furniture and Interiors logo" width="56" height="56" loading="lazy" decoding="async">
+        </span>
+        <h3 class="biz-card__name">Sereni Furniture &amp; Interiors</h3>
+      </div>
+      <p class="biz-card__meta">
+        <span class="biz-card__cat">Furniture</span>
+        <span class="biz-card__dot" aria-hidden="true"></span>
+        <span class="biz-card__loc">Luanda</span>
+      </p>
+      <a class="biz-card__wa"
+         href="https://wa.me/254700000006?text=Hello%20Sereni%20Furniture%2C%20I%20found%20you%20on%20Vihiga%20Times."
+         target="_blank" rel="noopener noreferrer">
+        <svg class="biz-card__wa-icon" aria-hidden="true"><use href="#i-wa" /></svg>
+        <span>WhatsApp</span>
+      </a>
+    </article>
+
+    <!-- ============ AGROVETS ============ -->
+    <article class="biz-card" hidden
+             data-biz-id="kilimo-agrovet"
+             data-biz-category="Agrovets"
+             data-biz-search="kilimo agrovet supplies chavakali seeds fertilizer pesticides animal feeds veterinary farm inputs">
+      <div class="biz-card__head">
+        <span class="biz-card__avatar">
+          <span class="biz-card__initials" aria-hidden="true">KA</span>
+          <img class="biz-card__logo" src="assets/businesses/kilimo-agrovet.jpg"
+               alt="Kilimo Agrovet Supplies logo" width="56" height="56" loading="lazy" decoding="async">
+        </span>
+        <h3 class="biz-card__name">Kilimo Agrovet Supplies</h3>
+      </div>
+      <p class="biz-card__meta">
+        <span class="biz-card__cat">Agrovets</span>
+        <span class="biz-card__dot" aria-hidden="true"></span>
+        <span class="biz-card__loc">Chavakali</span>
+      </p>
+      <a class="biz-card__wa"
+         href="https://wa.me/254700000007?text=Hello%20Kilimo%20Agrovet%2C%20I%20found%20you%20on%20Vihiga%20Times."
+         target="_blank" rel="noopener noreferrer">
+        <svg class="biz-card__wa-icon" aria-hidden="true"><use href="#i-wa" /></svg>
+        <span>WhatsApp</span>
+      </a>
+    </article>
+
+    <article class="biz-card" hidden
+             data-biz-id="green-valley-agrovet"
+             data-biz-category="Agrovets"
+             data-biz-search="green valley agrovet serem dairy poultry drugs seeds fertilizer farm inputs">
+      <div class="biz-card__head">
+        <span class="biz-card__avatar">
+          <span class="biz-card__initials" aria-hidden="true">GV</span>
+          <img class="biz-card__logo" src="assets/businesses/green-valley-agrovet.jpg"
+               alt="Green Valley Agrovet logo" width="56" height="56" loading="lazy" decoding="async">
+        </span>
+        <h3 class="biz-card__name">Green Valley Agrovet</h3>
+      </div>
+      <p class="biz-card__meta">
+        <span class="biz-card__cat">Agrovets</span>
+        <span class="biz-card__dot" aria-hidden="true"></span>
+        <span class="biz-card__loc">Serem</span>
+      </p>
+      <a class="biz-card__wa"
+         href="https://wa.me/254700000008?text=Hello%20Green%20Valley%20Agrovet%2C%20I%20found%20you%20on%20Vihiga%20Times."
+         target="_blank" rel="noopener noreferrer">
+        <svg class="biz-card__wa-icon" aria-hidden="true"><use href="#i-wa" /></svg>
+        <span>WhatsApp</span>
+      </a>
+    </article>
+
+    <!-- ============ HARDWARE ============ -->
+    <article class="biz-card" hidden
+             data-biz-id="vihiga-builders-hardware"
+             data-biz-category="Hardware"
+             data-biz-search="vihiga builders hardware mbale cement iron sheets nails paint building materials tools">
+      <div class="biz-card__head">
+        <span class="biz-card__avatar">
+          <span class="biz-card__initials" aria-hidden="true">VB</span>
+          <img class="biz-card__logo" src="assets/businesses/vihiga-builders-hardware.jpg"
+               alt="Vihiga Builders Hardware logo" width="56" height="56" loading="lazy" decoding="async">
+        </span>
+        <h3 class="biz-card__name">Vihiga Builders Hardware</h3>
+      </div>
+      <p class="biz-card__meta">
+        <span class="biz-card__cat">Hardware</span>
+        <span class="biz-card__dot" aria-hidden="true"></span>
+        <span class="biz-card__loc">Mbale</span>
+      </p>
+      <a class="biz-card__wa"
+         href="https://wa.me/254700000009?text=Hello%20Vihiga%20Builders%20Hardware%2C%20I%20found%20you%20on%20Vihiga%20Times."
+         target="_blank" rel="noopener noreferrer">
+        <svg class="biz-card__wa-icon" aria-hidden="true"><use href="#i-wa" /></svg>
+        <span>WhatsApp</span>
+      </a>
+    </article>
+
+    <article class="biz-card" hidden
+             data-biz-id="shaviringa-hardware"
+             data-biz-category="Hardware"
+             data-biz-search="shaviringa hardware hamisi plumbing electrical timber tools cement building materials">
+      <div class="biz-card__head">
+        <span class="biz-card__avatar">
+          <span class="biz-card__initials" aria-hidden="true">SHW</span>
+          <img class="biz-card__logo" src="assets/businesses/shaviringa-hardware.jpg"
+               alt="Shaviringa Hardware logo" width="56" height="56" loading="lazy" decoding="async">
+        </span>
+        <h3 class="biz-card__name">Shaviringa Hardware</h3>
+      </div>
+      <p class="biz-card__meta">
+        <span class="biz-card__cat">Hardware</span>
+        <span class="biz-card__dot" aria-hidden="true"></span>
+        <span class="biz-card__loc">Hamisi</span>
+      </p>
+      <a class="biz-card__wa"
+         href="https://wa.me/254700000010?text=Hello%20Shaviringa%20Hardware%2C%20I%20found%20you%20on%20Vihiga%20Times."
+         target="_blank" rel="noopener noreferrer">
+        <svg class="biz-card__wa-icon" aria-hidden="true"><use href="#i-wa" /></svg>
+        <span>WhatsApp</span>
+      </a>
+    </article>
+
+    <!--
+      ────────────────────────────────────────────────────────────────
+      TO ADD A BUSINESS: copy one <article> block above and change:
+        data-biz-id       → unique id, e.g. "new-shop"
+        data-biz-category → category name
+        data-biz-search   → extra keywords (name, category, location
+                            and title are matched automatically)
+        logo src / alt    → the round picture (fallback = initials)
+        title, category, location, wa.me number + text
+      Set `hidden` on the card only if it should start collapsed.
+      ────────────────────────────────────────────────────────────────
+    -->
+
+  </div>
+
+  <p class="biz-empty" id="bizDirectoryEmpty" role="status" hidden>
+    No businesses match your search.
+  </p>
+
+  <div class="biz-more" id="bizDirectoryMore">
+    <button class="biz-more__btn" id="bizDirectoryToggle" type="button"
+            aria-expanded="false" aria-controls="bizDirectoryGrid">
+      <span id="bizDirectoryToggleText">View more</span>
+      <svg class="biz-more__icon" aria-hidden="true"><use href="#i-chev" /></svg>
+    </button>
+  </div>
+
+</section>
+
+<!-- Pop-up message (aria-live so screen readers announce it) -->
+<div class="biz-toast" id="bizDirectoryToast" role="status" aria-live="polite"></div>
 
     <!-- ============ FEATURED BUSINESS ============ -->
     <section class="section container" aria-labelledby="featuredTitle">
@@ -6389,6 +6401,172 @@
   }
 })();
 </script>
+
+
+
+
+
+
+
+
+
+
+
+<script>
+/* ---------------------------------------------------------------
+   BUSINESS DIRECTORY — behaviour only, no data lives here.
+   Place this script after the markup (or wrap in DOMContentLoaded).
+---------------------------------------------------------------- */
+(function () {
+  'use strict';
+
+  var root = document.getElementById('bizDirectory');
+  if (!root) return;
+
+  var grid      = document.getElementById('bizDirectoryGrid');
+  var searchEl  = document.getElementById('bizDirectorySearch');
+  var clearBtn  = document.getElementById('bizDirectoryClear');
+  var toggleBtn = document.getElementById('bizDirectoryToggle');
+  var toggleTxt = document.getElementById('bizDirectoryToggleText');
+  var moreWrap  = document.getElementById('bizDirectoryMore');
+  var emptyEl   = document.getElementById('bizDirectoryEmpty');
+  var toastEl   = document.getElementById('bizDirectoryToast');
+
+  var COLLAPSED = 4;                    // cards shown when not expanded
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.biz-card'));
+  if (!cards.length) return;
+
+  /* Build the search index ONCE (text is read from the HTML). */
+  var index = cards.map(function (card, i) {
+    var nameEl = card.querySelector('.biz-card__name');
+    var locEl  = card.querySelector('.biz-card__loc');
+    var text = [
+      card.getAttribute('data-biz-search')   || '',
+      card.getAttribute('data-biz-id')       || '',
+      card.getAttribute('data-biz-category') || '',
+      nameEl ? nameEl.textContent : '',
+      locEl  ? locEl.textContent  : ''
+    ].join(' ').toLowerCase().replace(/\s+/g, ' ');
+    return { card: card, order: i, text: text };
+  });
+
+  var expanded     = false;
+  var query        = '';   // normalised, lower-case
+  var lastOrderKey = '';
+  var toastTimer   = null;
+  var searchTimer  = null;
+
+  function matchesAll(haystack, terms) {
+    for (var i = 0; i < terms.length; i++) {
+      if (haystack.indexOf(terms[i]) === -1) return false;
+    }
+    return true;
+  }
+
+  function showToast(message) {
+    toastEl.textContent = message;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('is-visible');
+    }, 2800);
+  }
+
+  function render() {
+    var terms     = query ? query.split(' ') : [];
+    var searching = terms.length > 0;
+    var matchCount = 0;
+
+    /* Score every card: 1 = match, 0 = no match */
+    var rows = index.map(function (entry) {
+      var hit = searching && matchesAll(entry.text, terms);
+      if (hit) matchCount++;
+      return { entry: entry, hit: hit ? 1 : 0 };
+    });
+
+    /* Matches first, everything else keeps its original order */
+    rows.sort(function (a, b) {
+      return (b.hit - a.hit) || (a.entry.order - b.entry.order);
+    });
+
+    /* Re-order the DOM only when the order actually changed */
+    var key = rows.map(function (r) { return r.entry.order; }).join(',');
+    if (key !== lastOrderKey) {
+      var frag = document.createDocumentFragment();
+      rows.forEach(function (r) { frag.appendChild(r.entry.card); });
+      grid.appendChild(frag);
+      lastOrderKey = key;
+    }
+
+    var noResults = searching && matchCount === 0;
+    var limit = (searching || expanded) ? rows.length : Math.min(COLLAPSED, rows.length);
+
+    rows.forEach(function (r, i) {
+      r.entry.card.hidden = noResults || i >= limit;
+    });
+
+    emptyEl.hidden = !noResults;
+    if (noResults) {
+      showToast('No results for "' + query + '". Try a name, category or location.');
+    }
+
+    var showToggle = !searching && rows.length > COLLAPSED;
+    moreWrap.hidden = !showToggle;
+    toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    toggleTxt.textContent = expanded ? 'View less' : 'View more';
+  }
+
+  /* ---- search (debounced, cheap) ---- */
+  searchEl.addEventListener('input', function () {
+    clearBtn.hidden = !searchEl.value;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function () {
+      query = searchEl.value.trim().toLowerCase().replace(/\s+/g, ' ');
+      render();
+    }, 140);
+  });
+
+  searchEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && searchEl.value) {
+      e.preventDefault();
+      searchEl.value = '';
+      clearBtn.hidden = true;
+      query = '';
+      render();
+    }
+  });
+
+  clearBtn.addEventListener('click', function () {
+    searchEl.value = '';
+    clearBtn.hidden = true;
+    query = '';
+    searchEl.focus();
+    render();
+  });
+
+  /* ---- view more / view less ---- */
+  toggleBtn.addEventListener('click', function () {
+    expanded = !expanded;
+    render();
+  });
+
+  /* ---- broken logo → show initials fallback (one listener) ---- */
+  grid.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && t.classList.contains('biz-card__logo')) {
+      t.classList.add('is-hidden');
+    }
+  }, true);
+
+  /* ---- init ---- */
+  render();
+})();
+</script>
+
+
+
+
+
 
 
 
