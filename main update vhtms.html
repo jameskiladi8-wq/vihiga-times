@@ -4289,11 +4289,15 @@
 <!-- ==========================================================================
      VIHIGA TIMES MARKETPLACE SECTION
      ========================================================================== -->
+
+
+
+<!-- ==========================================================================
+     VIHIGA TIMES MARKETPLACE SECTION
+     ========================================================================== -->
 <section id="vt-marketplace" aria-labelledby="vtMarketplaceTitle">
 
-  <!-- ------------------------------------------------------------------
-       SVG ICON SPRITE (lightweight, no external dependencies)
-       ------------------------------------------------------------------ -->
+  <!-- SVG ICON SPRITE -->
   <svg class="vt-svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-bag" viewBox="0 0 24 24">
       <path d="M6.2 8h11.6l-.9 12.2a1.4 1.4 0 0 1-1.4 1.3H8.5a1.4 1.4 0 0 1-1.4-1.3L6.2 8Z"/>
@@ -4341,11 +4345,14 @@
       <path d="M3 9.5 5 4h14l2 5.5"/>
       <path d="M9.5 20.5v-6h5v6"/>
     </symbol>
+    <symbol id="i-store" viewBox="0 0 24 24">
+      <path d="M4 9.5h16V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V9.5Z"/>
+      <path d="M3 9.5 5 4h14l2 5.5"/>
+      <path d="M9.5 20.5v-6h5v6"/>
+    </symbol>
   </svg>
 
-  <!-- ------------------------------------------------------------------
-       INTRODUCTION
-       ------------------------------------------------------------------ -->
+  <!-- INTRODUCTION (left aligned) -->
   <div class="vt-intro">
     <span class="vt-label">Buy and Sell Locally</span>
     <h2 class="vt-title" id="vtMarketplaceTitle">Vihiga Marketplace</h2>
@@ -4356,9 +4363,7 @@
     </p>
   </div>
 
-  <!-- ------------------------------------------------------------------
-       TWO PRIMARY ACTIONS (always side by side)
-       ------------------------------------------------------------------ -->
+  <!-- TWO PRIMARY ACTIONS (compact, side by side) -->
   <div class="vt-cta">
     <button type="button" class="vt-cta-btn vt-cta-btn--primary" data-open-booking>
       <span class="vt-cta-icon"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg></span>
@@ -4373,9 +4378,7 @@
     </button>
   </div>
 
-  <!-- ------------------------------------------------------------------
-       MAIN NAVIGATION TABS
-       ------------------------------------------------------------------ -->
+  <!-- MAIN NAVIGATION TABS (left aligned, compact) -->
   <div class="vt-tabs" role="tablist" aria-label="Marketplace categories">
     <button type="button" class="vt-tab is-active" role="tab" aria-selected="true"
             data-tab="all" id="tab-all" aria-controls="vtCarousel">All</button>
@@ -4387,17 +4390,9 @@
             data-tab="shops" id="tab-shops" aria-controls="vtCarousel">Shops</button>
   </div>
 
-  <!-- ------------------------------------------------------------------
+  <!-- ==================================================================
        THE 15 PROMOTIONAL CARDS — CAROUSEL
-       ------------------------------------------------------------------
-       FUTURE LISTINGS NOTE:
-       Each <article class="mcard"> is a self-contained unit. To convert a
-       promotional card into a real listing later, replace the .mcard-bg
-       background with the seller's product photo and replace .mcard-content
-       with: product name, price, shop name, location, description, seller
-       telephone, WhatsApp button, "Chat with seller" button and an optional
-       "Featured" badge. No structural redesign is required.
-       ------------------------------------------------------------------ -->
+       ================================================================== -->
   <div class="vt-carousel" id="vtCarousel"
        role="region" aria-roledescription="carousel"
        aria-label="Marketplace advertising opportunities">
@@ -4405,182 +4400,167 @@
     <div class="vt-track" id="vtTrack">
 
       <!-- CARD 1 — AGRICULTURE -->
-      <article class="mcard" data-category="Agriculture"
-               data-bg="images/marketplace/card-01-agriculture.jpg">
+      <article class="mcard" data-category="Agriculture" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Agriculture</span>
           <h3 class="mcard-title">Sell Your Farm Products Online</h3>
-          <p class="mcard-desc">Showcase your harvest, seeds and agricultural products. Connect with potential buyers across Vihiga and beyond.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Showcase your harvest, seeds and farm produce.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 2 — ELECTRONICS -->
-      <article class="mcard" data-category="Electronics"
-               data-bg="images/marketplace/card-02-electronics.jpg">
+      <article class="mcard" data-category="Electronics" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Electronics</span>
           <h3 class="mcard-title">Your Electronics Could Be Here!</h3>
-          <p class="mcard-desc">Advertise phones, laptops, accessories and other electronics to customers looking for what you sell.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Advertise phones, laptops and accessories.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 3 — FASHION & BOUTIQUES -->
-      <article class="mcard" data-category="Fashion"
-               data-bg="images/marketplace/card-03-fashion.jpg">
+      <article class="mcard" data-category="Fashion" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Fashion</span>
           <h3 class="mcard-title">Put Your Fashion Business Online</h3>
-          <p class="mcard-desc">Showcase clothes, shoes, handbags and fashion accessories. Let customers discover your products.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Showcase clothes, shoes and accessories.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 4 — FURNITURE -->
-      <article class="mcard" data-category="Furniture"
-               data-bg="images/marketplace/card-04-furniture.jpg">
+      <article class="mcard" data-category="Furniture" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Furniture</span>
           <h3 class="mcard-title">Let Customers Discover Your Furniture</h3>
-          <p class="mcard-desc">Advertise chairs, tables, beds and other furniture. Your next customer could be just around the corner.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Advertise chairs, tables, beds and more.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 5 — CONSTRUCTION -->
-      <article class="mcard" data-category="Construction"
-               data-bg="images/marketplace/card-05-construction.jpg">
+      <article class="mcard" data-category="Construction" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Construction</span>
           <h3 class="mcard-title">Advertise Your Building Materials</h3>
-          <p class="mcard-desc">Showcase construction materials, hardware, tools and building supplies to potential customers.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Showcase building materials, hardware and tools.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 6 — BEAUTY -->
-      <article class="mcard" data-category="Beauty"
-               data-bg="images/marketplace/card-06-beauty.jpg">
+      <article class="mcard" data-category="Beauty" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Beauty</span>
           <h3 class="mcard-title">Grow Your Beauty Business</h3>
-          <p class="mcard-desc">Promote beauty products, cosmetics, skincare and personal care products.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Promote beauty, cosmetics and skincare products.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 7 — FOOD -->
-      <article class="mcard" data-category="Food"
-               data-bg="images/marketplace/card-07-food.jpg">
+      <article class="mcard" data-category="Food" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Food</span>
           <h3 class="mcard-title">Get Your Food Business Noticed</h3>
-          <p class="mcard-desc">Showcase food products, snacks, bakery items and other food businesses.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Showcase food products, snacks and bakery items.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 8 — AUTOMOTIVE -->
-      <article class="mcard" data-category="Automotive"
-               data-bg="images/marketplace/card-08-automotive.jpg">
+      <article class="mcard" data-category="Automotive" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Automotive</span>
           <h3 class="mcard-title">Put Your Automotive Products Online</h3>
-          <p class="mcard-desc">Advertise vehicle accessories, spare parts, automotive products and related services.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Advertise vehicle accessories and spare parts.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 9 — EDUCATION -->
-      <article class="mcard" data-category="Education"
-               data-bg="images/marketplace/card-09-education.jpg">
+      <article class="mcard" data-category="Education" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Education</span>
           <h3 class="mcard-title">Promote Your Educational Services</h3>
-          <p class="mcard-desc">Advertise learning materials, educational services, stationery and other learning products.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Advertise learning materials and services.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 10 — TRANSPORT -->
-      <article class="mcard" data-category="Transport"
-               data-bg="images/marketplace/card-10-transport.jpg">
+      <article class="mcard" data-category="Transport" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Transport</span>
           <h3 class="mcard-title">Get More Visibility for Your Transport Business</h3>
-          <p class="mcard-desc">Promote transport, logistics and local transportation services.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Promote transport and logistics services.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 11 — OTHER BUSINESSES -->
-      <article class="mcard" data-category="Other Businesses"
-               data-bg="images/marketplace/card-11-other-businesses.jpg">
+      <article class="mcard" data-category="Other Businesses" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Other Businesses</span>
           <h3 class="mcard-title">Your Business Belongs Here</h3>
-          <p class="mcard-desc">Have something unique to sell? Advertise your products and let customers discover your business.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Advertise unique products and services.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 12 — SERVICES -->
-      <article class="mcard" data-category="Services"
-               data-bg="images/marketplace/card-12-services.jpg">
+      <article class="mcard" data-category="Services" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Services</span>
           <h3 class="mcard-title">Turn Your Skills Into Opportunities</h3>
-          <p class="mcard-desc">Are you an electrician, mechanic, plumber, carpenter, technician or other service provider? Promote your services online.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Promote your skills and services online.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 13 — SHOPS -->
-      <article class="mcard" data-category="Shops"
-               data-bg="images/marketplace/card-13-shops.jpg">
+      <article class="mcard" data-category="Shops" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Shops</span>
           <h3 class="mcard-title">Bring Your Shop Online Today</h3>
-          <p class="mcard-desc">Showcase your shop, its products and contact information. Help customers find your business.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Showcase your shop and its products.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 14 — LOCAL BUSINESSES -->
-      <article class="mcard" data-category="Local Business"
-               data-bg="images/marketplace/card-14-local-businesses.jpg">
+      <article class="mcard" data-category="Local Business" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Local Business</span>
           <h3 class="mcard-title">Let Vihiga Discover Your Business</h3>
-          <p class="mcard-desc">Put your business in front of potential customers. Create your online presence with Vihiga Times.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Put your business in front of local customers.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
       <!-- CARD 15 — SELL LOCALLY -->
-      <article class="mcard" data-category="Sell Locally"
-               data-bg="images/marketplace/card-15-sell-locally.jpg">
+      <article class="mcard" data-category="Sell Locally" data-bg="">
         <div class="mcard-bg"></div>
         <div class="mcard-content">
           <span class="mcard-badge">Sell Locally</span>
           <h3 class="mcard-title">Your Next Customer Could Be Here</h3>
-          <p class="mcard-desc">Advertise locally, connect directly with buyers and grow your business beyond your neighbourhood.</p>
-          <button type="button" class="mcard-btn" data-open-booking>Book This Card</button>
+          <p class="mcard-desc">Advertise locally and grow your business.</p>
+          <button type="button" class="mcard-btn" data-open-booking>Order Now</button>
         </div>
       </article>
 
@@ -4598,9 +4578,16 @@
     </button>
   </div>
 
-  <!-- ------------------------------------------------------------------
-       DISCLAIMER
-       ------------------------------------------------------------------ -->
+  <!-- VISIT FULL MARKETPLACE (centered) -->
+  <div class="vt-full-market">
+    <!-- Replace href with your full marketplace page URL when ready -->
+    <a class="vt-btn vt-btn--primary" href="#" aria-label="Visit the full Vihiga Times Marketplace">
+      <svg class="ico" aria-hidden="true"><use href="#i-store"/></svg>
+      Visit Full Marketplace
+    </a>
+  </div>
+
+  <!-- DISCLAIMER -->
   <div class="vt-disclaimer">
     <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
     <p>
@@ -4651,7 +4638,7 @@
       <div class="vt-modal-scroll">
         <div class="vt-modal-inner">
 
-          <!-- ---------------- STEP 1: PACKAGE ---------------- -->
+          <!-- STEP 1: PACKAGE -->
           <section class="vt-block">
             <h3 class="vt-block-title"><span class="vt-step">1</span> Choose your package</h3>
 
@@ -4666,7 +4653,7 @@
                 </span>
                 <span class="pkg-desc">Book as many individual cards as you need. Each card is valid for one month.</span>
                 <ul class="pkg-features">
-                  <li>Premium benefits apply for orders of 11 cards or more</li>
+                  <li>Premium benefits for orders of 11 cards or more</li>
                   <li>Priority placement in relevant searches and listings</li>
                   <li>Featured product exposure &amp; promotional opportunities</li>
                   <li>Social media promotion through Vihiga Times pages</li>
@@ -4732,7 +4719,7 @@
             </div>
           </section>
 
-          <!-- ---------------- STEP 2: SUMMARY ---------------- -->
+          <!-- STEP 2: SUMMARY -->
           <section class="vt-block">
             <h3 class="vt-block-title"><span class="vt-step">2</span> Payment summary</h3>
             <div class="vt-summary">
@@ -4748,41 +4735,32 @@
             </p>
           </section>
 
-          <!-- ---------------- STEP 3: PAYMENT ---------------- -->
+          <!-- STEP 3: PAYMENT -->
           <section class="vt-block">
             <h3 class="vt-block-title"><span class="vt-step">3</span> Pay with M-PESA</h3>
 
             <div class="pay-tabs" role="tablist" aria-label="M-PESA payment method">
               <button type="button" class="pay-tab is-active" role="tab" aria-selected="true"
-                      data-method="paybill">Paybill</button>
+                      data-method="pochi">Pochi La Biashara</button>
               <button type="button" class="pay-tab" role="tab" aria-selected="false"
                       data-method="till">Buy Goods Till</button>
               <button type="button" class="pay-tab" role="tab" aria-selected="false"
-                      data-method="pochi">Pochi La Biashara</button>
+                      data-method="paybill">Paybill</button>
             </div>
 
-            <!-- PAYBILL -->
-            <div class="pay-panel" data-panel="paybill">
+            <!-- POCHI (default) -->
+            <div class="pay-panel" data-panel="pochi">
               <ol class="pay-steps">
                 <li>Open M-PESA.</li>
-                <li>Select Lipa na M-PESA.</li>
-                <li>Select Paybill.</li>
-                <li>Enter the business number.</li>
-                <li>Enter the account / reference.</li>
+                <li>Select Pochi La Biashara.</li>
+                <li>Enter the registered business number.</li>
                 <li>Enter the amount.</li>
                 <li>Confirm.</li>
               </ol>
               <div class="pay-row">
-                <span class="pay-row-label">Business Number</span>
-                <strong class="pay-row-value" id="paybillNumber">Not configured yet</strong>
-                <button type="button" class="copy-btn" data-copy-from="paybillNumber">
-                  <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> Copy
-                </button>
-              </div>
-              <div class="pay-row">
-                <span class="pay-row-label">Account / Reference</span>
-                <strong class="pay-row-value" id="paybillAccount">Not configured yet</strong>
-                <button type="button" class="copy-btn" data-copy-from="paybillAccount">
+                <span class="pay-row-label">Registered Number</span>
+                <strong class="pay-row-value" id="pochiNumber">Not configured yet</strong>
+                <button type="button" class="copy-btn" data-copy-from="pochiNumber">
                   <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> Copy
                 </button>
               </div>
@@ -4821,19 +4799,28 @@
               </div>
             </div>
 
-            <!-- POCHI -->
-            <div class="pay-panel" data-panel="pochi" hidden>
+            <!-- PAYBILL -->
+            <div class="pay-panel" data-panel="paybill" hidden>
               <ol class="pay-steps">
                 <li>Open M-PESA.</li>
-                <li>Select Pochi La Biashara.</li>
-                <li>Enter the registered business number.</li>
+                <li>Select Lipa na M-PESA.</li>
+                <li>Select Paybill.</li>
+                <li>Enter the business number.</li>
+                <li>Enter the account / reference.</li>
                 <li>Enter the amount.</li>
                 <li>Confirm.</li>
               </ol>
               <div class="pay-row">
-                <span class="pay-row-label">Registered Number</span>
-                <strong class="pay-row-value" id="pochiNumber">Not configured yet</strong>
-                <button type="button" class="copy-btn" data-copy-from="pochiNumber">
+                <span class="pay-row-label">Business Number</span>
+                <strong class="pay-row-value" id="paybillNumber">Not configured yet</strong>
+                <button type="button" class="copy-btn" data-copy-from="paybillNumber">
+                  <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> Copy
+                </button>
+              </div>
+              <div class="pay-row">
+                <span class="pay-row-label">Account / Reference</span>
+                <strong class="pay-row-value" id="paybillAccount">Not configured yet</strong>
+                <button type="button" class="copy-btn" data-copy-from="paybillAccount">
                   <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> Copy
                 </button>
               </div>
@@ -4862,7 +4849,7 @@
             </p>
           </section>
 
-          <!-- ---------------- STEP 4: CONFIRMATION FORM ---------------- -->
+          <!-- STEP 4: CONFIRMATION FORM -->
           <section class="vt-block">
             <h3 class="vt-block-title"><span class="vt-step">4</span> Confirm your booking</h3>
 
@@ -4907,7 +4894,7 @@
                 </div>
                 <div class="vt-field">
                   <label for="bkMethod">Payment method</label>
-                  <input class="vt-input" type="text" id="bkMethod" value="Paybill" readonly tabindex="-1">
+                  <input class="vt-input" type="text" id="bkMethod" value="Pochi La Biashara" readonly tabindex="-1">
                 </div>
               </div>
 
@@ -4966,7 +4953,7 @@
       <div class="vt-modal-scroll">
         <div class="vt-modal-inner">
 
-          <!-- ---- ELIGIBILITY GATE ---- -->
+          <!-- ELIGIBILITY GATE -->
           <div class="vt-gate" id="uploadGate">
             <div class="vt-modal-icon"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg></div>
             <h3>Have you booked an advertising card or shop?</h3>
@@ -4980,7 +4967,7 @@
             </div>
           </div>
 
-          <!-- ---- SUBMISSION FORM ---- -->
+          <!-- SUBMISSION FORM -->
           <form id="uploadForm" class="vt-hidden" novalidate enctype="multipart/form-data">
 
             <!-- A. SELLER INFORMATION -->
@@ -5238,6 +5225,8 @@
 
 </section>
 
+<!-- Toast notification (outside the section so it always sits above modals) -->
+<div class="vt-toast" id="vtToast" role="status" aria-live="polite"></div>
 
 
 
@@ -6933,34 +6922,12 @@
   </script>
 
 
+<!--market place-->
 
-
-  <script>
-
-    /* ============================================================
-       VIHIGA MARKETPLACE — HOMEPAGE SECTION ENGINE
-       REMOVED — RESERVED FOR FUTURE DEVELOPMENT
-
-       The previous marketplace engine (carousel, booking / empty /
-       upload / renewal modals, payment switch, copy-to-clipboard,
-       FormSubmit AJAX) has been removed so a fresh implementation
-       can be built here without legacy interference.
-
-       Related marketplace items also removed from the main script:
-         • .market-card selector in readCard()
-         • Marketplace item in initTicker()
-         • marketEls query, Marketplace results group, and 'market'
-           entry in initSearch()
-         • case 'market' branch in initModals()
-         • { id: 'marketTitle', btn: 'marketTitle' } in initScrollSpy()
-         • initMarketFilters() and initWhatsAppLinks() calls in boot()
-       ============================================================ */
-
-
-
-       /* =========================================================================
+<script>
+/* =========================================================================
    VIHIGA TIMES MARKETPLACE — JAVASCRIPT
-   Handles: carousel, tabs, modals, booking, payments, uploads, submissions.
+   Loaded with the `defer` attribute, so the DOM is ready before this runs.
    ========================================================================= */
 (function () {
   'use strict';
@@ -6969,30 +6936,31 @@
      CONFIGURATION — edit these values only
      ======================================================================= */
   var CONFIG = {
-    formEndpoint: 'https://formsubmit.co/ajax/jameskiladi@gmail.com',
-    contactEmail: 'jameskiladi@gmail.com',
+    formEndpoint: 'https://formsubmit.co/ajax/vihigamarketplaceteam@gmail.com',
+    contactEmail: 'vihigamarketplaceteam@gmail.com',
 
-    /* M-PESA details are NOT yet configured.
-       Fill in the confirmed Safaricom numbers below when they are available.
-       Leaving a value empty shows "Not configured yet" and disables copying. */
+    /* M-PESA details.
+       Pochi number is left blank until confirmed — it will show
+       "Not configured yet" and disable copying.
+       Paybill and Till are set to 1234567 (placeholder). */
     mpesa: {
-      paybill: { number: '', account: '' },
-      till:    { number: '' },
-      pochi:   { number: '' }
+      paybill: { number: '1234567', account: 'vihigatimes' },
+      till:    { number: '1234567' },
+      pochi:   { number: '0769882553' }
     },
 
     cardPrice: 10,
     miniShopPrice: 250,
     generalShopPrice: 500,
-    premiumThreshold: 10,   /* orders of MORE than 10 cards qualify */
+    premiumThreshold: 10,
     maxPhotos: 5,
-    maxPhotoBytes: 5 * 1024 * 1024,   /* per source file, before compression */
-    maxTotalBytes: 8 * 1024 * 1024,   /* combined attachments sent to FormSubmit */
+    maxPhotoBytes: 5 * 1024 * 1024,
+    maxTotalBytes: 8 * 1024 * 1024,
     autoplayMs: 5000
   };
 
   /* =======================================================================
-     SMALL HELPERS
+     HELPERS
      ======================================================================= */
   var root = document.getElementById('vt-marketplace');
   function $(sel, ctx) { return (ctx || document).querySelector(sel); }
@@ -7034,7 +7002,6 @@
       if (fallbackCopy(text)) { done(); }
       else { toast('Could not copy automatically. Please copy it manually.', 'error'); }
     };
-
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(done).catch(fail);
     } else {
@@ -7059,7 +7026,6 @@
     el.hidden = false;
     document.body.classList.add('vt-locked');
     openStack.push(el);
-
     var target = el.querySelector('[data-autofocus]') ||
                  el.querySelector('button, input, select, textarea, a[href]');
     if (target) {
@@ -7082,16 +7048,11 @@
     if (openStack.length) closeModal(openStack[openStack.length - 1]);
   }
 
-  /* Escape + focus trap */
   document.addEventListener('keydown', function (e) {
     if (!openStack.length) return;
     var top = openStack[openStack.length - 1];
 
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeTopModal();
-      return;
-    }
+    if (e.key === 'Escape') { e.preventDefault(); closeTopModal(); return; }
 
     if (e.key === 'Tab') {
       var focusables = $$(
@@ -7112,11 +7073,9 @@
     }
   });
 
-  /* Close buttons + overlay click */
   $$('[data-close]', root).forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var modal = btn.closest('.vt-modal');
-      closeModal(modal);
+      closeModal(btn.closest('.vt-modal'));
     });
   });
 
@@ -7127,7 +7086,7 @@
   });
 
   /* =======================================================================
-     PAYMENT DETAILS (populated from CONFIG)
+     PAYMENT DETAILS
      ======================================================================= */
   function initPaymentDetails() {
     var map = {
@@ -7148,7 +7107,6 @@
   }
   initPaymentDetails();
 
-  /* Copy buttons (event delegation) */
   document.addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('.copy-btn') : null;
     if (!btn) return;
@@ -7178,22 +7136,6 @@
   var activeIndex = 0;
   var autoplayTimer = null;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var imagesLoadedAll = false;
-
-  function loadCardImage(card) {
-    if (!card || card.dataset.bgLoaded === '1') return;
-    var url = card.getAttribute('data-bg');
-    if (!url) return;
-    var bg = card.querySelector('.mcard-bg');
-    if (bg) bg.style.backgroundImage = 'url("' + url + '")';
-    card.dataset.bgLoaded = '1';
-  }
-
-  function loadAllCardImages() {
-    if (imagesLoadedAll) return;
-    imagesLoadedAll = true;
-    cards.forEach(loadCardImage);
-  }
 
   function layoutCarousel() {
     if (!cards.length) return;
@@ -7209,17 +7151,18 @@
       var card = cards[i];
       var rel = i - activeIndex;
 
-      /* Wrap into the shortest path around the ring */
       if (rel > half) rel -= total;
       if (rel < -half) rel += total;
 
       var abs = Math.abs(rel);
       var x = rel * step;
-      var scale = abs === 0 ? 1 : (abs === 1 ? 0.86 : 0.78);
-      var opacity = abs === 0 ? 1 : (abs === 1 ? 0.8 : (abs === 2 ? 0.25 : 0));
+      var scale = abs === 0 ? 1.02 : (abs === 1 ? 0.86 : 0.78);
+      var lift = abs === 0 ? -12 : 0;
+      var opacity = abs === 0 ? 1 : (abs === 1 ? 0.90 : (abs === 2 ? 0.35 : 0));
       var visible = abs <= 2;
 
-      card.style.transform = 'translate(-50%, -50%) translateX(' + x + 'px) scale(' + scale + ')';
+      card.style.transform =
+        'translate(-50%, -50%) translateX(' + x + 'px) translateY(' + lift + 'px) scale(' + scale + ')';
       card.style.opacity = String(opacity);
       card.style.visibility = visible ? 'visible' : 'hidden';
       card.style.pointerEvents = visible ? 'auto' : 'none';
@@ -7228,8 +7171,6 @@
       card.setAttribute('aria-hidden', abs === 0 ? 'false' : 'true');
 
       if ('inert' in card) card.inert = abs > 1;
-
-      if (visible) loadCardImage(card);
     }
 
     if (counter) counter.textContent = (activeIndex + 1) + ' / ' + total;
@@ -7257,11 +7198,9 @@
     startAutoplay();
   }
 
-  /* Navigation buttons */
   if (nextBtn) nextBtn.addEventListener('click', function () { next(); restartAutoplay(); });
   if (prevBtn) prevBtn.addEventListener('click', function () { prev(); restartAutoplay(); });
 
-  /* Pause on hover / focus */
   carousel.addEventListener('pointerenter', stopAutoplay);
   carousel.addEventListener('pointerleave', startAutoplay);
   carousel.addEventListener('focusin', stopAutoplay);
@@ -7269,13 +7208,12 @@
     if (!carousel.contains(e.relatedTarget)) startAutoplay();
   });
 
-  /* Pause when the page is not visible */
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stopAutoplay();
     else startAutoplay();
   });
 
-  /* ---- Touch swiping (never interferes with vertical scrolling) ---- */
+  /* Touch swiping */
   var touchStartX = 0, touchStartY = 0, touchTracking = false;
 
   carousel.addEventListener('touchstart', function (e) {
@@ -7289,11 +7227,9 @@
   carousel.addEventListener('touchend', function (e) {
     if (!touchTracking) return;
     touchTracking = false;
-
     var t = e.changedTouches[0];
     var dx = t.clientX - touchStartX;
     var dy = t.clientY - touchStartY;
-
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
       if (dx < 0) next(); else prev();
     }
@@ -7305,7 +7241,7 @@
     restartAutoplay();
   }, { passive: true });
 
-  /* ---- Mouse dragging ---- */
+  /* Mouse dragging */
   var mouseDown = false, mouseStartX = 0, mouseMoved = false, suppressClick = false;
 
   carousel.addEventListener('mousedown', function (e) {
@@ -7324,7 +7260,6 @@
   window.addEventListener('mouseup', function (e) {
     if (!mouseDown) return;
     mouseDown = false;
-
     var dx = e.clientX - mouseStartX;
     if (Math.abs(dx) > 50 && Math.abs(dx) > 20) {
       if (dx < 0) next(); else prev();
@@ -7332,41 +7267,25 @@
     } else if (mouseMoved) {
       suppressClick = true;
     }
-
-    if (suppressClick) {
-      setTimeout(function () { suppressClick = false; }, 60);
-    }
+    if (suppressClick) setTimeout(function () { suppressClick = false; }, 60);
     restartAutoplay();
   });
 
-  /* Block accidental clicks right after a drag */
   carousel.addEventListener('click', function (e) {
-    if (suppressClick) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); }
   }, true);
 
-  /* Recalculate on resize */
   var resizeTimer = null;
   window.addEventListener('resize', function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(layoutCarousel, 120);
   });
 
-  /* Initial layout */
   layoutCarousel();
   startAutoplay();
 
-  /* Load the remaining posters once the browser is idle */
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(function () { loadAllCardImages(); }, { timeout: 4000 });
-  } else {
-    setTimeout(loadAllCardImages, 2500);
-  }
-
   /* =======================================================================
-     TABS + EMPTY STATE MODAL
+     TABS + EMPTY STATE
      ======================================================================= */
   var EMPTY_STATES = {
     products: {
@@ -7400,18 +7319,10 @@
   tabButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var key = btn.getAttribute('data-tab');
-
-      /* "All" is always the active tab during the launch phase */
       setActiveTab('all');
-
-      if (key === 'all') {
-        closeModal(emptyModal);
-        return;
-      }
-
+      if (key === 'all') { closeModal(emptyModal); return; }
       var state = EMPTY_STATES[key];
       if (!state) return;
-
       emptyTitleEl.textContent = state.title;
       emptyTextEl.textContent = state.text;
       openModal(emptyModal);
@@ -7424,7 +7335,7 @@
   var bookingState = {
     pkg: 'individual',
     qty: 1,
-    method: 'paybill',
+    method: 'pochi',
     ref: generateRef()
   };
 
@@ -7448,15 +7359,14 @@
 
   function getMethodLabel() {
     if (bookingState.method === 'till') return 'Buy Goods Till';
-    if (bookingState.method === 'pochi') return 'Pochi La Biashara';
-    return 'Paybill';
+    if (bookingState.method === 'paybill') return 'Paybill';
+    return 'Pochi La Biashara';
   }
 
   function isPremiumEligible() {
     return bookingState.pkg === 'individual' && bookingState.qty > CONFIG.premiumThreshold;
   }
 
-  /* ---- DOM references ---- */
   var qtyBlock = document.getElementById('qtyBlock');
   var qtyInput = document.getElementById('cardQty');
   var qtyChips = $$('.chip[data-qty]', root);
@@ -7478,25 +7388,19 @@
     var total = getTotal();
     var isIndividual = bookingState.pkg === 'individual';
 
-    /* Summary */
     if (sumPackage) sumPackage.textContent = getPackageLabel();
     if (sumCardsRow) sumCardsRow.style.display = isIndividual ? '' : 'none';
     if (sumCards) sumCards.textContent = String(bookingState.qty);
     if (sumPremium) sumPremium.textContent = isPremiumEligible() ? 'Eligible (premium benefits)' : 'Not eligible';
     if (sumTotal) sumTotal.textContent = 'KSh ' + total;
 
-    /* Amount copies across payment panels */
     $$('.js-amount', root).forEach(function (el) {
       el.textContent = 'KSh ' + total;
     });
 
-    /* Premium note */
     if (premiumNote) premiumNote.hidden = !isPremiumEligible();
-
-    /* Quantity block visibility */
     if (qtyBlock) qtyBlock.style.display = isIndividual ? '' : 'none';
 
-    /* Read-only form fields */
     if (bkPackage) bkPackage.value = getPackageLabel();
     if (bkCards) bkCards.value = isIndividual ? String(bookingState.qty) : 'N/A (shop subscription)';
     if (bkAmount) bkAmount.value = 'KSh ' + total;
@@ -7504,7 +7408,6 @@
     if (bkRef) bkRef.value = bookingState.ref;
   }
 
-  /* ---- Package selection ---- */
   var pkgInputs = $$('input[name="vtPackage"]', root);
   pkgInputs.forEach(function (input) {
     input.addEventListener('change', function () {
@@ -7516,25 +7419,20 @@
     });
   });
 
-  /* ---- Quantity controls ---- */
   function setQty(value) {
     var v = parseInt(value, 10);
     if (isNaN(v)) v = 1;
     v = Math.max(1, Math.min(100, v));
     bookingState.qty = v;
     if (qtyInput) qtyInput.value = String(v);
-
     qtyChips.forEach(function (chip) {
       chip.classList.toggle('is-active', parseInt(chip.getAttribute('data-qty'), 10) === v);
     });
-
     updateBookingUI();
   }
 
   qtyChips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      setQty(chip.getAttribute('data-qty'));
-    });
+    chip.addEventListener('click', function () { setQty(chip.getAttribute('data-qty')); });
   });
 
   if (qtyInput) {
@@ -7542,9 +7440,7 @@
       var v = parseInt(qtyInput.value, 10);
       if (!isNaN(v)) setQty(v);
     });
-    qtyInput.addEventListener('blur', function () {
-      setQty(qtyInput.value);
-    });
+    qtyInput.addEventListener('blur', function () { setQty(qtyInput.value); });
   }
 
   $$('[data-qty-step]', root).forEach(function (btn) {
@@ -7554,7 +7450,7 @@
     });
   });
 
-  /* ---- Payment method tabs ---- */
+  /* Payment method tabs */
   var payTabs = $$('.pay-tab', root);
   var payPanels = $$('.pay-panel', root);
 
@@ -7562,33 +7458,27 @@
     tab.addEventListener('click', function () {
       var method = tab.getAttribute('data-method');
       bookingState.method = method;
-
       payTabs.forEach(function (t) {
         var on = t === tab;
         t.classList.toggle('is-active', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');
       });
-
       payPanels.forEach(function (panel) {
         panel.hidden = panel.getAttribute('data-panel') !== method;
       });
-
       updateBookingUI();
     });
   });
 
-  /* ---- Open M-PESA ---- */
+  /* Open M-PESA */
   var openMpesaBtn = document.getElementById('openMpesaBtn');
   if (openMpesaBtn) {
     openMpesaBtn.addEventListener('click', function () {
       var isAndroid = /android/i.test(navigator.userAgent);
-
       if (isAndroid) {
-        /* Android intent URI — launches the official M-PESA app if installed. */
         try {
           window.location.href = 'intent://#Intent;package=com.safaricom.mpesa.lifestyle;end';
         } catch (err) { /* ignore */ }
-
         setTimeout(function () {
           toast('If M-PESA did not open, launch it from your app drawer or dial *334#.');
         }, 1400);
@@ -7598,11 +7488,10 @@
     });
   }
 
-  /* Initial booking UI */
   updateBookingUI();
 
   /* =======================================================================
-     OPEN MODAL TRIGGERS (event delegation across the whole section)
+     OPEN MODAL TRIGGERS
      ======================================================================= */
   document.addEventListener('click', function (e) {
     var t = e.target;
@@ -7623,7 +7512,6 @@
       return;
     }
 
-    /* Upload gate buttons */
     if (t.closest('[data-gate-continue]')) {
       e.preventDefault();
       showUploadForm();
@@ -7668,7 +7556,6 @@
     var cleaned = value.replace(/[\s\-()]/g, '');
     return /^(\+?254|0)?[17]\d{8}$/.test(cleaned);
   }
-
   function isValidEmail(value) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
   }
@@ -7684,7 +7571,6 @@
       var code = document.getElementById('bkCode').value.trim();
 
       var ok = true;
-
       if (name.length < 2) { markInvalid('bkName', true); ok = false; } else markInvalid('bkName', false);
       if (!isValidPhone(phone)) { markInvalid('bkPhone', true); ok = false; } else markInvalid('bkPhone', false);
       if (email && !isValidEmail(email)) { markInvalid('bkEmail', true); ok = false; } else markInvalid('bkEmail', false);
@@ -7731,7 +7617,6 @@
           return res.json().catch(function () { return {}; });
         })
         .then(function () {
-          /* Replace the form with a success card */
           var success = document.createElement('div');
           success.className = 'vt-success-card';
           success.innerHTML =
@@ -7745,14 +7630,12 @@
             '<button type="button" class="vt-btn vt-btn--primary" data-close>Close</button>';
 
           bookingForm.parentNode.replaceChild(success, bookingForm);
-
           var closeBtn = success.querySelector('[data-close]');
           if (closeBtn) {
             closeBtn.addEventListener('click', function () {
               closeModal(document.getElementById('bookModal'));
             });
           }
-
           toast('Booking confirmation submitted successfully!');
         })
         .catch(function (err) {
@@ -7784,10 +7667,10 @@
   var uploadStatus = document.getElementById('uploadStatus');
   var uploadSubmit = document.getElementById('uploadSubmit');
 
-  var photos = [];   /* { file: File, url: string } */
+  var photos = [];
+  var photoTouched = false;
 
   function openUploadModal() {
-    /* Always start at the eligibility gate */
     if (uploadGate) uploadGate.classList.remove('vt-hidden');
     if (uploadForm) uploadForm.classList.add('vt-hidden');
     openModal(uploadModal);
@@ -7800,7 +7683,6 @@
     if (firstField) setTimeout(function () { firstField.focus(); }, 60);
   }
 
-  /* ---- Photo handling ---- */
   function renderPhotos() {
     if (!photoGrid) return;
     photoGrid.innerHTML = '';
@@ -7828,45 +7710,35 @@
     if (photoError) photoError.classList.toggle('is-visible', photos.length === 0 && photoTouched);
   }
 
-  var photoTouched = false;
-
   function compressImage(file, maxDim, quality) {
     return new Promise(function (resolve, reject) {
       var objectUrl = URL.createObjectURL(file);
       var img = new Image();
-
       img.onload = function () {
         URL.revokeObjectURL(objectUrl);
-
         var width = img.naturalWidth || img.width;
         var height = img.naturalHeight || img.height;
-
         if (width > maxDim || height > maxDim) {
           var ratio = Math.min(maxDim / width, maxDim / height);
           width = Math.round(width * ratio);
           height = Math.round(height * ratio);
         }
-
         var canvas = document.createElement('canvas');
         canvas.width = width;
         canvas.height = height;
-
         var ctx = canvas.getContext('2d');
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
-
         canvas.toBlob(function (blob) {
           if (blob) resolve(blob);
           else reject(new Error('Compression failed'));
         }, 'image/jpeg', quality);
       };
-
       img.onerror = function () {
         URL.revokeObjectURL(objectUrl);
         reject(new Error('Could not read image'));
       };
-
       img.src = objectUrl;
     });
   }
@@ -7903,10 +7775,8 @@
         .then(function (blob) {
           var name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
           var compressed = new File([blob], name, { type: 'image/jpeg' });
-
           photos.push({ file: compressed, url: URL.createObjectURL(compressed) });
           renderPhotos();
-
           if (photos.length > CONFIG.maxPhotos) {
             var removed = photos.pop();
             URL.revokeObjectURL(removed.url);
@@ -7950,7 +7820,7 @@
 
   renderPhotos();
 
-  /* ---- Upload form submission ---- */
+  /* Upload form submission */
   var uploadFields = {
     upName: function (v) { return v.trim().length >= 2; },
     upBusiness: function (v) { return v.trim().length >= 2; },
@@ -7968,7 +7838,6 @@
 
   function validateUploadForm() {
     var ok = true;
-
     Object.keys(uploadFields).forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) return;
@@ -7977,7 +7846,6 @@
       if (!valid) ok = false;
     });
 
-    /* Photographs */
     if (photos.length === 0) {
       if (photoError) photoError.classList.add('is-visible');
       ok = false;
@@ -7985,13 +7853,11 @@
       photoError.classList.remove('is-visible');
     }
 
-    /* Declarations */
     var d1 = document.getElementById('upDeclare1');
     var d2 = document.getElementById('upDeclare2');
     var d3 = document.getElementById('upDeclare3');
     var declareError = document.getElementById('declareError');
     var allDeclared = !!(d1 && d1.checked && d2 && d2.checked && d3 && d3.checked);
-
     if (declareError) declareError.classList.toggle('is-visible', !allDeclared);
     if (!allDeclared) ok = false;
 
@@ -8014,7 +7880,6 @@
         return;
       }
 
-      /* Combined attachment size check */
       var totalBytes = photos.reduce(function (sum, p) { return sum + p.file.size; }, 0);
       if (totalBytes > CONFIG.maxTotalBytes) {
         setStatus(uploadStatus, 'Your photographs are too large in total (over 8 MB). Please remove one or two photographs and try again.', 'error');
@@ -8085,14 +7950,12 @@
             '<button type="button" class="vt-btn vt-btn--primary" data-close>Close</button>';
 
           uploadForm.parentNode.replaceChild(success, uploadForm);
-
           var closeBtn = success.querySelector('[data-close]');
           if (closeBtn) {
             closeBtn.addEventListener('click', function () {
               closeModal(uploadModal);
             });
           }
-
           toast('Submission received successfully!');
         })
         .catch(function (err) {
@@ -8111,7 +7974,7 @@
     });
   }
 
-  /* Revalidate a field as the user types */
+  /* Revalidate fields as user types */
   ['bkName', 'bkPhone', 'bkEmail', 'bkCode'].forEach(function (id) {
     var el = document.getElementById(id);
     if (!el) return;
@@ -8141,17 +8004,13 @@
     });
   });
 
-  /* =======================================================================
-     GLOBAL SAFETY: keep "All" tab active at all times during launch phase
-     ======================================================================= */
+  /* Keep "All" tab active during launch phase */
   setActiveTab('all');
 
 })();
 
 
-
-
-  </script>
+</script>
 
 
 
