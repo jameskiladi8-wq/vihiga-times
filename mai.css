@@ -2038,6 +2038,295 @@
      z-index: 2
  }
 
+
+/* =========================================
+   STORY SUBMISSION MODAL
+========================================= */
+
+.story-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+.story-modal.active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.story-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, .65);
+  backdrop-filter: blur(5px);
+}
+
+.story-modal-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 70px rgba(0,0,0,.2);
+  transform: translateY(20px);
+  transition: transform .25s ease;
+}
+
+.story-modal.active .story-modal-content {
+  transform: translateY(0);
+}
+
+.story-modal-close {
+  position: absolute;
+  top: 13px;
+  right: 17px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f3f5;
+  color: #333;
+  font-size: 28px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.story-modal-close:hover {
+  background: #ffe5e5;
+  color: #d92332;
+}
+
+.story-modal-header {
+  margin-bottom: 25px;
+  padding-right: 25px;
+}
+
+.story-modal-header h2 {
+  font-size: clamp(24px, 4vw, 32px);
+  margin: 8px 0;
+  color: #202938;
+}
+
+.story-modal-header p {
+  color: #687386;
+  line-height: 1.6;
+}
+
+.story-form-group {
+  margin-bottom: 19px;
+}
+
+.story-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #303947;
+  font-size: 14px;
+}
+
+.story-form-group label span {
+  color: #89919e;
+  font-weight: 400;
+}
+
+.story-form-group input,
+.story-form-group select,
+.story-form-group textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dce1e8;
+  border-radius: 9px;
+  background: #fff;
+  color: #253044;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.story-form-group input:focus,
+.story-form-group select:focus,
+.story-form-group textarea:focus {
+  border-color: #d92332;
+  box-shadow: 0 0 0 3px rgba(217,35,50,.09);
+}
+
+.story-form-group textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.story-form-group input[type="file"] {
+  background: #fafbfc;
+  padding: 12px;
+}
+
+.story-form-group small {
+  display: block;
+  margin-top: 8px;
+  color: #778293;
+  line-height: 1.5;
+}
+
+.story-whatsapp-notice {
+  padding: 16px;
+  border-radius: 10px;
+  background: #fff8e8;
+  border: 1px solid #f4d58d;
+  margin: 22px 0;
+}
+
+.story-whatsapp-notice strong {
+  color: #815b13;
+}
+
+.story-whatsapp-notice p {
+  font-size: 13px;
+  color: #725d32;
+  line-height: 1.6;
+  margin: 7px 0;
+}
+
+.story-whatsapp-notice a {
+  display: inline-block;
+  color: #087d46;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 4px;
+}
+
+.story-whatsapp-notice a:hover {
+  text-decoration: underline;
+}
+
+#storySubmitBtn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+#storySubmitBtn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.story-privacy-note {
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #8490a0;
+  margin-top: 15px;
+}
+
+/* =========================================
+   SUCCESS POPUP
+========================================= */
+
+.story-success {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15,23,42,.65);
+  backdrop-filter: blur(5px);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s ease;
+}
+
+.story-success.active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.story-success-box {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 35px 25px;
+  border-radius: 16px;
+  text-align: center;
+  transform: scale(.95);
+  transition: transform .25s ease;
+}
+
+.story-success.active .story-success-box {
+  transform: scale(1);
+}
+
+.success-check {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 17px;
+  border-radius: 50%;
+  background: #e6f7ed;
+  color: #16834a;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.story-success-box h3 {
+  color: #202938;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.story-success-box p {
+  color: #687386;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.story-success-box button {
+  margin-top: 15px;
+}
+
+/* Prevent background scrolling */
+body.story-modal-open {
+  overflow: hidden;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .story-modal {
+    padding: 10px;
+  }
+
+  .story-modal-content {
+    padding: 25px 18px;
+    max-height: 94vh;
+    border-radius: 13px;
+  }
+
+  .story-modal-header h2 {
+    font-size: 25px;
+  }
+}
+
+
+
  .submit-panel {
      border-radius: var(--radius-lg);
      border: 1px solid var(--line);
