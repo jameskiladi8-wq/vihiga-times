@@ -7005,164 +7005,227 @@
     maxTotalBytes: 8 * 1024 * 1024,
     autoplayMs: 5000
   };
+/* =======================================================================
+   HELPERS
+   ======================================================================= */
+var root = document.getElementById('vt-marketplace');
+function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
 
-  /* =======================================================================
-     HELPERS
-     ======================================================================= */
-  var root = document.getElementById('vt-marketplace');
-  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
-  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+var toastEl = document.getElementById('vtToast');
+var toastTimer = null;
+function toast(message, type) {
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  toastEl.className = 'vt-toast is-visible' + (type ? ' is-' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    toastEl.classList.remove('is-visible');
+  }, 3200);
+}
 
-  var toastEl = document.getElementById('vtToast');
-  var toastTimer = null;
-  function toast(message, type) {
-    if (!toastEl) return;
-    toastEl.textContent = message;
-    toastEl.className = 'vt-toast is-visible' + (type ? ' is-' + type : '');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toastEl.classList.remove('is-visible');
-    }, 3200);
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0;';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyText(text) {
+  if (!text) {
+    toast('This detail is not configured yet.', 'error');
+    return;
   }
-
-  function fallbackCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0;';
-    document.body.appendChild(ta);
-    ta.select();
-    ta.setSelectionRange(0, ta.value.length);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
+  var done = function () { toast('Copied successfully!'); };
+  var fail = function () {
+    if (fallbackCopy(text)) { done(); }
+    else { toast('Could not copy automatically. Please copy it manually.', 'error'); }
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(fail);
+  } else {
+    fail();
   }
+}
 
-  function copyText(text) {
-    if (!text) {
-      toast('This detail is not configured yet.', 'error');
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+/* -----------------------------------------------------------------------
+   FormSubmit.co response validator.
+   ----------------------------------------------------------------------- */
+function checkFormServiceResponse(res) {
+  if (!res.ok) {
+    throw new Error('Server responded with status ' + res.status + '.');
+  }
+  return res.text().then(function (text) {
+    var data;
+    try {
+      data = text ? JSON.parse(text) : null;
+    } catch (e) {
+      throw new Error(
+        'Unexpected response from the form service. Please try again, or email us directly.'
+      );
+    }
+    var ok = data && (data.success === 'true' || data.success === true);
+    if (!ok) {
+      throw new Error(
+        (data && data.message) ||
+        'The form service did not confirm that the submission was sent.'
+      );
+    }
+    return data;
+  });
+}
+
+/* =======================================================================
+   ★★★ THIS IS THE MISSING PIECE — FORM SUBMISSION HANDLER ★★★
+   ======================================================================= */
+
+/**
+ * Attach AJAX form submission to all forms with [data-formsubmit].
+ *
+ * Usage in HTML:
+ *   <form data-formsubmit action="https://formsubmit.co/ajax/YOUR_EMAIL">
+ *     <input name="name" required>
+ *     <input name="email" type="email" required>
+ *     <textarea name="message" required></textarea>
+ *     <button type="submit">Send</button>
+ *   </form>
+ */
+$$('form[data-formsubmit]', root).forEach(function (form) {
+  form.addEventListener('submit', function (e) {
+    // 1. Prevent the browser's default full-page form submission
+    e.preventDefault();
+
+    // 2. Get the action URL from the form's action attribute
+    var actionUrl = form.action;
+    if (!actionUrl) {
+      toast('Form action URL is not configured.', 'error');
       return;
     }
-    var done = function () { toast('Copied successfully!'); };
-    var fail = function () {
-      if (fallbackCopy(text)) { done(); }
-      else { toast('Could not copy automatically. Please copy it manually.', 'error'); }
-    };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done).catch(fail);
-    } else {
-      fail();
-    }
-  }
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
+    // 3. Collect form data
+    var formData = new FormData(form);
 
-  /* -----------------------------------------------------------------------
-     FormSubmit.co response validator.
-     The /ajax/ endpoint returns HTTP 200 even on failures, with a JSON body
-     of { success: "true" | "false", message: "…" }. Anything other than an
-     explicit success must be treated as an error, otherwise we falsely
-     show the success card while the email is never sent.
-     ----------------------------------------------------------------------- */
-  function checkFormServiceResponse(res) {
-    if (!res.ok) {
-      throw new Error('Server responded with status ' + res.status + '.');
+    // 4. Disable the submit button to prevent double-submission
+    var submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+    var originalText = '';
+    if (submitBtn) {
+      originalText = submitBtn.textContent || submitBtn.value;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
     }
-    return res.text().then(function (text) {
-      var data;
-      try {
-        data = text ? JSON.parse(text) : null;
-      } catch (e) {
-        throw new Error(
-          'Unexpected response from the form service. Please try again, or email ' +
-          CONFIG.contactEmail + '.'
-        );
+
+    // 5. Send the data via fetch to FormSubmit's /ajax/ endpoint
+    fetch(actionUrl, {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/json'
+      },
+      body: formData
+    })
+    .then(checkFormServiceResponse)
+    .then(function () {
+      // Success!
+      toast('Message sent successfully! We\'ll get back to you soon.', 'success');
+      form.reset();
+    })
+    .catch(function (err) {
+      // Error handling
+      console.error('FormSubmit error:', err);
+      toast(err.message || 'Something went wrong. Please try again.', 'error');
+    })
+    .finally(function () {
+      // Re-enable the submit button
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
       }
-      var ok = data && (data.success === 'true' || data.success === true);
-      if (!ok) {
-        throw new Error(
-          (data && data.message) ||
-          'The form service did not confirm that the submission was sent.'
-        );
-      }
-      return data;
-    });
-  }
-
-  /* =======================================================================
-     MODAL MANAGER
-     ======================================================================= */
-  var openStack = [];
-
-  function openModal(el) {
-    if (!el || openStack.indexOf(el) !== -1) return;
-    el._returnFocus = document.activeElement;
-    el.hidden = false;
-    document.body.classList.add('vt-locked');
-    openStack.push(el);
-    var target = el.querySelector('[data-autofocus]') ||
-                 el.querySelector('button, input, select, textarea, a[href]');
-    if (target) {
-      setTimeout(function () { try { target.focus(); } catch (e) {} }, 40);
-    }
-  }
-
-  function closeModal(el) {
-    if (!el) return;
-    el.hidden = true;
-    var i = openStack.indexOf(el);
-    if (i > -1) openStack.splice(i, 1);
-    if (!openStack.length) document.body.classList.remove('vt-locked');
-    if (el._returnFocus && typeof el._returnFocus.focus === 'function') {
-      try { el._returnFocus.focus(); } catch (e) {}
-    }
-  }
-
-  function closeTopModal() {
-    if (openStack.length) closeModal(openStack[openStack.length - 1]);
-  }
-
-  document.addEventListener('keydown', function (e) {
-    if (!openStack.length) return;
-    var top = openStack[openStack.length - 1];
-
-    if (e.key === 'Escape') { e.preventDefault(); closeTopModal(); return; }
-
-    if (e.key === 'Tab') {
-      var focusables = $$(
-        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), ' +
-        'select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        top
-      ).filter(function (n) { return n.offsetParent !== null || n === document.activeElement; });
-
-      if (!focusables.length) return;
-      var first = focusables[0];
-      var last = focusables[focusables.length - 1];
-
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault(); last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault(); first.focus();
-      }
-    }
-  });
-
-  $$('[data-close]', root).forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      closeModal(btn.closest('.vt-modal'));
     });
   });
+});
 
-  $$('.vt-modal', root).forEach(function (modal) {
-    modal.addEventListener('mousedown', function (e) {
-      if (e.target === modal) closeModal(modal);
-    });
+/* =======================================================================
+   MODAL MANAGER
+   ======================================================================= */
+var openStack = [];
+
+function openModal(el) {
+  if (!el || openStack.indexOf(el) !== -1) return;
+  el._returnFocus = document.activeElement;
+  el.hidden = false;
+  document.body.classList.add('vt-locked');
+  openStack.push(el);
+  var target = el.querySelector('[data-autofocus]') ||
+               el.querySelector('button, input, select, textarea, a[href]');
+  if (target) {
+    setTimeout(function () { try { target.focus(); } catch (e) {} }, 40);
+  }
+}
+
+function closeModal(el) {
+  if (!el) return;
+  el.hidden = true;
+  var i = openStack.indexOf(el);
+  if (i > -1) openStack.splice(i, 1);
+  if (!openStack.length) document.body.classList.remove('vt-locked');
+  if (el._returnFocus && typeof el._returnFocus.focus === 'function') {
+    try { el._returnFocus.focus(); } catch (e) {}
+  }
+}
+
+function closeTopModal() {
+  if (openStack.length) closeModal(openStack[openStack.length - 1]);
+}
+
+document.addEventListener('keydown', function (e) {
+  if (!openStack.length) return;
+  var top = openStack[openStack.length - 1];
+
+  if (e.key === 'Escape') { e.preventDefault(); closeTopModal(); return; }
+
+  if (e.key === 'Tab') {
+    var focusables = $$(
+      'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), ' +
+      'select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      top
+    ).filter(function (n) { return n.offsetParent !== null || n === document.activeElement; });
+
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
+  }
+});
+
+$$('[data-close]', root).forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    closeModal(btn.closest('.vt-modal'));
   });
+});
+
+$$('.vt-modal', root).forEach(function (modal) {
+  modal.addEventListener('mousedown', function (e) {
+    if (e.target === modal) closeModal(modal);
+  });
+});
+
 
   /* =======================================================================
      PAYMENT DETAILS
