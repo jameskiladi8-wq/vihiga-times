@@ -49,7 +49,8 @@
        root (see asset checklist). The android-chrome
        192/512 icons are declared inside site.webmanifest.
   =========================================== -->
- <link rel="icon" type="image/png" href="https://ik.imagekit.io/vihigatimes/vihigatimes-logo-1.png?tr=w-64,h-64,c-at_max,f-png">
+  <link rel="icon" type="image/png"
+    href="https://ik.imagekit.io/vihigatimes/vihigatimes-logo-1.png?tr=w-64,h-64,c-at_max,f-png">
 
   <!-- ==========================================
        5. OPEN GRAPH SOCIAL SHARING
@@ -127,7 +128,11 @@
   <link rel="alternate" type="application/rss+xml" title="Vihiga Times — Latest Headlines" href="https://vihigatimes.co.ke/rss.xml">
   -->
   <!-- FIX preserved from the NEW site: anchor jumps land below the fixed header -->
-  <style>html { scroll-padding-top: 84px }</style>
+  <style>
+    html {
+      scroll-padding-top: 84px
+    }
+  </style>
 
   <!-- ==========================================
        11. STRUCTURED DATA / JSON-LD
@@ -202,7 +207,7 @@
   <meta name="business-profile-verification" content="pL0hcpkZ_VIeMB6dEU1Z1_iNlVPo7Rf9CvIBalxqSOk">
 
 
-  
+
 </head>
 
 <body id="top">
@@ -391,14 +396,14 @@
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-     <a class="brand" href="#top" aria-label="Vihiga Times home">
-  <span class="brand-mark" aria-hidden="true">
-    <img src="https://ik.imagekit.io/vihigatimes/vihigatimes-logo-1.png?tr=w-88,h-88,c-at_max,f-png"
-         alt="" width="44" height="44" decoding="async">
-  </span>
-  <span class="brand-text"><strong>Vihiga Times</strong><small>News &middot; Community &middot;
-      Business</small></span>
-</a>
+      <a class="brand" href="#top" aria-label="Vihiga Times home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="https://ik.imagekit.io/vihigatimes/vihigatimes-logo-1.png?tr=w-88,h-88,c-at_max,f-png" alt=""
+            width="44" height="44" decoding="async">
+        </span>
+        <span class="brand-text"><strong>Vihiga Times</strong><small>News &middot; Community &middot;
+            Business</small></span>
+      </a>
       <div class="header-actions">
         <button class="icon-btn" id="searchToggle" aria-label="Open search" aria-expanded="false"
           aria-controls="searchPanel"><svg>
@@ -1219,7 +1224,7 @@
         </div>
       </div>
     </section>
-    
+
 
 
 
@@ -3597,170 +3602,219 @@
     </svg>
 
 
-    
+
 
 
 
     <!-- ============ COMMUNITY HUB & DIARY ============ -->
-<section class="section container vt-diary" aria-labelledby="communityTitle">
-  <div class="section-head">
-    <div class="section-head-text">
-      <p class="section-kicker">Community</p>
-      <h2 class="section-title" id="communityTitle">What's happening in Vihiga</h2>
-    </div>
-    <div class="rail-nav">
-      <button class="icon-btn sm" type="button" data-rail="communityRail" data-dir="-1" aria-label="Scroll left">
-        <svg class="vt-ico"><use href="#vt-ico-chev-l" /></svg>
-      </button>
-      <button class="icon-btn sm" type="button" data-rail="communityRail" data-dir="1" aria-label="Scroll right">
-        <svg class="vt-ico"><use href="#vt-ico-chev-r" /></svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- TABS / CHIPS FOR FILTERING -->
-  <div class="vt-chips" id="communityChips" role="tablist" aria-label="Filter community content">
-    <button class="chip active" role="tab" aria-selected="true" tabindex="0" data-filter="All">All</button>
-    <button class="chip" role="tab" aria-selected="false" tabindex="-1" data-filter="Event">Events</button>
-    <button class="chip" role="tab" aria-selected="false" tabindex="-1" data-filter="Announcement">Announcements</button>
-    <button class="chip" role="tab" aria-selected="false" tabindex="-1" data-filter="Obituary">Obituaries</button>
-  </div>
-
-  <div class="vt-rail-wrap">
-    <div class="vt-rail vt-rail--diary" id="communityRail" aria-live="polite">
-
-      <!-- CARD 1: Event (Matches Modal 1: id="modal-card-1") -->
-      <article class="vt-tile vt-tile--event" data-type="Event" data-modal-target="modal-card-1">
-        <div class="vt-tile__media">
-          <img src="https://picsum.photos/seed/vt-heritage/800/1000" alt="" loading="lazy" decoding="async">
+    <section class="section container vt-diary" aria-labelledby="communityTitle">
+      <div class="section-head">
+        <div class="section-head-text">
+          <p class="section-kicker">Community</p>
+          <h2 class="section-title" id="communityTitle">What's happening in Vihiga</h2>
         </div>
-        <span class="vt-tile__shade" aria-hidden="true"></span>
-        <div class="vt-tile__body">
-          <span class="badge vt-tile__badge">Event</span>
-          <h3 class="vt-tile__title clamp-2">Vihiga Cultural Heritage Festival</h3>
-          <p class="vt-tile__desc clamp-2">Three days of music, dance, food and crafts at Mbale Grounds.</p>
-          <div class="vt-tile__meta">
-            <span><svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-cal" /></svg>12 Dec 2026</span>
-            <span><svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-clock" /></svg>10:00 AM – 6:00 PM</span>
-            <span><svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-pin" /></svg>Mbale Grounds</span>
-          </div>
-          <div class="vt-tile__foot">
-            <span class="vt-tile__views">
-              <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-eye" /></svg>
-              <span data-card-views="modal-card-1">0</span>
-            </span>
-            <span class="vt-tile__arrow" aria-hidden="true"><svg class="vt-ico"><use href="#vt-ico-arrow" /></svg></span>
-          </div>
+        <div class="rail-nav">
+          <button class="icon-btn sm" type="button" data-rail="communityRail" data-dir="-1" aria-label="Scroll left">
+            <svg class="vt-ico">
+              <use href="#vt-ico-chev-l" />
+            </svg>
+          </button>
+          <button class="icon-btn sm" type="button" data-rail="communityRail" data-dir="1" aria-label="Scroll right">
+            <svg class="vt-ico">
+              <use href="#vt-ico-chev-r" />
+            </svg>
+          </button>
         </div>
-        <button type="button" class="vt-tile__hit" aria-label="Open details"></button>
-      </article>
-
-      <!-- CARD 2: Event (Matches Modal 2: id="modal-card-2") -->
-      <article class="vt-tile vt-tile--event" data-type="Event" data-modal-target="modal-card-2">
-        <div class="vt-tile__media">
-          <img src="https://picsum.photos/seed/vt-cleanup/800/1000" alt="" loading="lazy" decoding="async">
-        </div>
-        <span class="vt-tile__shade" aria-hidden="true"></span>
-        <div class="vt-tile__body">
-          <span class="badge vt-tile__badge">Event</span>
-          <h3 class="vt-tile__title clamp-2">Vihiga Community Clean-Up Day</h3>
-          <p class="vt-tile__desc clamp-2">A countywide clean-up bringing together residents and traders.</p>
-          <div class="vt-tile__meta">
-            <span><svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-cal" /></svg>28 Nov 2026</span>
-            <span><svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-clock" /></svg>8:00 AM – 12:00 PM</span>
-            <span><svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-pin" /></svg>Vihiga Town</span>
-          </div>
-          <div class="vt-tile__foot">
-            <span class="vt-tile__views">
-              <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-eye" /></svg>
-              <span data-card-views="modal-card-2">0</span>
-            </span>
-            <span class="vt-tile__arrow" aria-hidden="true"><svg class="vt-ico"><use href="#vt-ico-arrow" /></svg></span>
-          </div>
-        </div>
-        <button type="button" class="vt-tile__hit" aria-label="Open details"></button>
-      </article>
-
-      <!-- CARD 3: Announcement (Matches Modal 3: id="modal-card-3") -->
-      <article class="vt-tile vt-tile--announcement" data-type="Announcement" data-modal-target="modal-card-3">
-        <div class="vt-tile__media">
-          <img src="https://picsum.photos/seed/vt-water/800/1000" alt="" loading="lazy" decoding="async">
-        </div>
-        <span class="vt-tile__shade" aria-hidden="true"></span>
-        <div class="vt-tile__body">
-          <span class="badge vt-tile__badge">Announcement</span>
-          <h3 class="vt-tile__title clamp-2">Scheduled water maintenance in Mbale</h3>
-          <p class="vt-tile__desc clamp-2">Vihiga Water Services informs residents of supply interruption for repairs.</p>
-          <div class="vt-tile__meta">
-            <span><svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-cal" /></svg>20 Nov 2026</span>
-            <span><svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-pin" /></svg>Mbale Town</span>
-          </div>
-          <div class="vt-tile__foot">
-            <span class="vt-tile__views">
-              <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-eye" /></svg>
-              <span data-card-views="modal-card-3">0</span>
-            </span>
-            <span class="vt-tile__arrow" aria-hidden="true"><svg class="vt-ico"><use href="#vt-ico-arrow" /></svg></span>
-          </div>
-        </div>
-        <button type="button" class="vt-tile__hit" aria-label="Open details"></button>
-      </article>
-
-      <!-- CARD 4: Obituary (Matches Modal 4: id="modal-card-4") -->
-      <article class="vt-tile vt-tile--obituary" data-type="Obituary" data-modal-target="modal-card-4">
-        <div class="vt-tile__media">
-          <img src="https://ik.imagekit.io/vihigatimes/sports/obituaries/obituary%201.jpg" alt="Portrait" loading="lazy" decoding="async">
-        </div>
-        <span class="vt-tile__shade" aria-hidden="true"></span>
-        <div class="vt-tile__body">
-          <span class="badge vt-tile__badge">Obituary</span>
-          <h3 class="vt-tile__title clamp-2">Mzee John Ominde</h3>
-          <p class="vt-tile__desc clamp-2">Passed away peacefully at his home in Mudete on 15 Nov 2026, aged 78.</p>
-          <div class="vt-tile__meta">
-            <span><svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-cal" /></svg>11 Dec 2026</span>
-            <span><svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-pin" /></svg>Vihiga</span>
-          </div>
-          <div class="vt-tile__foot">
-            <span class="vt-tile__views">
-              <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-eye" /></svg>
-              <span data-card-views="modal-card-4">0</span>
-            </span>
-            <span class="vt-tile__arrow" aria-hidden="true"><svg class="vt-ico"><use href="#vt-ico-arrow" /></svg></span>
-          </div>
-        </div>
-        <button type="button" class="vt-tile__hit" aria-label="Open details"></button>
-      </article>
-
-    </div>
-  </div>
-  
-  <!-- Empty state if filter yields no results -->
-  <div id="communityEmpty" class="empty-state" style="display: none; text-align: center; padding: 40px 0; color: #666;">
-    <p>No items match this filter.</p>
-  </div>
-</section>
-
-<!-- ============ SHARED COMMUNITY MODAL (Visible Overlay) ============ -->
-<div class="modal" id="vtModal" aria-hidden="true">
-  <div class="modal-overlay" data-vt-close></div>
-  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="vtModalTitle">
-    <div class="modal-head">
-      <div>
-        <!-- Title and kicker will be populated from the hidden modal data -->
-        <p class="modal-kicker" id="vtModalKicker"></p>
-        <h2 id="vtModalTitle"></h2>
       </div>
-      <button class="icon-btn sm modal-close" type="button" data-vt-close aria-label="Close">
-        <svg class="vt-ico"><use href="#vt-ico-close" /></svg>
-      </button>
-    </div>
-    <!-- Modal body content is injected here by JavaScript -->
-    <div class="modal-body" id="vtModalBody"></div>
-  </div>
-</div>
 
-<!-- ============ HIDDEN MODAL DATA (Replaces <template> tags) ============ -->
-<!-- 
+      <!-- TABS / CHIPS FOR FILTERING -->
+      <div class="vt-chips" id="communityChips" role="tablist" aria-label="Filter community content">
+        <button class="chip active" role="tab" aria-selected="true" tabindex="0" data-filter="All">All</button>
+        <button class="chip" role="tab" aria-selected="false" tabindex="-1" data-filter="Event">Events</button>
+        <button class="chip" role="tab" aria-selected="false" tabindex="-1"
+          data-filter="Announcement">Announcements</button>
+        <button class="chip" role="tab" aria-selected="false" tabindex="-1" data-filter="Obituary">Obituaries</button>
+      </div>
+
+      <div class="vt-rail-wrap">
+        <div class="vt-rail vt-rail--diary" id="communityRail" aria-live="polite">
+
+          <!-- CARD 1: Event (Matches Modal 1: id="modal-card-1") -->
+          <article class="vt-tile vt-tile--event" data-type="Event" data-modal-target="modal-card-1">
+            <div class="vt-tile__media">
+              <img src="https://ik.imagekit.io/vihigatimes/sports/obituaries/Bright%20Community%20Donation%20Day.png"
+                alt="Charity Drive for Children at Yoyo Children's Home" loading="lazy" decoding="async">
+            </div>
+            <span class="vt-tile__shade" aria-hidden="true"></span>
+            <div class="vt-tile__body">
+              <span class="badge vt-tile__badge">Event</span>
+              <h3 class="vt-tile__title clamp-2">Charity Drive for Children at Yoyo Children's Home</h3>
+              <p class="vt-tile__desc clamp-2">Roboa's Open Crew is set to hold a charity drive aimed at supporting
+                children at Yoyo Children's Home in Kegoye, Vihiga County.</p>
+              <div class="vt-tile__meta">
+                <span><svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-cal" />
+                  </svg>12 Dec 2026</span>
+                <span><svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-clock" />
+                  </svg>9:00 AM – 3:00 PM</span>
+                <span><svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-pin" />
+                  </svg>Yoyo Children's Home in Kegoye</span>
+              </div>
+              <div class="vt-tile__foot">
+                <span class="vt-tile__views">
+                  <svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-eye" />
+                  </svg>
+                  <span data-card-views="modal-card-1">78</span>
+                </span>
+                <span class="vt-tile__arrow" aria-hidden="true"><svg class="vt-ico">
+                    <use href="#vt-ico-arrow" />
+                  </svg></span>
+              </div>
+            </div>
+            <button type="button" class="vt-tile__hit" aria-label="Open details"></button>
+          </article>
+
+          <!-- CARD 2: Event (Matches Modal 2: id="modal-card-2") -->
+          <article class="vt-tile vt-tile--event" data-type="Event" data-modal-target="modal-card-2">
+            <div class="vt-tile__media">
+              <img src="https://ik.imagekit.io/vihigatimes/sports/obituaries/wema%20dairy.png?updatedAt=1797151587893"
+                alt="Wema Dairy and Dairy Networks Offer Free Dairy Training" loading="lazy" decoding="async">
+            </div>
+            <span class="vt-tile__shade" aria-hidden="true"></span>
+            <div class="vt-tile__body">
+              <span class="badge vt-tile__badge">Event</span>
+              <h3 class="vt-tile__title clamp-2">Free Dairy Training</h3>
+              <p class="vt-tile__desc clamp-2">Wema Dairy and Dairy Networks Offer Free Dairy Training</p>
+              <div class="vt-tile__meta">
+                <span><svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-cal" />
+                  </svg>11 Dec 2026</span>
+                <span><svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-clock" />
+                  </svg>8:00 AM – 4:00 PM</span>
+                <span><svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-pin" />
+                  </svg>Madzu, Vihiga</span>
+              </div>
+              <div class="vt-tile__foot">
+                <span class="vt-tile__views">
+                  <svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-eye" />
+                  </svg>
+                  <span data-card-views="modal-card-2">300</span>
+                </span>
+                <span class="vt-tile__arrow" aria-hidden="true"><svg class="vt-ico">
+                    <use href="#vt-ico-arrow" />
+                  </svg></span>
+              </div>
+            </div>
+            <button type="button" class="vt-tile__hit" aria-label="Open details"></button>
+          </article>
+
+          <!-- CARD 3: Announcement (Matches Modal 3: id="modal-card-3") 
+          <article class="vt-tile vt-tile--announcement" data-type="Announcement" data-modal-target="modal-card-3">
+            <div class="vt-tile__media">
+              <img src="https://picsum.photos/seed/vt-water/800/1000" alt="" loading="lazy" decoding="async">
+            </div>
+            <span class="vt-tile__shade" aria-hidden="true"></span>
+            <div class="vt-tile__body">
+              <span class="badge vt-tile__badge">Announcement</span>
+              <h3 class="vt-tile__title clamp-2">Scheduled water maintenance in Mbale</h3>
+              <p class="vt-tile__desc clamp-2">Vihiga Water Services informs residents of supply interruption for
+                repairs.</p>
+              <div class="vt-tile__meta">
+                <span><svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-cal" />
+                  </svg>20 Nov 2026</span>
+                <span><svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-pin" />
+                  </svg>Mbale Town</span>
+              </div>
+              <div class="vt-tile__foot">
+                <span class="vt-tile__views">
+                  <svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-eye" />
+                  </svg>
+                  <span data-card-views="modal-card-3">0</span>
+                </span>
+                <span class="vt-tile__arrow" aria-hidden="true"><svg class="vt-ico">
+                    <use href="#vt-ico-arrow" />
+                  </svg></span>
+              </div>
+            </div>
+            <button type="button" class="vt-tile__hit" aria-label="Open details"></button>
+          </article>
+-->
+          <!-- CARD 4: Obituary (Matches Modal 4: id="modal-card-4") -->
+          <article class="vt-tile vt-tile--obituary" data-type="Obituary" data-modal-target="modal-card-4">
+            <div class="vt-tile__media">
+              <img src="https://ik.imagekit.io/vihigatimes/sports/obituaries/obituary%201.jpg" alt="Portrait"
+                loading="lazy" decoding="async">
+            </div>
+            <span class="vt-tile__shade" aria-hidden="true"></span>
+            <div class="vt-tile__body">
+              <span class="badge vt-tile__badge">Obituary</span>
+              <h3 class="vt-tile__title clamp-2">Mr. Adram Kimiya</h3>
+              <p class="vt-tile__desc clamp-2">Former Majengo Market Chairman.</p>
+              <div class="vt-tile__meta">
+                <span><svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-cal" />
+                  </svg>11 Dec 2026</span>
+                <span><svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-pin" />
+                  </svg>Vihiga</span>
+              </div>
+              <div class="vt-tile__foot">
+                <span class="vt-tile__views">
+                  <svg class="vt-ico" aria-hidden="true">
+                    <use href="#vt-ico-eye" />
+                  </svg>
+                  <span data-card-views="modal-card-4">0</span>
+                </span>
+                <span class="vt-tile__arrow" aria-hidden="true"><svg class="vt-ico">
+                    <use href="#vt-ico-arrow" />
+                  </svg></span>
+              </div>
+            </div>
+            <button type="button" class="vt-tile__hit" aria-label="Open details"></button>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Empty state if filter yields no results -->
+      <div id="communityEmpty" class="empty-state"
+        style="display: none; text-align: center; padding: 40px 0; color: #666;">
+        <p>No items match this filter.</p>
+      </div>
+    </section>
+
+    <!-- ============ SHARED COMMUNITY MODAL (Visible Overlay) ============ -->
+    <div class="modal" id="vtModal" aria-hidden="true">
+      <div class="modal-overlay" data-vt-close></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="vtModalTitle">
+        <div class="modal-head">
+          <div>
+            <!-- Title and kicker will be populated from the hidden modal data -->
+            <p class="modal-kicker" id="vtModalKicker"></p>
+            <h2 id="vtModalTitle"></h2>
+          </div>
+          <button class="icon-btn sm modal-close" type="button" data-vt-close aria-label="Close">
+            <svg class="vt-ico">
+              <use href="#vt-ico-close" />
+            </svg>
+          </button>
+        </div>
+        <!-- Modal body content is injected here by JavaScript -->
+        <div class="modal-body" id="vtModalBody"></div>
+      </div>
+    </div>
+
+    <!-- ============ HIDDEN MODAL DATA (Replaces <template> tags) ============ -->
+    <!-- 
   INSTRUCTIONS FOR ADDING/REPLACING CONTENT:
   1. CARDS: Add a new <article class="vt-tile" data-type="Event" data-modal-target="modal-card-X">. 
      Update the image, title, description, and meta info. 
@@ -3771,112 +3825,190 @@
      Replace all dummy text, images, and dates with your actual content.
   3. MATCHING: Card 1 matches Modal 1 (modal-card-1), Card 2 matches Modal 2 (modal-card-2), etc.
 -->
-<div id="modal-data-container" hidden>
+    <div id="modal-data-container" hidden>
 
-  <!-- MODAL 1: Matches Card 1 (data-modal-target="modal-card-1") -->
-  <div id="modal-card-1">
-    <p class="modal-kicker">Event</p>
-    <p class="modal-title">Vihiga Cultural Heritage Festival</p>
-    <div class="modal-hero">
-      <img src="https://picsum.photos/seed/vt-heritage/800/1000" alt="Vihiga Cultural Heritage Festival" loading="lazy" decoding="async">
-    </div>
-    <div class="modal-prose" style="margin-top:14px">
-      <div class="meta" style="margin-bottom:10px">
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-eye" /></svg>
-        <span><strong data-modal-views>0</strong> views</span>
-      </div>
-      <div class="meta">
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-cal" /></svg><span>12 Dec 2026</span>
-        <span class="dot" aria-hidden="true"></span>
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-clock" /></svg><span>10:00 AM – 6:00 PM</span>
-        <span class="dot" aria-hidden="true"></span>
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-pin" /></svg><span>Mbale Grounds</span>
-      </div>
-      <div style="height:12px"></div>
-      <p>The Vihiga Cultural Heritage Festival returns for its third year, celebrating the music, dance, cuisine and crafts of the Maragoli, Tiriki, and Bunyore communities.</p>
-      <p>Entry is free for children under 12.</p>
-      <p style="margin-top:12px"><strong>Organizer:</strong> Vihiga County Department of Culture</p>
-      <p><strong>Contact:</strong> events@vihigatimes.co.ke</p>
-    </div>
-  </div>
+      <!-- MODAL 1: Matches Card 1 (data-modal-target="modal-card-1") -->
+      <div id="modal-card-1">
+        <p class="modal-kicker">Event</p>
+        <p class="modal-title">Charity Drive for Children at Yoyo Children's Home</p>
+        <div class="modal-hero">
+          <img src="https://ik.imagekit.io/vihigatimes/sports/obituaries/Bright%20Community%20Donation%20Day.png"
+            alt="Roboa's Open Crew Announces Charity Drive for Children at Yoyo Children's Home" loading="lazy"
+            decoding="async">
+        </div>
+        <div class="modal-prose" style="margin-top:14px">
+          <div class="meta" style="margin-bottom:10px">
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-eye" />
+            </svg>
+            <span><strong data-modal-views>78</strong> views</span>
+          </div>
+          <div class="meta">
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-cal" />
+            </svg><span>12 Dec 2026</span>
+            <span class="dot" aria-hidden="true"></span>
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-clock" />
+            </svg><span>9:00 AM – 3:00 PM</span>
+            <span class="dot" aria-hidden="true"></span>
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-pin" />
+            </svg><span>Children's Home in Kegoye</span>
+          </div>
+          <div style="height:12px"></div>
+          <p>Roboa's Open Crew is set to hold a charity drive aimed at supporting children at Yoyo Children's Home in
+            Kegoye, Vihiga County.
 
-  <!-- MODAL 2: Matches Card 2 (data-modal-target="modal-card-2") -->
-  <div id="modal-card-2">
-    <p class="modal-kicker">Event</p>
-    <p class="modal-title">Vihiga Community Clean-Up Day</p>
-    <div class="modal-hero">
-      <img src="https://picsum.photos/seed/vt-cleanup/800/1000" alt="Vihiga Community Clean-Up Day" loading="lazy" decoding="async">
-    </div>
-    <div class="modal-prose" style="margin-top:14px">
-      <div class="meta" style="margin-bottom:10px">
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-eye" /></svg>
-        <span><strong data-modal-views>0</strong> views</span>
-      </div>
-      <div class="meta">
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-cal" /></svg><span>28 Nov 2026</span>
-        <span class="dot" aria-hidden="true"></span>
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-clock" /></svg><span>8:00 AM – 12:00 PM</span>
-        <span class="dot" aria-hidden="true"></span>
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-pin" /></svg><span>Vihiga Town</span>
-      </div>
-      <div style="height:12px"></div>
-      <p>Join fellow residents for a countywide clean-up. Gloves, bags and refreshments will be provided at the assembly point near the county offices.</p>
-      <p style="margin-top:12px"><strong>Organizer:</strong> Vihiga Youth Environmental Network</p>
-      <p><strong>Contact:</strong> 0722 000 100</p>
-    </div>
-  </div>
+            The charitable event is scheduled for Saturday, December 12, 2026, running from 9:00 AM to 3:00 PM. The
+            initiative seeks to bring together well-wishers and members of the community to support children through
+            donations of essential items.
 
-  <!-- MODAL 3: Matches Card 3 (data-modal-target="modal-card-3") -->
-  <div id="modal-card-3">
-    <p class="modal-kicker">Announcement</p>
-    <p class="modal-title">Scheduled water maintenance in Mbale</p>
-    <div class="modal-hero">
-      <img src="https://picsum.photos/seed/vt-water/800/1000" alt="Water maintenance" loading="lazy" decoding="async">
-    </div>
-    <div class="modal-prose" style="margin-top:14px">
-      <div class="meta" style="margin-bottom:10px">
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-eye" /></svg>
-        <span><strong data-modal-views>0</strong> views</span>
-      </div>
-      <div class="meta">
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-cal" /></svg><span>20 Nov 2026</span>
-        <span class="dot" aria-hidden="true"></span>
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-pin" /></svg><span>Mbale Town</span>
-      </div>
-      <div style="height:12px"></div>
-      <p>Vihiga Water Services informs residents that supply will be interrupted on 22 Nov from 8:00 AM to 4:00 PM to allow scheduled repairs on the main line.</p>
-      <p>Affected areas include Mbale town centre, Kidundu, and parts of Chavakali.</p>
-      <p style="margin-top:12px"><strong>Contact:</strong> 0800 720 100</p>
-    </div>
-  </div>
+            According to the event announcement, members of the public are encouraged to contribute clothes, shoes and
+            other necessities to help improve the well-being of the children at the home.
 
-  <!-- MODAL 4: Matches Card 4 (data-modal-target="modal-card-4") -->
-  <div id="modal-card-4">
-    <p class="modal-kicker">Obituary</p>
-    <p class="modal-title">Mzee John Ominde</p>
-    <div class="modal-hero vt-modal-hero--portrait">
-      <img src="https://ik.imagekit.io/vihigatimes/sports/obituaries/obituary%201.jpg" alt="Portrait of Mzee John Ominde" loading="lazy" decoding="async">
-    </div>
-    <div class="modal-prose" style="margin-top:14px">
-      <div class="meta" style="margin-bottom:10px">
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-eye" /></svg>
-        <span><strong data-modal-views>0</strong> views</span>
-      </div>
-      <div class="meta">
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-cal" /></svg><span>11 Dec 2026</span>
-        <span class="dot" aria-hidden="true"></span><span>😭</span><span class="dot" aria-hidden="true"></span>
-        <svg class="vt-ico" aria-hidden="true"><use href="#vt-ico-pin" /></svg><span>Vihiga</span>
-      </div>
-      <div style="height:12px"></div>
-      <p>Mzee John Ominde passed away peacefully at his home in Mudete on 15 Nov 2026, aged 78.</p>
-      <p>He was a respected elder, a founding member of the Mudete Farmers Cooperative, and a mentor to many young people in the community.</p>
-      <p style="margin-top:12px"><strong>Family:</strong> Husband to the late Mama Ruth Ominde; father of seven; grandfather of eighteen.</p>
-      <p><strong>Funeral arrangements:</strong> Requiem mass on 28 Nov 2026 at Mudete Catholic Church, followed by burial at his home in Madzuu.</p>
-      <p><strong>Contact:</strong> 0722 000 200</p>
-    </div>
-  </div>
+            The organisers are also appealing to well-wishers to submit their donations early to help with preparations
+            ahead of the event.
 
-</div>
+            The charity drive aims to demonstrate the power of community support and encourage people to work together
+            in bringing happiness and hope to children in need.</p>
+
+          <p style="margin-top:12px"><strong> Event Details:</strong><br>
+            - Organiser: Roboa's Open Crew<br>
+            - Event: Charity Drive<br>
+            - Date: Saturday, December 12, 2026<br>
+            - Time: 9:00 AM – 3:00 PM<br>
+            - Venue: Yoyo Children's Home, Kegoye, Vihiga County<br>
+            - Donations: Clothes, shoes and other necessities.<br>
+            For more information or contributions, contact:<br>
+            - Morgan Kegode (Treasurer): 0757894229 <br>
+            - Anzelne Kaseyani (Contact): 0769819496<br>
+            Community members and well-wishers are encouraged to join hands with Roboa's Open Crew in making a
+            difference in the lives of the children.</p>
+          <p><strong>Contact vihigaTime: 0769882553</strong> </p>
+        </div>
+      </div>
+
+
+      <!-- MODAL 2: Matches Card 2 (data-modal-target="modal-card-2") -->
+      <div id="modal-card-2">
+        <p class="modal-kicker">Event</p>
+        <p class="modal-title">Free Dairy Training</p>
+        <div class="modal-hero">
+          <img src="https://ik.imagekit.io/vihigatimes/sports/obituaries/wema%20dairy.png?updatedAt=1797151587893"
+            alt="Wema Dairy and Dairy Networks Offer Free Dairy Training" loading="lazy" decoding="async">
+        </div>
+        <div class="modal-prose" style="margin-top:14px">
+          <div class="meta" style="margin-bottom:10px">
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-eye" />
+            </svg>
+            <span><strong data-modal-views>0</strong> views</span>
+          </div>
+          <div class="meta">
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-cal" />
+            </svg><span>11 Dec 2026</span>
+            <span class="dot" aria-hidden="true"></span>
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-clock" />
+            </svg><span>8:00 AM – 4:00 PM</span>
+            <span class="dot" aria-hidden="true"></span>
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-pin" />
+            </svg><span> Vihiga, Madzu</span>
+          </div>
+          <div style="height:12px"></div>
+          <p>Wema Dairy and Dairy Networks are jointly holding a free dairy training for farmers on Friday, December 11,
+            and Saturday, December 12, 2026. It takes place at Makanya Friends Church in Madzuu, Mungoma, Vihiga
+            Sub-county, Vihiga County.
+
+            The training is called "Learn, Improve, Grow." It aims to help farmers run more productive and profitable
+            dairy businesses.</p>
+          <p style="margin-top:12px"><strong> Topics include:</strong>Good dairy farming practices<br>
+
+            Feeding for high milk production<br>
+
+            Milk quality and hygiene<br>
+
+            Animal health and disease control<br>
+
+            Breeding and reproduction<br>
+
+            Dairy business management<br>
+
+            The training is free, and all dairy farmers in the area are encouraged to attend.
+
+          </p>
+          <p><strong>Contacts:</strong> 0115570603, 0718034614, 0723500490, 0713553054</p>
+        </div>
+      </div>
+
+      <!-- MODAL 3: Matches Card 3 (data-modal-target="modal-card-3") 
+      <div id="modal-card-3">
+        <p class="modal-kicker">Announcement</p>
+        <p class="modal-title">Scheduled water maintenance in Mbale</p>
+        <div class="modal-hero">
+          <img src="https://picsum.photos/seed/vt-water/800/1000" alt="Water maintenance" loading="lazy"
+            decoding="async">
+        </div>
+        <div class="modal-prose" style="margin-top:14px">
+          <div class="meta" style="margin-bottom:10px">
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-eye" />
+            </svg>
+            <span><strong data-modal-views>0</strong> views</span>
+          </div>
+          <div class="meta">
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-cal" />
+            </svg><span>20 Nov 2026</span>
+            <span class="dot" aria-hidden="true"></span>
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-pin" />
+            </svg><span>Mbale Town</span>
+          </div>
+          <div style="height:12px"></div>
+          <p>Vihiga Water Services informs residents that supply will be interrupted on 22 Nov from 8:00 AM to 4:00 PM
+            to allow scheduled repairs on the main line.</p>
+          <p>Affected areas include Mbale town centre, Kidundu, and parts of Chavakali.</p>
+          <p style="margin-top:12px"><strong>Contact:</strong> 0800 720 100</p>
+        </div>
+      </div> -->
+
+      <!-- MODAL 4: Matches Card 4 (data-modal-target="modal-card-4") -->
+      <div id="modal-card-4">
+        <p class="modal-kicker">Obituary</p>
+        <p class="modal-title"> Mr. Adram Kimiya</p>
+        <div class="modal-hero vt-modal-hero--portrait">
+          <img src="https://ik.imagekit.io/vihigatimes/sports/obituaries/obituary%201.jpg"
+            alt="Portrait of  Mr. Adram Kimiya" loading="lazy" decoding="async">
+        </div>
+        <div class="modal-prose" style="margin-top:14px">
+          <div class="meta" style="margin-bottom:10px">
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-eye" />
+            </svg>
+            <span><strong data-modal-views>0</strong> views</span>
+          </div>
+          <div class="meta">
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-cal" />
+            </svg><span>11 Dec 2026</span>
+            <span class="dot" aria-hidden="true"></span><span>😭</span><span class="dot" aria-hidden="true"></span>
+            <svg class="vt-ico" aria-hidden="true">
+              <use href="#vt-ico-pin" />
+            </svg><span>Vihiga</span>
+          </div>
+          <div style="height:12px"></div>
+          <p>Former Majengo Market Chairman, Mr. Adram Kimiya, has passed away. He also served for many years as a Board of Governors (BOG) member at Keveye Vocational Training Centre in Vihiga County.</p>
+          <p>Our heartfelt condolences go out to his family, friends, colleagues and the entire Majengo and Keveye communities during this difficult time. May they find strength and comfort, and may his soul rest in eternal peace.</p>
+   
+         
+        </div>
+      </div>
+
+    </div>
 
 
 
@@ -4144,7 +4276,7 @@
           </svg></button>
       </div>
       <div class="vt-full-market">
-        <a class="vt-btn vt-btn--primary" href="vihiga-market-place/index.html" 
+        <a class="vt-btn vt-btn--primary" href="vihiga-market-place/index.html"
           aria-label="Visit the full Vihiga Times Marketplace"><svg class="ico" aria-hidden="true">
             <use href="" />
           </svg> Visit Full Marketplace</a>
@@ -4991,7 +5123,7 @@
       <div class="footer-col">
         <h4>Community</h4>
         <ul>
-          
+
           <li><a href="#eventsRail">Public Notices</a></li>
           <li><a href="#submitTitle">Submit a Story</a></li>
           <li><a href="#vt-marketplace">Marketplace</a></li>
@@ -5009,19 +5141,19 @@
       <div class="footer-col">
         <h4>Legal</h4>
         <ul>
-          <li><a href="privacy-policy.html" >Privacy Policy</a></li>
-          <li><a href="terms-of-service.html" >Terms of Service</a></li>
-          <li><a href="disclaimer.html" >Disclaimer</a></li>
-          <li><a href="cookie-policy.html" >Cookie Policy</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-of-service.html">Terms of Service</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+          <li><a href="cookie-policy.html">Cookie Policy</a></li>
         </ul>
       </div>
     </div>
     <div class="container footer-bottom">
       <span>&copy; 2026 Vihiga Times. All rights reserved.</span>
       <span class="footer-legal">
-        <a href="about-us.html" >About Us</a>
+        <a href="about-us.html">About Us</a>
         <a href="contact.html">Contact</a>
-        <a href="advertise.html" >Advertise</a>
+        <a href="advertise.html">Advertise</a>
       </span>
     </div>
   </footer>
@@ -5144,149 +5276,149 @@
 
 
 
-<script>
-/* =====================================================================
-VIHIGA TIMES — INTERACTIVITY ONLY
-FIXES APPLIED:
-- initForms() implemented (was called but undefined -> crashed boot)
-- openBizModal / openAdvertiseModal / openEventModal / openJobModal /
-  openHubModal / openSubmitModal implemented (were undefined -> threw)
-- initAreaFilter now finds #areaName (HTML typo "aeaName" corrected)
-- initSearch uses real selectors (#bizDirectoryGrid, .vt-tile) and
-  opens community modals / new-tab links correctly
-- Removed duplicate initHubTabs (conflicted with hub module) and dead
-  initBusinessSearch (wrong IDs; directory has its own script)
-- Removed duplicate rail-nav binding in hub module (double scrolling)
-- Scroll-spy restored for Market / Business bottom-nav buttons
-- BOTTOM NAV REPAIR: Market / Business now resolve to the real section
-  containers (#vt-marketplace, #bizDirectory) instead of relying on a
-  silent heading-ID lookup; active state is set on tap and the scroll
-  spy observes whole sections so it stays correct after a jump.
-- COMMUNITY HUB REFACTOR: Removed <template> reliance. JS now clones 
-  hidden HTML <div> blocks directly. No text, images, or icons in JS.
-===================================================================== */
-(function () {
-  'use strict';
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.prototype.slice.call(root.querySelectorAll(sel));
-  const WA_NUMBER = '254769882553';
-  const escapeHtml = (str) => String(str).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
+  <script>
+    /* =====================================================================
+    VIHIGA TIMES — INTERACTIVITY ONLY
+    FIXES APPLIED:
+    - initForms() implemented (was called but undefined -> crashed boot)
+    - openBizModal / openAdvertiseModal / openEventModal / openJobModal /
+      openHubModal / openSubmitModal implemented (were undefined -> threw)
+    - initAreaFilter now finds #areaName (HTML typo "aeaName" corrected)
+    - initSearch uses real selectors (#bizDirectoryGrid, .vt-tile) and
+      opens community modals / new-tab links correctly
+    - Removed duplicate initHubTabs (conflicted with hub module) and dead
+      initBusinessSearch (wrong IDs; directory has its own script)
+    - Removed duplicate rail-nav binding in hub module (double scrolling)
+    - Scroll-spy restored for Market / Business bottom-nav buttons
+    - BOTTOM NAV REPAIR: Market / Business now resolve to the real section
+      containers (#vt-marketplace, #bizDirectory) instead of relying on a
+      silent heading-ID lookup; active state is set on tap and the scroll
+      spy observes whole sections so it stays correct after a jump.
+    - COMMUNITY HUB REFACTOR: Removed <template> reliance. JS now clones 
+      hidden HTML <div> blocks directly. No text, images, or icons in JS.
+    ===================================================================== */
+    (function () {
+      'use strict';
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) => Array.prototype.slice.call(root.querySelectorAll(sel));
+      const WA_NUMBER = '254769882553';
+      const escapeHtml = (str) => String(str).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
 
-  /* ---------- Toast ---------- */
-  let toastTimer = null;
-  function showToast(msg) {
-    const el = $('#toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
-  }
-
-  /* ---------- Clipboard ---------- */
-  async function copyToClipboard(text) {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
+      /* ---------- Toast ---------- */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('#toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
       }
-      showToast('Link copied to clipboard.');
-      return true;
-    } catch (err) {
-      showToast('Could not copy automatically. The link is: ' + text);
-      return false;
-    }
-  }
 
-  /* ---------- Web Share ---------- */
-  async function shareItem(data) {
-    const { title, text, url } = data;
-    if (navigator.share) {
-      try { await navigator.share({ title, text, url }); return; }
-      catch (err) { if (err && err.name === 'AbortError') return; }
-    }
-    copyToClipboard(url || window.location.href);
-  }
+      /* ---------- Clipboard ---------- */
+      async function copyToClipboard(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast('Link copied to clipboard.');
+          return true;
+        } catch (err) {
+          showToast('Could not copy automatically. The link is: ' + text);
+          return false;
+        }
+      }
 
-  /* ---------- Reusable modal ---------- */
-  const modalEl = $('#modal');
-  const modalBody = $('#modalBody');
-  const modalFoot = $('#modalFoot');
-  const modalTitle = $('#modalTitle');
-  const modalKicker = $('#modalKicker');
-  const modalDialog = $('#modalDialog');
-  let lastFocused = null;
+      /* ---------- Web Share ---------- */
+      async function shareItem(data) {
+        const { title, text, url } = data;
+        if (navigator.share) {
+          try { await navigator.share({ title, text, url }); return; }
+          catch (err) { if (err && err.name === 'AbortError') return; }
+        }
+        copyToClipboard(url || window.location.href);
+      }
 
-  function openModal(opts) {
-    lastFocused = document.activeElement;
-    if (modalKicker) {
-      modalKicker.textContent = opts.kicker || '';
-      modalKicker.style.display = opts.kicker ? '' : 'none';
-    }
-    if (modalTitle) modalTitle.textContent = opts.title || '';
-    if (modalBody) modalBody.innerHTML = opts.body || '';
-    if (modalFoot) {
-      modalFoot.innerHTML = opts.foot || '';
-      modalFoot.style.display = opts.foot ? '' : 'none';
-    }
-    if (modalDialog) modalDialog.classList.toggle('narrow', !!opts.narrow);
-    if (modalEl) {
-      modalEl.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      requestAnimationFrame(() => modalEl.classList.add('visible'));
-      setTimeout(() => {
-        const t = modalEl.querySelector('input, select, textarea, button:not([data-modal-close])');
-        if (t) t.focus({ preventScroll: true });
-      }, 120);
-    }
-  }
+      /* ---------- Reusable modal ---------- */
+      const modalEl = $('#modal');
+      const modalBody = $('#modalBody');
+      const modalFoot = $('#modalFoot');
+      const modalTitle = $('#modalTitle');
+      const modalKicker = $('#modalKicker');
+      const modalDialog = $('#modalDialog');
+      let lastFocused = null;
 
-  function closeModal() {
-    if (!modalEl) return;
-    modalEl.classList.remove('visible');
-    document.body.style.overflow = '';
-    setTimeout(() => {
-      modalEl.classList.remove('open');
-      if (modalBody) modalBody.innerHTML = '';
-      if (modalFoot) modalFoot.innerHTML = '';
-    }, 240);
-    if (lastFocused && typeof lastFocused.focus === 'function') {
-      lastFocused.focus({ preventScroll: true });
-    }
-  }
+      function openModal(opts) {
+        lastFocused = document.activeElement;
+        if (modalKicker) {
+          modalKicker.textContent = opts.kicker || '';
+          modalKicker.style.display = opts.kicker ? '' : 'none';
+        }
+        if (modalTitle) modalTitle.textContent = opts.title || '';
+        if (modalBody) modalBody.innerHTML = opts.body || '';
+        if (modalFoot) {
+          modalFoot.innerHTML = opts.foot || '';
+          modalFoot.style.display = opts.foot ? '' : 'none';
+        }
+        if (modalDialog) modalDialog.classList.toggle('narrow', !!opts.narrow);
+        if (modalEl) {
+          modalEl.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          requestAnimationFrame(() => modalEl.classList.add('visible'));
+          setTimeout(() => {
+            const t = modalEl.querySelector('input, select, textarea, button:not([data-modal-close])');
+            if (t) t.focus({ preventScroll: true });
+          }, 120);
+        }
+      }
 
-  /* ---------- Read card data ---------- */
-  function readCard(el) {
-    const root = el.closest('.card, .story-row, .side-card, .event-card, .job-card, .biz-card, .hub-card, .vt-tile');
-    if (!root) return null;
-    const img = root.querySelector('img');
-    const badge = root.querySelector('.badge');
-    const titleEl = root.querySelector('.card-title, .vt-tile__title, h3');
-    const descEl = root.querySelector('.card-desc, .row-desc, .vt-tile__desc');
-    return {
-      root: root,
-      image: img ? img.src : '',
-      imageAlt: img ? (img.alt || '') : '',
-      category: badge ? badge.textContent.trim() : 'Listing',
-      title: titleEl ? titleEl.textContent.trim() : '',
-      description: descEl ? descEl.textContent.trim() : ''
-    };
-  }
+      function closeModal() {
+        if (!modalEl) return;
+        modalEl.classList.remove('visible');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          modalEl.classList.remove('open');
+          if (modalBody) modalBody.innerHTML = '';
+          if (modalFoot) modalFoot.innerHTML = '';
+        }, 240);
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus({ preventScroll: true });
+        }
+      }
 
-  /* ---------- Share block ---------- */
-  function shareBlockHTML(title, label, url, text) {
-    const shareUrl = url || window.location.href;
-    return `
+      /* ---------- Read card data ---------- */
+      function readCard(el) {
+        const root = el.closest('.card, .story-row, .side-card, .event-card, .job-card, .biz-card, .hub-card, .vt-tile');
+        if (!root) return null;
+        const img = root.querySelector('img');
+        const badge = root.querySelector('.badge');
+        const titleEl = root.querySelector('.card-title, .vt-tile__title, h3');
+        const descEl = root.querySelector('.card-desc, .row-desc, .vt-tile__desc');
+        return {
+          root: root,
+          image: img ? img.src : '',
+          imageAlt: img ? (img.alt || '') : '',
+          category: badge ? badge.textContent.trim() : 'Listing',
+          title: titleEl ? titleEl.textContent.trim() : '',
+          description: descEl ? descEl.textContent.trim() : ''
+        };
+      }
+
+      /* ---------- Share block ---------- */
+      function shareBlockHTML(title, label, url, text) {
+        const shareUrl = url || window.location.href;
+        return `
 <div class="share-block">
 <h4>${escapeHtml(label || 'Share this')}</h4>
 <div class="share-actions">
@@ -5301,12 +5433,12 @@ data-share-url="${escapeHtml(shareUrl)}">
 </button>
 </div>
 </div>`;
-  }
+      }
 
-  /* ---------- Modal builders ---------- */
-  function openAdvertiseModal() {
-    const options = ['Homepage ads', 'Article ads', 'Featured business', 'Sponsored stories', 'Social media promotion', 'Marketplace promotion', 'Business directory listing'];
-    const body = `
+      /* ---------- Modal builders ---------- */
+      function openAdvertiseModal() {
+        const options = ['Homepage ads', 'Article ads', 'Featured business', 'Sponsored stories', 'Social media promotion', 'Marketplace promotion', 'Business directory listing'];
+        const body = `
 <div class="modal-prose">
 <p>Reach thousands of readers across Vihiga County every day. Choose the placement that fits your business:</p>
 <ul style="display:grid;gap:8px;margin:12px 0;padding:0;list-style:none">
@@ -5314,28 +5446,28 @@ ${options.map(item => `<li style="display:flex;align-items:center;gap:8px"><svg 
 </ul>
 <p class="small muted">Talk to our team for current rates and availability. We will guide you through booking, artwork and activation.</p>
 </div>`;
-    const foot = `
+        const foot = `
 <a class="btn btn-primary" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hello Vihiga Times, I would like to advertise my business.')}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg> WhatsApp us</a>
 <a class="btn btn-ghost" href="mailto:jameskiladi@gmail.com?subject=${encodeURIComponent('Advertising enquiry — Vihiga Times')}"><svg><use href="#i-mail"/></svg> Email us</a>`;
-    openModal({ kicker: 'Advertise', title: 'Reach customers across Vihiga', body, foot });
-  }
+        openModal({ kicker: 'Advertise', title: 'Reach customers across Vihiga', body, foot });
+      }
 
-  function openBizModal(trigger) {
-    const wrap = trigger.closest('.featured-biz, .biz-card, .card, .vt-tile');
-    const titleEl = wrap && wrap.querySelector('h3, .vt-tile__title');
-    const title = titleEl ? titleEl.textContent.trim() : 'Business';
-    const img = wrap && wrap.querySelector('img');
-    const rawSrc = img ? (img.getAttribute('src') || '') : '';
-    const imgSrc = (rawSrc && rawSrc !== '#') ? img.src : '';
-    const descEl = wrap && wrap.querySelector('.featured-biz-body p, .card-desc, .vt-tile__desc');
-    const desc = descEl ? descEl.textContent.trim() : 'A local business listed on Vihiga Times.';
-    const category = trigger.dataset.category || (wrap && wrap.getAttribute('data-biz-category')) || 'Local business';
-    const locEl = wrap && wrap.querySelector('.biz-card__loc');
-    const location = trigger.dataset.location || (locEl ? locEl.textContent.trim() : 'Vihiga County');
-    const phoneRaw = trigger.dataset.phone || '';
-    const phone = phoneRaw.replace(/[^\d+]/g, '');
-    const wa = phone.replace(/[^\d]/g, '');
-    const body = `
+      function openBizModal(trigger) {
+        const wrap = trigger.closest('.featured-biz, .biz-card, .card, .vt-tile');
+        const titleEl = wrap && wrap.querySelector('h3, .vt-tile__title');
+        const title = titleEl ? titleEl.textContent.trim() : 'Business';
+        const img = wrap && wrap.querySelector('img');
+        const rawSrc = img ? (img.getAttribute('src') || '') : '';
+        const imgSrc = (rawSrc && rawSrc !== '#') ? img.src : '';
+        const descEl = wrap && wrap.querySelector('.featured-biz-body p, .card-desc, .vt-tile__desc');
+        const desc = descEl ? descEl.textContent.trim() : 'A local business listed on Vihiga Times.';
+        const category = trigger.dataset.category || (wrap && wrap.getAttribute('data-biz-category')) || 'Local business';
+        const locEl = wrap && wrap.querySelector('.biz-card__loc');
+        const location = trigger.dataset.location || (locEl ? locEl.textContent.trim() : 'Vihiga County');
+        const phoneRaw = trigger.dataset.phone || '';
+        const phone = phoneRaw.replace(/[^\d+]/g, '');
+        const wa = phone.replace(/[^\d]/g, '');
+        const body = `
 ${imgSrc ? `<div class="modal-hero"><img src="${imgSrc}" alt="${escapeHtml(title)}"></div>` : ''}
 <div class="modal-prose" style="margin-top:14px">
 <div class="meta"><svg><use href="#i-pin"/></svg><span>${escapeHtml(location)}</span><span class="dot"></span><span>${escapeHtml(category)}</span></div>
@@ -5343,561 +5475,561 @@ ${imgSrc ? `<div class="modal-hero"><img src="${imgSrc}" alt="${escapeHtml(title
 ${phoneRaw ? `<p style="margin-top:10px"><strong>Phone:</strong> ${escapeHtml(phoneRaw)}</p>` : ''}
 </div>
 ${shareBlockHTML(title, 'Share this business', window.location.href, desc)}`;
-    const foot = `
+        const foot = `
 ${phone ? `<a class="btn btn-primary" href="tel:${phone}"><svg><use href="#i-phone"/></svg> Call</a>` : ''}
 ${wa ? `<a class="btn btn-ghost" href="https://wa.me/${wa}?text=${encodeURIComponent('Hello ' + title + ', I found you on Vihiga Times.')}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg> WhatsApp</a>` : ''}`;
-    openModal({ kicker: 'Business directory', title, body, foot: foot.trim() });
-  }
+        openModal({ kicker: 'Business directory', title, body, foot: foot.trim() });
+      }
 
-  function openCardModal(trigger, kicker) {
-    const info = readCard(trigger);
-    if (!info) { showToast('Details for this item are not available yet.'); return; }
-    const body = `
+      function openCardModal(trigger, kicker) {
+        const info = readCard(trigger);
+        if (!info) { showToast('Details for this item are not available yet.'); return; }
+        const body = `
 ${info.image ? `<div class="modal-hero"><img src="${info.image}" alt="${escapeHtml(info.imageAlt)}"></div>` : ''}
 <div class="modal-prose" style="margin-top:14px">
 <div class="meta"><span class="badge">${escapeHtml(info.category)}</span></div>
 <p style="margin-top:10px">${escapeHtml(info.description || info.title)}</p>
 </div>
 ${shareBlockHTML(info.title, 'Share this', window.location.href, info.description)}`;
-    openModal({ kicker, title: info.title, body });
-  }
-
-  function openEventModal(t) { openCardModal(t, 'Event'); }
-  function openJobModal(t) { openCardModal(t, 'Job'); }
-  function openHubModal(t) { openCardModal(t, 'Community'); }
-  
-  function openSubmitModal() {
-    const sm = $('#storyModal');
-    if (sm) {
-      sm.classList.add('active');
-      sm.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('story-modal-open');
-    }
-  }
-
-  /* ---------- Newsletter form handler ---------- */
-  function initForms() {
-    const form = $('#newsletterForm');
-    const email = $('#newsletterEmail');
-    const note = $('#newsletterNote');
-    if (!form || !email) return;
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const value = email.value.trim();
-      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
-      if (!valid) {
-        if (note) { note.textContent = 'Please enter a valid email address.'; note.style.color = '#b3261e'; }
-        email.focus();
-        return;
+        openModal({ kicker, title: info.title, body });
       }
-      try { localStorage.setItem('vt-newsletter-email', value); } catch (err) { /* private mode */ }
-      if (note) { note.textContent = 'Thank you! You will receive Vihiga stories in your inbox.'; note.style.color = '#0e6b4d'; }
-      showToast('Subscribed! Vihiga stories will arrive in your inbox.');
-      form.reset();
-    });
-  }
 
-  /* ============ COMMUNITY HUB & DIARY MODULE ============ */
-  (function () {
-    'use strict';
-    var $ = function (s, r) { return (r || document).querySelector(s); };
-    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-    var VT_VIEWS_KEY = 'vt-hub-views-v1';
-    
-    function vtReadViews() {
-      try { return JSON.parse(localStorage.getItem(VT_VIEWS_KEY)) || {}; }
-      catch (e) { return {}; }
-    }
-    
-    function vtBumpView(id) {
-      var map = vtReadViews();
-      map[id] = (map[id] || 0) + 1;
-      try { localStorage.setItem(VT_VIEWS_KEY, JSON.stringify(map)); } catch (e) { }
-      return map[id];
-    }
-    
-    function vtHydrateCardViews() {
-      var views = vtReadViews();
-      $$('[data-card-views]').forEach(function (el) {
-        var id = el.getAttribute('data-card-views');
-        el.textContent = views[id] || 0;
-      });
-    }
-    
-    var communityRail = $('#communityRail');
-    var communityChips = $('#communityChips');
-    var communityEmpty = $('#communityEmpty');
-    
-    function vtApplyFilter(filter) {
-      if (!communityRail) return;
-      var visible = 0;
-      $$('.vt-tile', communityRail).forEach(function (card) {
-        var type = card.getAttribute('data-type') || '';
-        var show = filter === 'All' || type === filter;
-        card.hidden = !show;
-        if (show) visible++;
-      });
-      if (communityEmpty) communityEmpty.style.display = visible ? 'none' : '';
-      communityRail.scrollLeft = 0;
-    }
-    
-    function vtInitTabs() {
-      if (!communityChips) return;
-      communityChips.addEventListener('click', function (e) {
-        var btn = e.target.closest('.chip');
-        if (!btn || !communityChips.contains(btn)) return;
-        $$('.chip', communityChips).forEach(function (c) {
-          var on = c === btn;
-          c.classList.toggle('active', on);
-          c.setAttribute('aria-selected', on ? 'true' : 'false');
-          c.tabIndex = on ? 0 : -1;
+      function openEventModal(t) { openCardModal(t, 'Event'); }
+      function openJobModal(t) { openCardModal(t, 'Job'); }
+      function openHubModal(t) { openCardModal(t, 'Community'); }
+
+      function openSubmitModal() {
+        const sm = $('#storyModal');
+        if (sm) {
+          sm.classList.add('active');
+          sm.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('story-modal-open');
+        }
+      }
+
+      /* ---------- Newsletter form handler ---------- */
+      function initForms() {
+        const form = $('#newsletterForm');
+        const email = $('#newsletterEmail');
+        const note = $('#newsletterNote');
+        if (!form || !email) return;
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const value = email.value.trim();
+          const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+          if (!valid) {
+            if (note) { note.textContent = 'Please enter a valid email address.'; note.style.color = '#b3261e'; }
+            email.focus();
+            return;
+          }
+          try { localStorage.setItem('vt-newsletter-email', value); } catch (err) { /* private mode */ }
+          if (note) { note.textContent = 'Thank you! You will receive Vihiga stories in your inbox.'; note.style.color = '#0e6b4d'; }
+          showToast('Subscribed! Vihiga stories will arrive in your inbox.');
+          form.reset();
         });
-        vtApplyFilter(btn.getAttribute('data-filter') || 'All');
-      });
-      communityChips.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-        var tabs = $$('.chip', communityChips);
-        var idx = tabs.indexOf(document.activeElement);
-        if (idx === -1) return;
-        e.preventDefault();
-        var next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-        next.focus();
-        next.click();
-      });
-    }
-    
-    var modal = $('#vtModal');
-    var modalBody = $('#vtModalBody');
-    var modalTitle = $('#vtModalTitle');
-    var modalKick = $('#vtModalKicker');
-    var vtLastFocus = null;
-    
-    function vtLockScroll(on) { document.body.style.overflow = on ? 'hidden' : ''; }
-    
-    function vtOpenModal(modalId) {
-      var modalData = document.getElementById(modalId);
-      if (!modalData || !modal) return;
-      
-      vtLastFocus = document.activeElement;
-      var views = vtBumpView(modalId);
-      
-      // Clone the hidden modal content (JS carries NO text/images/icons)
-      var clone = modalData.cloneNode(true);
-      
-      // Extract kicker and title to populate the modal head
-      var kickerEl = clone.querySelector('.modal-kicker');
-      var titleEl = clone.querySelector('.modal-title');
-      
-      if (modalKick && kickerEl) {
-        modalKick.textContent = kickerEl.textContent;
-        modalKick.style.display = '';
-        kickerEl.remove(); // Prevent duplication in modal body
-      } else if (modalKick) {
-        modalKick.style.display = 'none';
       }
-      
-      if (modalTitle && titleEl) {
-        modalTitle.textContent = titleEl.textContent;
-        titleEl.remove(); // Prevent duplication in modal body
-      }
-      
-      if (modalBody) {
-        modalBody.innerHTML = '';
-        modalBody.appendChild(clone);
-        
-        // Update view count inside the modal
-        var mv = modalBody.querySelector('[data-modal-views]');
-        if (mv) mv.textContent = views;
-      }
-      
-      // Update view count on the card(s)
-      $$('[data-card-views="' + modalId + '"]').forEach(function (el) {
-        el.textContent = views;
-      });
-      
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-      vtLockScroll(true);
-      void modal.offsetWidth;
-      modal.classList.add('visible');
-      
-      var closeBtn = modal.querySelector('.modal-close');
-      if (closeBtn) closeBtn.focus();
-    }
-    
-    function vtCloseModal() {
-      if (!modal || !modal.classList.contains('open')) return;
-      modal.classList.remove('visible');
-      window.setTimeout(function () {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        vtLockScroll(false);
-        if (vtLastFocus && typeof vtLastFocus.focus === 'function') vtLastFocus.focus();
-        vtLastFocus = null;
-      }, 300);
-    }
-    
-    function vtInitModal() {
-      if (!modal) return;
-      modal.addEventListener('click', function (e) {
-        if (e.target.closest('[data-vt-close]')) {
-          e.preventDefault();
-          vtCloseModal();
+
+      /* ============ COMMUNITY HUB & DIARY MODULE ============ */
+      (function () {
+        'use strict';
+        var $ = function (s, r) { return (r || document).querySelector(s); };
+        var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+        var VT_VIEWS_KEY = 'vt-hub-views-v1';
+
+        function vtReadViews() {
+          try { return JSON.parse(localStorage.getItem(VT_VIEWS_KEY)) || {}; }
+          catch (e) { return {}; }
         }
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && modal.classList.contains('open')) vtCloseModal();
-      });
-    }
-    
-    function vtInitCards() {
-      document.addEventListener('click', function (e) {
-        // Check if the clicked element is inside a card with data-modal-target
-        var card = e.target.closest('.vt-tile');
-        if (card && card.hasAttribute('data-modal-target')) {
-          e.preventDefault();
-          var targetId = card.getAttribute('data-modal-target');
-          vtOpenModal(targetId);
+
+        function vtBumpView(id) {
+          var map = vtReadViews();
+          map[id] = (map[id] || 0) + 1;
+          try { localStorage.setItem(VT_VIEWS_KEY, JSON.stringify(map)); } catch (e) { }
+          return map[id];
         }
-      });
-    }
-    
-    function vtInit() {
-      vtHydrateCardViews();
-      vtInitTabs();
-      vtInitModal();
-      vtInitCards();
-    }
-    
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', vtInit);
-    } else {
-      vtInit();
-    }
-  })();
 
-  /* ---------- Header scroll ---------- */
-  function initScrollHeader() {
-    const header = $('#siteHeader');
-    if (!header) return;
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
+        function vtHydrateCardViews() {
+          var views = vtReadViews();
+          $$('[data-card-views]').forEach(function (el) {
+            var id = el.getAttribute('data-card-views');
+            el.textContent = views[id] || 0;
+          });
+        }
 
-  /* ---------- Navigation ---------- */
-  function initNavigation() {
-    const drawer = $('#drawer');
-    const menuToggle = $('#menuToggle');
-    const searchPanel = $('#searchPanel');
-    const searchToggle = $('#searchToggle');
-    const searchInput = $('#globalSearch');
-    if (!drawer || !menuToggle) return;
+        var communityRail = $('#communityRail');
+        var communityChips = $('#communityChips');
+        var communityEmpty = $('#communityEmpty');
 
-    function openDrawer() {
-      drawer.classList.add('open');
-      drawer.setAttribute('aria-hidden', 'false');
-      menuToggle.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeDrawer() {
-      drawer.classList.remove('open');
-      drawer.setAttribute('aria-hidden', 'true');
-      menuToggle.setAttribute('aria-expanded', 'false');
-      if (modalEl && !modalEl.classList.contains('open')) document.body.style.overflow = '';
-    }
-    function openSearch() {
-      if (!searchPanel || !searchToggle) return;
-      searchPanel.classList.add('open');
-      searchToggle.setAttribute('aria-expanded', 'true');
-      setTimeout(() => searchInput && searchInput.focus(), 60);
-    }
-    function closeSearch() {
-      if (!searchPanel || !searchToggle) return;
-      searchPanel.classList.remove('open');
-      searchToggle.setAttribute('aria-expanded', 'false');
-    }
+        function vtApplyFilter(filter) {
+          if (!communityRail) return;
+          var visible = 0;
+          $$('.vt-tile', communityRail).forEach(function (card) {
+            var type = card.getAttribute('data-type') || '';
+            var show = filter === 'All' || type === filter;
+            card.hidden = !show;
+            if (show) visible++;
+          });
+          if (communityEmpty) communityEmpty.style.display = visible ? 'none' : '';
+          communityRail.scrollLeft = 0;
+        }
 
-    menuToggle.addEventListener('click', () => {
-      drawer.classList.contains('open') ? closeDrawer() : openDrawer();
-    });
-    if (searchToggle) {
-      searchToggle.addEventListener('click', () => {
-        searchPanel.classList.contains('open') ? closeSearch() : openSearch();
-      });
-    }
-    const searchClose = $('#searchClose');
-    if (searchClose) searchClose.addEventListener('click', closeSearch);
-    
-    drawer.addEventListener('click', (e) => {
-      if (e.target.closest('[data-drawer-close]')) closeDrawer();
-      if (e.target.closest('.drawer-nav a')) closeDrawer();
-    });
-    
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (modalEl && modalEl.classList.contains('open')) { closeModal(); return; }
-        if (drawer.classList.contains('open')) { closeDrawer(); return; }
-        if (searchPanel && searchPanel.classList.contains('open')) closeSearch();
+        function vtInitTabs() {
+          if (!communityChips) return;
+          communityChips.addEventListener('click', function (e) {
+            var btn = e.target.closest('.chip');
+            if (!btn || !communityChips.contains(btn)) return;
+            $$('.chip', communityChips).forEach(function (c) {
+              var on = c === btn;
+              c.classList.toggle('active', on);
+              c.setAttribute('aria-selected', on ? 'true' : 'false');
+              c.tabIndex = on ? 0 : -1;
+            });
+            vtApplyFilter(btn.getAttribute('data-filter') || 'All');
+          });
+          communityChips.addEventListener('keydown', function (e) {
+            if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+            var tabs = $$('.chip', communityChips);
+            var idx = tabs.indexOf(document.activeElement);
+            if (idx === -1) return;
+            e.preventDefault();
+            var next = tabs[(idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+            next.focus();
+            next.click();
+          });
+        }
+
+        var modal = $('#vtModal');
+        var modalBody = $('#vtModalBody');
+        var modalTitle = $('#vtModalTitle');
+        var modalKick = $('#vtModalKicker');
+        var vtLastFocus = null;
+
+        function vtLockScroll(on) { document.body.style.overflow = on ? 'hidden' : ''; }
+
+        function vtOpenModal(modalId) {
+          var modalData = document.getElementById(modalId);
+          if (!modalData || !modal) return;
+
+          vtLastFocus = document.activeElement;
+          var views = vtBumpView(modalId);
+
+          // Clone the hidden modal content (JS carries NO text/images/icons)
+          var clone = modalData.cloneNode(true);
+
+          // Extract kicker and title to populate the modal head
+          var kickerEl = clone.querySelector('.modal-kicker');
+          var titleEl = clone.querySelector('.modal-title');
+
+          if (modalKick && kickerEl) {
+            modalKick.textContent = kickerEl.textContent;
+            modalKick.style.display = '';
+            kickerEl.remove(); // Prevent duplication in modal body
+          } else if (modalKick) {
+            modalKick.style.display = 'none';
+          }
+
+          if (modalTitle && titleEl) {
+            modalTitle.textContent = titleEl.textContent;
+            titleEl.remove(); // Prevent duplication in modal body
+          }
+
+          if (modalBody) {
+            modalBody.innerHTML = '';
+            modalBody.appendChild(clone);
+
+            // Update view count inside the modal
+            var mv = modalBody.querySelector('[data-modal-views]');
+            if (mv) mv.textContent = views;
+          }
+
+          // Update view count on the card(s)
+          $$('[data-card-views="' + modalId + '"]').forEach(function (el) {
+            el.textContent = views;
+          });
+
+          modal.classList.add('open');
+          modal.setAttribute('aria-hidden', 'false');
+          vtLockScroll(true);
+          void modal.offsetWidth;
+          modal.classList.add('visible');
+
+          var closeBtn = modal.querySelector('.modal-close');
+          if (closeBtn) closeBtn.focus();
+        }
+
+        function vtCloseModal() {
+          if (!modal || !modal.classList.contains('open')) return;
+          modal.classList.remove('visible');
+          window.setTimeout(function () {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            vtLockScroll(false);
+            if (vtLastFocus && typeof vtLastFocus.focus === 'function') vtLastFocus.focus();
+            vtLastFocus = null;
+          }, 300);
+        }
+
+        function vtInitModal() {
+          if (!modal) return;
+          modal.addEventListener('click', function (e) {
+            if (e.target.closest('[data-vt-close]')) {
+              e.preventDefault();
+              vtCloseModal();
+            }
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && modal.classList.contains('open')) vtCloseModal();
+          });
+        }
+
+        function vtInitCards() {
+          document.addEventListener('click', function (e) {
+            // Check if the clicked element is inside a card with data-modal-target
+            var card = e.target.closest('.vt-tile');
+            if (card && card.hasAttribute('data-modal-target')) {
+              e.preventDefault();
+              var targetId = card.getAttribute('data-modal-target');
+              vtOpenModal(targetId);
+            }
+          });
+        }
+
+        function vtInit() {
+          vtHydrateCardViews();
+          vtInitTabs();
+          vtInitModal();
+          vtInitCards();
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', vtInit);
+        } else {
+          vtInit();
+        }
+      })();
+
+      /* ---------- Header scroll ---------- */
+      function initScrollHeader() {
+        const header = $('#siteHeader');
+        if (!header) return;
+        const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
       }
-    });
 
-    /* ---------- Bottom navigation ---------- */
-    const NAV_SECTION_IDS = {
-      marketTitle: 'vt-marketplace',
-      dirTitle: 'bizDirectory'
-    };
-    const bottomNav = $('#bottomNav');
-    if (bottomNav) {
-      const navButtons = $$('#bottomNav button[data-nav]');
-      bottomNav.addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-nav]');
-        if (!btn) return;
-        const target = btn.dataset.nav;
-        if (target === 'menu') { openDrawer(); return; }
-        navButtons.forEach(b => b.classList.toggle('active', b === btn));
-        if (target === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-        const el = document.getElementById(NAV_SECTION_IDS[target] || target) || document.getElementById(target);
-        if (!el) return;
-        const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 78);
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      });
-    }
-  }
+      /* ---------- Navigation ---------- */
+      function initNavigation() {
+        const drawer = $('#drawer');
+        const menuToggle = $('#menuToggle');
+        const searchPanel = $('#searchPanel');
+        const searchToggle = $('#searchToggle');
+        const searchInput = $('#globalSearch');
+        if (!drawer || !menuToggle) return;
 
-  /* ---------- Ticker ---------- */
-  function initTicker() {
-    const textEl = $('#tickerText');
-    const bar = $('#ticker');
-    const closeBtn = $('#tickerClose');
-    if (!textEl || !bar || !closeBtn) return;
-    const items = [
-      'Promote your business to customers across Vihiga with Vihiga Times advertising.',
-      'Get your business listed in the Vihiga Times Business Directory and increase your visibility.',
-      'Looking for a local service? Explore businesses, professionals and service providers near you.',
-      'Advertise your products and services to reach more potential customers across Vihiga.',
-      'Find local businesses, compare services and connect with service providers through our directory.'
-    ];
-    let i = 0;
-    const paint = () => {
-      textEl.textContent = items[i];
-      textEl.classList.remove('fade');
-      void textEl.offsetWidth;
-      textEl.classList.add('fade');
-      i = (i + 1) % items.length;
-    };
-    paint();
-    const timer = setInterval(paint, 5200);
-    closeBtn.addEventListener('click', () => {
-      clearInterval(timer);
-      bar.style.display = 'none';
-      showToast('Breaking news bar dismissed.');
-    });
-  }
+        function openDrawer() {
+          drawer.classList.add('open');
+          drawer.setAttribute('aria-hidden', 'false');
+          menuToggle.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        }
+        function closeDrawer() {
+          drawer.classList.remove('open');
+          drawer.setAttribute('aria-hidden', 'true');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          if (modalEl && !modalEl.classList.contains('open')) document.body.style.overflow = '';
+        }
+        function openSearch() {
+          if (!searchPanel || !searchToggle) return;
+          searchPanel.classList.add('open');
+          searchToggle.setAttribute('aria-expanded', 'true');
+          setTimeout(() => searchInput && searchInput.focus(), 60);
+        }
+        function closeSearch() {
+          if (!searchPanel || !searchToggle) return;
+          searchPanel.classList.remove('open');
+          searchToggle.setAttribute('aria-expanded', 'false');
+        }
 
-  /* ---------- Hero slider ---------- */
-  function initHeroSlider() {
-    const track = $('#heroSlides');
-    const dotsEl = $('#heroDots');
-    const countEl = $('#heroCount');
-    const bar = $('#heroBar');
-    const slider = $('#heroSlider');
-    if (!track || !dotsEl) return;
-    const slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
-    const total = slides.length;
-    if (!total) return;
-    const DURATION = 5000;
-    let index = 0;
-    let timer = null;
-    let paused = false;
-    dotsEl.innerHTML = slides.map((s, i) =>
-      `<button role="tab" aria-label="Go to slide ${i + 1}" aria-current="${i === 0}" data-slide="${i}"></button>`
-    ).join('');
-    const dots = $$('button', dotsEl);
-    function updateDots() {
-      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === index)));
-      if (countEl) countEl.textContent = (index + 1) + ' / ' + total;
-    }
-    function runProgress() {
-      if (!bar) return;
-      bar.style.transition = 'none';
-      bar.style.width = '0%';
-      void bar.offsetWidth;
-      bar.style.transition = 'width ' + DURATION + 'ms linear';
-      bar.style.width = '100%';
-    }
-    function startAutoplay() {
-      stopAutoplay();
-      runProgress();
-      timer = setInterval(() => goTo(index + 1), DURATION);
-    }
-    function stopAutoplay() {
-      if (timer) clearInterval(timer);
-      timer = null;
-      if (bar) bar.style.transition = 'none';
-    }
-    function pause() { paused = true; stopAutoplay(); }
-    function resume() { paused = false; startAutoplay(); }
-    function goTo(i) {
-      index = (i + total) % total;
-      track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' });
-      updateDots();
-      if (!paused) startAutoplay();
-    }
-    const next = $('#heroNext');
-    const prev = $('#heroPrev');
-    if (next) next.addEventListener('click', () => goTo(index + 1));
-    if (prev) prev.addEventListener('click', () => goTo(index - 1));
-    dotsEl.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-slide]');
-      if (b) goTo(Number(b.dataset.slide));
-    });
-    if (slider) {
-      slider.addEventListener('mouseenter', pause);
-      slider.addEventListener('mouseleave', resume);
-      slider.addEventListener('focusin', pause);
-      slider.addEventListener('focusout', (e) => {
-        if (!slider.contains(e.relatedTarget)) resume();
-      });
-      slider.addEventListener('touchstart', pause, { passive: true });
-      slider.addEventListener('touchend', resume, { passive: true });
-    }
-    let st = null;
-    track.addEventListener('scroll', () => {
-      clearTimeout(st);
-      st = setTimeout(() => {
-        const i = Math.round(track.scrollLeft / track.clientWidth);
-        if (i !== index && i >= 0 && i < total) {
-          index = i;
+        menuToggle.addEventListener('click', () => {
+          drawer.classList.contains('open') ? closeDrawer() : openDrawer();
+        });
+        if (searchToggle) {
+          searchToggle.addEventListener('click', () => {
+            searchPanel.classList.contains('open') ? closeSearch() : openSearch();
+          });
+        }
+        const searchClose = $('#searchClose');
+        if (searchClose) searchClose.addEventListener('click', closeSearch);
+
+        drawer.addEventListener('click', (e) => {
+          if (e.target.closest('[data-drawer-close]')) closeDrawer();
+          if (e.target.closest('.drawer-nav a')) closeDrawer();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (modalEl && modalEl.classList.contains('open')) { closeModal(); return; }
+            if (drawer.classList.contains('open')) { closeDrawer(); return; }
+            if (searchPanel && searchPanel.classList.contains('open')) closeSearch();
+          }
+        });
+
+        /* ---------- Bottom navigation ---------- */
+        const NAV_SECTION_IDS = {
+          marketTitle: 'vt-marketplace',
+          dirTitle: 'bizDirectory'
+        };
+        const bottomNav = $('#bottomNav');
+        if (bottomNav) {
+          const navButtons = $$('#bottomNav button[data-nav]');
+          bottomNav.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-nav]');
+            if (!btn) return;
+            const target = btn.dataset.nav;
+            if (target === 'menu') { openDrawer(); return; }
+            navButtons.forEach(b => b.classList.toggle('active', b === btn));
+            if (target === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+            const el = document.getElementById(NAV_SECTION_IDS[target] || target) || document.getElementById(target);
+            if (!el) return;
+            const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 78);
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          });
+        }
+      }
+
+      /* ---------- Ticker ---------- */
+      function initTicker() {
+        const textEl = $('#tickerText');
+        const bar = $('#ticker');
+        const closeBtn = $('#tickerClose');
+        if (!textEl || !bar || !closeBtn) return;
+        const items = [
+          'Promote your business to customers across Vihiga with Vihiga Times advertising.',
+          'Get your business listed in the Vihiga Times Business Directory and increase your visibility.',
+          'Looking for a local service? Explore businesses, professionals and service providers near you.',
+          'Advertise your products and services to reach more potential customers across Vihiga.',
+          'Find local businesses, compare services and connect with service providers through our directory.'
+        ];
+        let i = 0;
+        const paint = () => {
+          textEl.textContent = items[i];
+          textEl.classList.remove('fade');
+          void textEl.offsetWidth;
+          textEl.classList.add('fade');
+          i = (i + 1) % items.length;
+        };
+        paint();
+        const timer = setInterval(paint, 5200);
+        closeBtn.addEventListener('click', () => {
+          clearInterval(timer);
+          bar.style.display = 'none';
+          showToast('Breaking news bar dismissed.');
+        });
+      }
+
+      /* ---------- Hero slider ---------- */
+      function initHeroSlider() {
+        const track = $('#heroSlides');
+        const dotsEl = $('#heroDots');
+        const countEl = $('#heroCount');
+        const bar = $('#heroBar');
+        const slider = $('#heroSlider');
+        if (!track || !dotsEl) return;
+        const slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+        const total = slides.length;
+        if (!total) return;
+        const DURATION = 5000;
+        let index = 0;
+        let timer = null;
+        let paused = false;
+        dotsEl.innerHTML = slides.map((s, i) =>
+          `<button role="tab" aria-label="Go to slide ${i + 1}" aria-current="${i === 0}" data-slide="${i}"></button>`
+        ).join('');
+        const dots = $$('button', dotsEl);
+        function updateDots() {
+          dots.forEach((d, i) => d.setAttribute('aria-current', String(i === index)));
+          if (countEl) countEl.textContent = (index + 1) + ' / ' + total;
+        }
+        function runProgress() {
+          if (!bar) return;
+          bar.style.transition = 'none';
+          bar.style.width = '0%';
+          void bar.offsetWidth;
+          bar.style.transition = 'width ' + DURATION + 'ms linear';
+          bar.style.width = '100%';
+        }
+        function startAutoplay() {
+          stopAutoplay();
+          runProgress();
+          timer = setInterval(() => goTo(index + 1), DURATION);
+        }
+        function stopAutoplay() {
+          if (timer) clearInterval(timer);
+          timer = null;
+          if (bar) bar.style.transition = 'none';
+        }
+        function pause() { paused = true; stopAutoplay(); }
+        function resume() { paused = false; startAutoplay(); }
+        function goTo(i) {
+          index = (i + total) % total;
+          track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' });
           updateDots();
           if (!paused) startAutoplay();
         }
-      }, 110);
-    }, { passive: true });
-    window.addEventListener('resize', () => {
-      track.scrollTo({ left: index * track.clientWidth, behavior: 'auto' });
-    });
-    document.addEventListener('visibilitychange', () => {
-      document.hidden ? stopAutoplay() : (!paused && startAutoplay());
-    });
-    updateDots();
-    startAutoplay();
-  }
-
-  /* ---------- Rail buttons (single delegated binding) ---------- */
-  function initCarousels() {
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-rail]');
-      if (!btn) return;
-      const rail = document.getElementById(btn.dataset.rail);
-      if (!rail) return;
-      const dir = Number(btn.dataset.dir) || 1;
-      rail.scrollBy({ left: dir * Math.max(rail.clientWidth * 0.8, 200), behavior: 'smooth' });
-    });
-  }
-
-  /* ---------- Area filter ---------- */
-  function initAreaFilter() {
-    const chips = $$('#areaChips .chip');
-    const cards = $$('#areaRail .card');
-    const nameEl = $('#areaName');
-    const countEl = $('#areaCount');
-    const rail = $('#areaRail');
-    if (!chips.length || !cards.length) return;
-    function apply(area) {
-      let shown = 0;
-      cards.forEach(card => {
-        const match = card.dataset.area === area;
-        card.hidden = !match;
-        if (match) shown++;
-      });
-      if (nameEl) nameEl.textContent = area;
-      if (countEl) countEl.textContent = shown + ' stor' + (shown === 1 ? 'y' : 'ies');
-      if (rail) rail.scrollTo({ left: 0, behavior: 'smooth' });
-    }
-    chips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        chips.forEach(c => {
-          const on = c === chip;
-          c.classList.toggle('active', on);
-          c.setAttribute('aria-selected', String(on));
+        const next = $('#heroNext');
+        const prev = $('#heroPrev');
+        if (next) next.addEventListener('click', () => goTo(index + 1));
+        if (prev) prev.addEventListener('click', () => goTo(index - 1));
+        dotsEl.addEventListener('click', (e) => {
+          const b = e.target.closest('button[data-slide]');
+          if (b) goTo(Number(b.dataset.slide));
         });
-        apply(chip.dataset.area);
-      });
-    });
-    apply(chips[0].dataset.area);
-  }
-
-  /* ---------- Politics chips ---------- */
-  function initPoliticsFilter() {
-    const chips = $$('#politicsChips .chip');
-    const cards = $$('#politicsRail .card');
-    chips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        chips.forEach(c => {
-          const on = c === chip;
-          c.classList.toggle('active', on);
-          c.setAttribute('aria-selected', String(on));
+        if (slider) {
+          slider.addEventListener('mouseenter', pause);
+          slider.addEventListener('mouseleave', resume);
+          slider.addEventListener('focusin', pause);
+          slider.addEventListener('focusout', (e) => {
+            if (!slider.contains(e.relatedTarget)) resume();
+          });
+          slider.addEventListener('touchstart', pause, { passive: true });
+          slider.addEventListener('touchend', resume, { passive: true });
+        }
+        let st = null;
+        track.addEventListener('scroll', () => {
+          clearTimeout(st);
+          st = setTimeout(() => {
+            const i = Math.round(track.scrollLeft / track.clientWidth);
+            if (i !== index && i >= 0 && i < total) {
+              index = i;
+              updateDots();
+              if (!paused) startAutoplay();
+            }
+          }, 110);
+        }, { passive: true });
+        window.addEventListener('resize', () => {
+          track.scrollTo({ left: index * track.clientWidth, behavior: 'auto' });
         });
-        const topic = chip.dataset.topic;
-        cards.forEach(card => {
-          const show = topic === 'All' || card.dataset.politicsCat === topic;
-          card.hidden = !show;
+        document.addEventListener('visibilitychange', () => {
+          document.hidden ? stopAutoplay() : (!paused && startAutoplay());
         });
-      });
-    });
-    $$('#followChips .chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        const on = !chip.classList.contains('active');
-        chip.classList.toggle('active', on);
-        showToast(on ? 'Following: ' + chip.dataset.follow : 'Unfollowed: ' + chip.dataset.follow);
-      });
-    });
-  }
-
-  /* ---------- Global search ---------- */
-  function initSearch() {
-    const input = $('#globalSearch');
-    const results = $('#searchResults');
-    if (!input || !results) return;
-    const emptyState = '<p class="small muted">Start typing to search stories, businesses and events. Try “hospital”, “farm” or “school”.</p>';
-    results.innerHTML = emptyState;
-    let t = null;
-    const storyEls = $$('.card, .story-row, .side-card, .slide, .vt-tile');
-    const bizEls = $$('#bizDirectoryGrid .biz-card');
-    const eventEls = $$('#eventsRail .vt-tile, #communityRail .vt-tile');
-    const hubEls = $$('#hubGrid .vt-tile, #communityRail .vt-tile');
-    const getText = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-    
-    function render(q) {
-      const term = q.trim().toLowerCase();
-      if (term.length < 2) { results.innerHTML = emptyState; return; }
-      const stories = storyEls.filter(el => getText(el).includes(term)).slice(0, 4);
-      const biz = bizEls.filter(el => getText(el).includes(term)).slice(0, 4);
-      const events = eventEls.filter(el => getText(el).includes(term)).slice(0, 3);
-      const hub = hubEls.filter(el => getText(el).includes(term)).slice(0, 3);
-      const total = stories.length + biz.length + events.length + hub.length;
-      if (!total) {
-        results.innerHTML = '<p class="small muted"><strong>No results found.</strong><br>Try another search term.</p>';
-        return;
+        updateDots();
+        startAutoplay();
       }
-      const group = (title, rows) => rows.length ? `<div class="search-group"><h4>${title}</h4>${rows}</div>` : '';
-      const titleFrom = (el) => {
-        const t = el.querySelector('.slide-title, .card-title, .vt-tile__title, h3');
-        return t ? t.textContent.trim() : '';
-      };
-      const imgFrom = (el) => {
-        const i = el.querySelector('img');
-        const s = i ? (i.getAttribute('src') || '') : '';
-        return (s && s !== '#') ? i.src : '';
-      };
-      const subtitleFrom = (el) => {
-        const b = el.querySelector('.badge');
-        return b ? b.textContent.trim() : (el.getAttribute('data-biz-category') || el.getAttribute('data-type') || '');
-      };
-      const row = (el, kind) => {
-        const src = imgFrom(el);
-        return `
+
+      /* ---------- Rail buttons (single delegated binding) ---------- */
+      function initCarousels() {
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-rail]');
+          if (!btn) return;
+          const rail = document.getElementById(btn.dataset.rail);
+          if (!rail) return;
+          const dir = Number(btn.dataset.dir) || 1;
+          rail.scrollBy({ left: dir * Math.max(rail.clientWidth * 0.8, 200), behavior: 'smooth' });
+        });
+      }
+
+      /* ---------- Area filter ---------- */
+      function initAreaFilter() {
+        const chips = $$('#areaChips .chip');
+        const cards = $$('#areaRail .card');
+        const nameEl = $('#areaName');
+        const countEl = $('#areaCount');
+        const rail = $('#areaRail');
+        if (!chips.length || !cards.length) return;
+        function apply(area) {
+          let shown = 0;
+          cards.forEach(card => {
+            const match = card.dataset.area === area;
+            card.hidden = !match;
+            if (match) shown++;
+          });
+          if (nameEl) nameEl.textContent = area;
+          if (countEl) countEl.textContent = shown + ' stor' + (shown === 1 ? 'y' : 'ies');
+          if (rail) rail.scrollTo({ left: 0, behavior: 'smooth' });
+        }
+        chips.forEach(chip => {
+          chip.addEventListener('click', () => {
+            chips.forEach(c => {
+              const on = c === chip;
+              c.classList.toggle('active', on);
+              c.setAttribute('aria-selected', String(on));
+            });
+            apply(chip.dataset.area);
+          });
+        });
+        apply(chips[0].dataset.area);
+      }
+
+      /* ---------- Politics chips ---------- */
+      function initPoliticsFilter() {
+        const chips = $$('#politicsChips .chip');
+        const cards = $$('#politicsRail .card');
+        chips.forEach(chip => {
+          chip.addEventListener('click', () => {
+            chips.forEach(c => {
+              const on = c === chip;
+              c.classList.toggle('active', on);
+              c.setAttribute('aria-selected', String(on));
+            });
+            const topic = chip.dataset.topic;
+            cards.forEach(card => {
+              const show = topic === 'All' || card.dataset.politicsCat === topic;
+              card.hidden = !show;
+            });
+          });
+        });
+        $$('#followChips .chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const on = !chip.classList.contains('active');
+            chip.classList.toggle('active', on);
+            showToast(on ? 'Following: ' + chip.dataset.follow : 'Unfollowed: ' + chip.dataset.follow);
+          });
+        });
+      }
+
+      /* ---------- Global search ---------- */
+      function initSearch() {
+        const input = $('#globalSearch');
+        const results = $('#searchResults');
+        if (!input || !results) return;
+        const emptyState = '<p class="small muted">Start typing to search stories, businesses and events. Try “hospital”, “farm” or “school”.</p>';
+        results.innerHTML = emptyState;
+        let t = null;
+        const storyEls = $$('.card, .story-row, .side-card, .slide, .vt-tile');
+        const bizEls = $$('#bizDirectoryGrid .biz-card');
+        const eventEls = $$('#eventsRail .vt-tile, #communityRail .vt-tile');
+        const hubEls = $$('#hubGrid .vt-tile, #communityRail .vt-tile');
+        const getText = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+        function render(q) {
+          const term = q.trim().toLowerCase();
+          if (term.length < 2) { results.innerHTML = emptyState; return; }
+          const stories = storyEls.filter(el => getText(el).includes(term)).slice(0, 4);
+          const biz = bizEls.filter(el => getText(el).includes(term)).slice(0, 4);
+          const events = eventEls.filter(el => getText(el).includes(term)).slice(0, 3);
+          const hub = hubEls.filter(el => getText(el).includes(term)).slice(0, 3);
+          const total = stories.length + biz.length + events.length + hub.length;
+          if (!total) {
+            results.innerHTML = '<p class="small muted"><strong>No results found.</strong><br>Try another search term.</p>';
+            return;
+          }
+          const group = (title, rows) => rows.length ? `<div class="search-group"><h4>${title}</h4>${rows}</div>` : '';
+          const titleFrom = (el) => {
+            const t = el.querySelector('.slide-title, .card-title, .vt-tile__title, h3');
+            return t ? t.textContent.trim() : '';
+          };
+          const imgFrom = (el) => {
+            const i = el.querySelector('img');
+            const s = i ? (i.getAttribute('src') || '') : '';
+            return (s && s !== '#') ? i.src : '';
+          };
+          const subtitleFrom = (el) => {
+            const b = el.querySelector('.badge');
+            return b ? b.textContent.trim() : (el.getAttribute('data-biz-category') || el.getAttribute('data-type') || '');
+          };
+          const row = (el, kind) => {
+            const src = imgFrom(el);
+            return `
 <button class="search-hit" data-search-hit="1" data-search-kind="${kind}">
 ${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}
 <span>
@@ -5905,176 +6037,176 @@ ${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}
 <span class="hit-sub">${escapeHtml(kind)} · ${escapeHtml(subtitleFrom(el))}</span>
 </span>
 </button>`;
-      };
-      results.innerHTML =
-        group('Stories', stories.map(el => row(el, 'Story')).join('')) +
-        group('Businesses', biz.map(el => row(el, 'Business')).join('')) +
-        group('Events', events.map(el => row(el, 'Event')).join('')) +
-        group('Community', hub.map(el => row(el, 'Notice')).join(''));
-        
-      const hits = $$('#searchResults .search-hit');
-      let i = 0;
-      const allGroups = [{ els: stories }, { els: biz }, { els: events }, { els: hub }];
-      allGroups.forEach(g => {
-        g.els.forEach(el => {
-          const hit = hits[i++];
-          if (!hit) return;
-          hit.addEventListener('click', () => {
-            const searchPanel = $('#searchPanel');
-            const searchToggle = $('#searchToggle');
-            if (searchPanel) searchPanel.classList.remove('open');
-            if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
-            const link = el.querySelector('a[href]');
-            if (link) {
-              if (link.target === '_blank') window.open(link.href, '_blank', 'noopener');
-              else window.location.href = link.href;
-              return;
+          };
+          results.innerHTML =
+            group('Stories', stories.map(el => row(el, 'Story')).join('')) +
+            group('Businesses', biz.map(el => row(el, 'Business')).join('')) +
+            group('Events', events.map(el => row(el, 'Event')).join('')) +
+            group('Community', hub.map(el => row(el, 'Notice')).join(''));
+
+          const hits = $$('#searchResults .search-hit');
+          let i = 0;
+          const allGroups = [{ els: stories }, { els: biz }, { els: events }, { els: hub }];
+          allGroups.forEach(g => {
+            g.els.forEach(el => {
+              const hit = hits[i++];
+              if (!hit) return;
+              hit.addEventListener('click', () => {
+                const searchPanel = $('#searchPanel');
+                const searchToggle = $('#searchToggle');
+                if (searchPanel) searchPanel.classList.remove('open');
+                if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
+                const link = el.querySelector('a[href]');
+                if (link) {
+                  if (link.target === '_blank') window.open(link.href, '_blank', 'noopener');
+                  else window.location.href = link.href;
+                  return;
+                }
+                const openTrigger = el.querySelector('[data-open]');
+                if (openTrigger) { openTrigger.click(); return; }
+                const trigger = el.querySelector('[data-modal]') || (el.matches('[data-modal]') ? el : null);
+                if (trigger) trigger.click();
+
+                // Fallback for new community hub structure
+                const card = el.closest('.vt-tile');
+                if (card && card.hasAttribute('data-modal-target')) {
+                  // Trigger a custom event or directly call if accessible, 
+                  // but since it's in an IIFE, we simulate a click on the hidden hit button
+                  const hitBtn = card.querySelector('.vt-tile__hit');
+                  if (hitBtn) hitBtn.click();
+                }
+              });
+            });
+          });
+        }
+        input.addEventListener('input', (e) => {
+          clearTimeout(t);
+          const value = e.target.value;
+          t = setTimeout(() => render(value), 170);
+        });
+      }
+
+      /* ---------- Sharing ---------- */
+      function initSharing() {
+        document.addEventListener('click', async (e) => {
+          const shareBtn = e.target.closest('.js-share');
+          if (shareBtn) {
+            e.preventDefault();
+            const data = {
+              title: shareBtn.dataset.shareTitle || document.title,
+              text: shareBtn.dataset.shareText || '',
+              url: shareBtn.dataset.shareUrl || window.location.href
+            };
+            shareItem(data);
+            return;
+          }
+          const copyBtn = e.target.closest('[data-copy]');
+          if (copyBtn) {
+            e.preventDefault();
+            copyToClipboard(copyBtn.dataset.copy);
+          }
+        });
+      }
+
+      /* ---------- Modals ---------- */
+      function initModals() {
+        document.addEventListener('click', (e) => {
+          if (e.target.closest('[data-modal-close]')) { closeModal(); return; }
+          const toastTrigger = e.target.closest('[data-toast]');
+          if (toastTrigger && !toastTrigger.closest('[data-modal]')) {
+            if (toastTrigger.tagName === 'A') e.preventDefault();
+            showToast(toastTrigger.dataset.toast);
+            return;
+          }
+          const trigger = e.target.closest('[data-modal]');
+          if (trigger) {
+            if (trigger.tagName === 'A') e.preventDefault();
+            const type = trigger.dataset.modal;
+            switch (type) {
+              case 'business': openBizModal(trigger); break;
+              case 'event': openEventModal(trigger); break;
+              case 'job': openJobModal(trigger); break;
+              case 'hub': openHubModal(trigger); break;
+              case 'advertise': openAdvertiseModal(); break;
+              case 'submit': openSubmitModal(); break;
+              default: break;
             }
-            const openTrigger = el.querySelector('[data-open]');
-            if (openTrigger) { openTrigger.click(); return; }
-            const trigger = el.querySelector('[data-modal]') || (el.matches('[data-modal]') ? el : null);
-            if (trigger) trigger.click();
-            
-            // Fallback for new community hub structure
-            const card = el.closest('.vt-tile');
-            if (card && card.hasAttribute('data-modal-target')) {
-               // Trigger a custom event or directly call if accessible, 
-               // but since it's in an IIFE, we simulate a click on the hidden hit button
-               const hitBtn = card.querySelector('.vt-tile__hit');
-               if(hitBtn) hitBtn.click();
+          }
+        });
+      }
+
+      /* ---------- Back to top ---------- */
+      function initBackToTop() {
+        const btn = $('#toTop');
+        if (!btn) return;
+        const onScroll = () => btn.classList.toggle('show', window.scrollY > 620);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+
+      /* ---------- Scroll spy ---------- */
+      function initScrollSpy() {
+        const buttons = $$('#bottomNav button[data-nav]');
+        if (!buttons.length) return;
+        const map = [
+          { id: 'latestTitle', btn: 'latestTitle' },
+          { id: 'marketTitle', btn: 'marketTitle' },
+          { id: 'dirTitle', btn: 'dirTitle' }
+        ];
+        const sections = map.map(m => {
+          const target = document.getElementById(m.id);
+          return {
+            btn: buttons.find(b => b.dataset.nav === m.btn),
+            el: target ? (target.closest('section') || target) : null
+          };
+        }).filter(s => s.el && s.btn);
+        if (!('IntersectionObserver' in window) || !sections.length) return;
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const match = sections.find(s => s.el === entry.target);
+            if (!match) return;
+            if (entry.isIntersecting) {
+              buttons.forEach(b => b.classList.remove('active'));
+              match.btn.classList.add('active');
             }
           });
-        });
-      });
-    }
-    input.addEventListener('input', (e) => {
-      clearTimeout(t);
-      const value = e.target.value;
-      t = setTimeout(() => render(value), 170);
-    });
-  }
-
-  /* ---------- Sharing ---------- */
-  function initSharing() {
-    document.addEventListener('click', async (e) => {
-      const shareBtn = e.target.closest('.js-share');
-      if (shareBtn) {
-        e.preventDefault();
-        const data = {
-          title: shareBtn.dataset.shareTitle || document.title,
-          text: shareBtn.dataset.shareText || '',
-          url: shareBtn.dataset.shareUrl || window.location.href
-        };
-        shareItem(data);
-        return;
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        sections.forEach(s => observer.observe(s.el));
+        window.addEventListener('scroll', () => {
+          if (window.scrollY < 400) {
+            buttons.forEach(b => b.classList.remove('active'));
+            const home = buttons.find(b => b.dataset.nav === 'top');
+            if (home) home.classList.add('active');
+          }
+        }, { passive: true });
       }
-      const copyBtn = e.target.closest('[data-copy]');
-      if (copyBtn) {
-        e.preventDefault();
-        copyToClipboard(copyBtn.dataset.copy);
-      }
-    });
-  }
 
-  /* ---------- Modals ---------- */
-  function initModals() {
-    document.addEventListener('click', (e) => {
-      if (e.target.closest('[data-modal-close]')) { closeModal(); return; }
-      const toastTrigger = e.target.closest('[data-toast]');
-      if (toastTrigger && !toastTrigger.closest('[data-modal]')) {
-        if (toastTrigger.tagName === 'A') e.preventDefault();
-        showToast(toastTrigger.dataset.toast);
-        return;
+      /* ---------- Boot ---------- */
+      function boot() {
+        initScrollHeader();
+        initNavigation();
+        initTicker();
+        initHeroSlider();
+        initCarousels();
+        initAreaFilter();
+        initPoliticsFilter();
+        initSearch();
+        initSharing();
+        initModals();
+        initForms();
+        initBackToTop();
+        initScrollSpy();
+        console.log('%cVihiga Times — ready.', 'color:#0e6b4d;font-weight:700');
       }
-      const trigger = e.target.closest('[data-modal]');
-      if (trigger) {
-        if (trigger.tagName === 'A') e.preventDefault();
-        const type = trigger.dataset.modal;
-        switch (type) {
-          case 'business': openBizModal(trigger); break;
-          case 'event': openEventModal(trigger); break;
-          case 'job': openJobModal(trigger); break;
-          case 'hub': openHubModal(trigger); break;
-          case 'advertise': openAdvertiseModal(); break;
-          case 'submit': openSubmitModal(); break;
-          default: break;
-        }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
       }
-    });
-  }
-
-  /* ---------- Back to top ---------- */
-  function initBackToTop() {
-    const btn = $('#toTop');
-    if (!btn) return;
-    const onScroll = () => btn.classList.toggle('show', window.scrollY > 620);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  }
-
-  /* ---------- Scroll spy ---------- */
-  function initScrollSpy() {
-    const buttons = $$('#bottomNav button[data-nav]');
-    if (!buttons.length) return;
-    const map = [
-      { id: 'latestTitle', btn: 'latestTitle' },
-      { id: 'marketTitle', btn: 'marketTitle' },
-      { id: 'dirTitle', btn: 'dirTitle' }
-    ];
-    const sections = map.map(m => {
-      const target = document.getElementById(m.id);
-      return {
-        btn: buttons.find(b => b.dataset.nav === m.btn),
-        el: target ? (target.closest('section') || target) : null
-      };
-    }).filter(s => s.el && s.btn);
-    if (!('IntersectionObserver' in window) || !sections.length) return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        const match = sections.find(s => s.el === entry.target);
-        if (!match) return;
-        if (entry.isIntersecting) {
-          buttons.forEach(b => b.classList.remove('active'));
-          match.btn.classList.add('active');
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(s => observer.observe(s.el));
-    window.addEventListener('scroll', () => {
-      if (window.scrollY < 400) {
-        buttons.forEach(b => b.classList.remove('active'));
-        const home = buttons.find(b => b.dataset.nav === 'top');
-        if (home) home.classList.add('active');
-      }
-    }, { passive: true });
-  }
-
-  /* ---------- Boot ---------- */
-  function boot() {
-    initScrollHeader();
-    initNavigation();
-    initTicker();
-    initHeroSlider();
-    initCarousels();
-    initAreaFilter();
-    initPoliticsFilter();
-    initSearch();
-    initSharing();
-    initModals();
-    initForms();
-    initBackToTop();
-    initScrollSpy();
-    console.log('%cVihiga Times — ready.', 'color:#0e6b4d;font-weight:700');
-  }
-  
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else {
-    boot();
-  }
-})();
-</script>
+    })();
+  </script>
 
 
   <!-- ============ BUSINESS DIRECTORY ============ -->
