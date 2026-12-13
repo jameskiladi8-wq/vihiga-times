@@ -2478,45 +2478,69 @@ body.story-modal-open {
     border-radius: 999px
 }
 
+
+
 /* ===== 16. FOOTER ===== */
 .site-footer {
     background: #0d2a21;
     color: #cfe3da;
-    margin-top: clamp(28px, 6vw, 60px)
+    margin-top: clamp(28px, 6vw, 60px);
 }
 
 .footer-top {
     padding-block: clamp(28px, 5vw, 54px);
     display: grid;
-    gap: 26px
+    gap: 26px;
+    /* STRICTLY 2 columns on smaller devices */
+    grid-template-columns: repeat(2, 1fr);
 }
 
-@media(min-width:700px) {
-    .footer-top {
-        grid-template-columns: repeat(2, 1fr)
-    }
+/* Make the brand section span the full width (both columns) 
+   so the 4 link columns below it form a perfect 2x2 grid */
+.footer-brand {
+    grid-column: 1 / -1;
 }
 
-@media(min-width:1000px) {
-    .footer-top {
-        grid-template-columns: 1.5fr repeat(4, 1fr)
-    }
-}
-
-.footer-brand .brand-text strong {
-    color: #fff
-}
-
-.footer-brand .brand-text small {
-    color: #8fb3a6
-}
-
+/* Optional: Ensure the brand paragraph doesn't get too squished in 2-column mobile view */
 .footer-brand p {
     font-size: clamp(12.4px, 2.6vw, 13px);
     color: #a7c5b9;
     margin-top: 12px;
-    max-width: 34ch;
-    line-height: 1.6
+    max-width: 100%; /* Changed from 34ch to 100% to utilize the full spanned width */
+    line-height: 1.6;
+}
+
+@media(min-width: 700px) {
+    .footer-top {
+        /* Maintain 2 columns on tablets */
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(min-width: 1000px) {
+    .footer-top {
+        /* Desktop layout: 1.5fr for brand, 4 equal columns for links */
+        grid-template-columns: 1.5fr repeat(4, 1fr);
+    }
+    
+    /* Reset the brand span on desktop so it sits neatly in the first column */
+    .footer-brand {
+        grid-column: auto;
+    }
+    
+    /* Restore original max-width constraint on desktop */
+    .footer-brand p {
+        max-width: 34ch;
+    }
+}
+
+/* ... keep the rest of your existing footer CSS exactly as it is ... */
+.footer-brand .brand-text strong {
+    color: #fff;
+}
+
+.footer-brand .brand-text small {
+    color: #8fb3a6;
 }
 
 .footer-col h4 {
@@ -2526,27 +2550,27 @@ body.story-modal-open {
     text-transform: uppercase;
     color: #7fa899;
     margin-bottom: 13px;
-    font-weight: 800
+    font-weight: 800;
 }
 
 .footer-col ul {
     display: grid;
-    gap: 9px
+    gap: 9px;
 }
 
 .footer-col a {
     font-size: clamp(12.8px, 2.6vw, 13.5px);
     color: #cfe3da;
-    transition: color .18s, padding-left .18s
+    transition: color .18s, padding-left .18s;
 }
 
 .footer-col a:hover {
     color: #fff;
-    padding-left: 5px
+    padding-left: 5px;
 }
 
 .footer-social {
-    margin-top: 16px
+    margin-top: 16px;
 }
 
 .footer-social a {
@@ -2557,18 +2581,18 @@ body.story-modal-open {
     place-items: center;
     background: rgba(255, 255, 255, .07);
     color: #cfe3da;
-    transition: background .2s, color .2s, transform .2s
+    transition: background .2s, color .2s, transform .2s;
 }
 
 .footer-social a:hover {
     background: var(--brand-2);
     color: #fff;
-    transform: translateY(-2px)
+    transform: translateY(-2px);
 }
 
 .footer-social svg {
     width: 17px;
-    height: 17px
+    height: 17px;
 }
 
 .footer-bottom {
@@ -2580,17 +2604,17 @@ body.story-modal-open {
     align-items: center;
     justify-content: space-between;
     font-size: clamp(11.4px, .4vw + 10.4px, 12.3px);
-    color: #8fb3a6
+    color: #8fb3a6;
 }
 
 .footer-legal {
     display: flex;
     gap: 16px;
-    flex-wrap: wrap
+    flex-wrap: wrap;
 }
 
 .footer-legal a:hover {
-    color: #fff
+    color: #fff;
 }
 
 /* ===== 17. BOTTOM NAV / BACK TO TOP / TOAST ===== */
@@ -3707,37 +3731,11 @@ body.story-modal-open {
 }
 
 
-
-
 /* ============================================================
-   VIHIGA MARKETPLACE — v3 additions
-   REMOVED — RESERVED FOR FUTURE DEVELOPMENT
-
-   Previous marketplace-specific styles (.market-grid, .market-card,
-   .price, .seller, .badge.market and their responsive/media-query
-   variants scattered elsewhere in this file) have been removed.
-
-   Items removed across the stylesheet:
-     • .badge.market           (in section 4)
-     • .rail .market-card      (in section 9, mobile + @media 760px)
-     • Section 14 was renamed to "DIRECTORY" — all .market-grid,
-       .market-card, .price, .seller rules removed; business
-       directory rules preserved
-     • @media(max-width:420px) — market-card overrides removed
-     • @media(max-width:340px) — removed entirely (only marketplace)
-     • @media(min-width:820px) — market-grid overrides removed
-
-   Rebuild the marketplace styles here from scratch when ready.
-   ============================================================ */
-
-/* =========================================================================
-   VIHIGA TIMES MARKETPLACE — STYLES
-   All styles are scoped to #vt-marketplace using the .vt- / prefixed classes.
-   ========================================================================= */
-/* =========================================================================
-   VIHIGA TIMES MARKETPLACE — STYLES
+   VIHIGA TIMES MARKETPLACE — STYLES (v4)
    All styles are scoped to #vt-marketplace.
-   ========================================================================= */
+   Strictly horizontal CTA buttons, updated for new dropdowns and notices.
+   ============================================================ */
 
 #vt-marketplace {
     /* ---- Design tokens ---- */
@@ -3760,7 +3758,7 @@ body.story-modal-open {
     --card-h: clamp(330px, 82vw, 410px);
     --card-gap: clamp(12px, 3vw, 22px);
 
-    /* ---- Placeholder promo image (easy to replace) ---- */
+    /* ---- Placeholder promo image ---- */
     --vt-promo-img: url("https://ik.imagekit.io/vihigatimes/sports/vihiga%20market%20place/vihiga%20market%20place%20p3.jpeg?updatedAt=1796378505072");
 
     background: radial-gradient(ellipse at top, #F1F8F4 0%, #FAFBF8 55%);
@@ -3815,7 +3813,7 @@ body.story-modal-open {
     display: none !important;
 }
 
-/* ------------------------------------------------------------- INTRO (left) */
+/* ------------------------------------------------------------- INTRO */
 .vt-intro {
     max-width: 760px;
     margin: 0 0 clamp(20px, 4vw, 30px);
@@ -3861,21 +3859,23 @@ body.story-modal-open {
     max-width: 620px;
 }
 
-/* -------------------------------------------------------- PRIMARY ACTIONS */
+/* -------------------------------------------------------- PRIMARY ACTIONS (STRICTLY HORIZONTAL) */
 .vt-cta {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(8px, 2.2vw, 14px);
-    max-width: 480px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap; /* Prevents stacking on all screen sizes */
+    gap: clamp(8px, 2vw, 14px);
+    max-width: 100%;
     margin: 0 0 clamp(18px, 4vw, 28px);
 }
 
 .vt-cta-btn {
+    flex: 1 1 0; /* Equal width distribution */
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: clamp(4px, 1.2vw, 6px);
-    padding: clamp(9px, 2.4vw, 13px) clamp(10px, 2.8vw, 14px);
+    gap: clamp(3px, 1vw, 6px);
+    padding: clamp(8px, 2vw, 13px) clamp(8px, 2vw, 14px);
     border-radius: 12px;
     border: 1px solid transparent;
     cursor: pointer;
@@ -3915,10 +3915,10 @@ body.story-modal-open {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: clamp(24px, 6vw, 30px);
-    height: clamp(24px, 6vw, 30px);
+    width: clamp(22px, 5vw, 30px);
+    height: clamp(22px, 5vw, 30px);
     border-radius: 8px;
-    font-size: clamp(14px, 3.6vw, 16px);
+    font-size: clamp(13px, 3.2vw, 16px);
 }
 
 .vt-cta-btn--primary .vt-cta-icon {
@@ -3931,20 +3931,39 @@ body.story-modal-open {
 }
 
 .vt-cta-title {
-    font-size: clamp(11.5px, 3vw, 13px);
+    font-size: clamp(11px, 2.8vw, 13px);
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: -.01em;
 }
 
 .vt-cta-sub {
-    font-size: clamp(9px, 2.4vw, 10.5px);
-    line-height: 1.4;
+    font-size: clamp(9px, 2.2vw, 10.5px);
+    line-height: 1.35;
     opacity: .85;
     font-weight: 400;
 }
 
-/* ---------------------------------------------------------------- TABS (left, compact) */
+/* Small screen adjustments to maintain strict horizontal layout without breaking */
+@media (max-width: 400px) {
+    .vt-cta-btn {
+        padding: 8px 6px;
+    }
+    .vt-cta-title {
+        font-size: 10.5px;
+    }
+    .vt-cta-sub {
+        font-size: 8.5px;
+        line-height: 1.2;
+    }
+    .vt-cta-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+    }
+}
+
+/* ---------------------------------------------------------------- TABS */
 .vt-tabs {
     display: inline-flex;
     flex-wrap: nowrap;
@@ -4268,6 +4287,18 @@ body.story-modal-open {
     background: var(--vt-green-light);
 }
 
+.vt-btn-whatsapp {
+    background: #fff;
+    color: #128C7E;
+    border-color: #25D366;
+}
+
+.vt-btn-whatsapp:hover {
+    background: #25D366;
+    color: #fff;
+    border-color: #25D366;
+}
+
 .vt-btn--block {
     width: 100%;
 }
@@ -4319,7 +4350,6 @@ body.story-modal-open {
         opacity: 0;
         transform: translateY(10px) scale(.995);
     }
-
     to {
         opacity: 1;
         transform: none;
@@ -4440,6 +4470,14 @@ body.story-modal-open {
     margin-top: 20px;
 }
 
+/* Center single buttons in modal actions (e.g., Learn More modal) */
+.vt-modal-actions:has(> :only-child) {
+    grid-template-columns: 1fr;
+    max-width: 240px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 body.vt-locked {
     overflow: hidden;
 }
@@ -4485,117 +4523,6 @@ body.vt-locked {
     line-height: 1.6;
     color: var(--vt-muted);
     margin-top: 10px;
-}
-
-/* ---- Package cards ---- */
-.pkg-grid {
-    display: grid;
-    gap: 10px;
-}
-
-.pkg {
-    position: relative;
-    display: block;
-    border: 1.5px solid var(--vt-border);
-    border-radius: 12px;
-    padding: 13px 14px;
-    background: #fff;
-    cursor: pointer;
-    transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
-}
-
-.pkg:hover {
-    border-color: var(--vt-mint);
-}
-
-.pkg input {
-    position: absolute;
-    opacity: 0;
-    width: 1px;
-    height: 1px;
-    pointer-events: none;
-}
-
-.pkg.is-selected {
-    border-color: var(--vt-green);
-    background: var(--vt-green-light);
-    box-shadow: 0 0 0 3px rgba(8, 115, 79, .10);
-}
-
-.pkg:focus-within {
-    outline: 2px solid var(--vt-green);
-    outline-offset: 2px;
-}
-
-.pkg-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.pkg-name {
-    font-size: clamp(13px, 3.4vw, 14.5px);
-    font-weight: 800;
-    color: var(--vt-text);
-}
-
-.pkg-price {
-    font-size: clamp(13px, 3.4vw, 15px);
-    font-weight: 800;
-    color: var(--vt-green);
-    white-space: nowrap;
-}
-
-.pkg-price small {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--vt-muted);
-}
-
-.pkg-desc {
-    display: block;
-    margin-top: 6px;
-    font-size: clamp(11.5px, 3vw, 12.5px);
-    line-height: 1.55;
-    color: var(--vt-muted);
-}
-
-.pkg-features {
-    margin: 8px 0 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 4px;
-}
-
-.pkg-features li {
-    position: relative;
-    padding-left: 17px;
-    font-size: clamp(11.5px, 3vw, 12.5px);
-    line-height: 1.5;
-    color: var(--vt-text);
-}
-
-.pkg-features li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: .52em;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--vt-green);
-    opacity: .75;
-}
-
-.pkg-suit {
-    display: block;
-    margin-top: 8px;
-    font-size: clamp(11px, 2.9vw, 12px);
-    font-style: italic;
-    color: var(--vt-muted);
 }
 
 /* ---- Quantity ---- */
@@ -4710,6 +4637,21 @@ body.vt-locked {
     font-weight: 800;
 }
 
+.vt-notice-info {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f0f9ff;
+    border-left: 4px solid #0ea5e9;
+    font-size: 0.9em;
+    color: #0369a1;
+    line-height: 1.5;
+}
+
+.vt-notice-info strong {
+    color: #075985;
+}
+
 /* ---- Summary ---- */
 .vt-summary {
     display: grid;
@@ -4749,45 +4691,7 @@ body.vt-locked {
     color: var(--vt-green-dark);
 }
 
-/* ---- Payment tabs ---- */
-.pay-tabs {
-    display: flex;
-    gap: 5px;
-    padding: 4px;
-    background: var(--vt-bg);
-    border: 1px solid var(--vt-border);
-    border-radius: 999px;
-    margin-bottom: 14px;
-}
-
-.pay-tab {
-    flex: 1 1 0;
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    color: var(--vt-muted);
-    font-weight: 700;
-    font-size: clamp(10.5px, 2.9vw, 12.5px);
-    padding: 9px 3px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: background .18s ease, color .18s ease, box-shadow .18s ease;
-}
-
-.pay-tab.is-active {
-    background: var(--vt-green);
-    color: #fff;
-    box-shadow: 0 3px 10px rgba(8, 115, 79, .25);
-}
-
-.pay-tab:focus-visible {
-    outline: 2px solid var(--vt-green-dark);
-    outline-offset: 2px;
-}
-
+/* ---- Payment Panels ---- */
 .pay-steps {
     margin: 0 0 12px;
     padding-left: 18px;
@@ -4894,7 +4798,7 @@ body.vt-locked {
     margin-bottom: 13px;
 }
 
-.vt-field>label {
+.vt-field > label {
     font-size: clamp(11.5px, 3vw, 12.5px);
     font-weight: 700;
     color: var(--vt-text);
@@ -5255,15 +5159,16 @@ body.vt-locked {
     .vt-gate-actions {
         grid-template-columns: 1fr;
     }
+    
+    /* Reinforce strict horizontal layout on small screens */
+    .vt-cta {
+        flex-wrap: nowrap;
+    }
 }
 
 @media (max-width: 380px) {
     #vt-marketplace {
         --card-w: clamp(208px, 80vw, 258px);
-    }
-
-    .vt-cta-sub {
-        font-size: 9px;
     }
 
     .pay-actions {
@@ -5280,7 +5185,6 @@ body.vt-locked {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-
     #vt-marketplace *,
     #vt-marketplace *::before,
     #vt-marketplace *::after {
@@ -5290,9 +5194,6 @@ body.vt-locked {
         scroll-behavior: auto !important;
     }
 }
-
-
-
 
 
 

@@ -4170,6 +4170,7 @@ Replace all dummy text, images, and dates with your actual content.
 
 <!-- ============ VIHIGA TIMES MARKETPLACE ============ -->
 <section id="vt-marketplace" aria-labelledby="marketTitle">
+  <!-- SVG Sprite -->
   <svg class="vt-svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <symbol id="mkt-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6.2 8h11.6l-.9 12.2a1.4 1.4 0 0 1-1.4 1.3H8.5a1.4 1.4 0 0 1-1.4-1.3L6.2 8Z" />
@@ -4231,9 +4232,16 @@ Replace all dummy text, images, and dates with your actual content.
     <span class="vt-label">Buy and Sell Locally</span>
     <h2 class="vt-title" id="marketTitle">Vihiga Marketplace</h2>
     <p class="vt-lead">Discover local businesses, products and services across Vihiga. Showcase what you sell, promote your business and connect directly with customers. Find what you need or bring your products and services online today.</p>
-    <button type="button" class="vt-btn vt-btn--outline" data-open-learn-more style="margin-top: 12px;">
-      <svg class="ico" aria-hidden="true" style="width:18px;height:18px;margin-right:6px;"><use href="#mkt-info"/></svg> Learn More About Marketplace
-    are:
+    
+    <!-- Clickable sentence-style link -->
+    <a href="#" class="vt-learn-more-link" data-open-learn-more>
+      <svg class="ico" aria-hidden="true"><use href="#mkt-info"/></svg>
+      Learn more about how the Vihiga Times Marketplace works
+    </a>
+  </div>
+
+  <!-- STRICTLY HORIZONTAL BUTTONS -->
+  <div class="vt-cta">
     <button type="button" class="vt-cta-btn vt-cta-btn--primary" data-open-booking>
       <span class="vt-cta-icon"><svg class="ico" aria-hidden="true"><use href="#mkt-bag"/></svg></span>
       <span class="vt-cta-title">Book a Card</span>
@@ -4280,7 +4288,7 @@ Replace all dummy text, images, and dates with your actual content.
   </div>
   
   <div class="vt-full-market">
-    <a class="vt-btn vt-btn--primary" href="vihiga-market-place/index.html" aria-label="Visit the full Vihiga Times Marketplace"><svg class="ico" aria-hidden="true"><use href=""/></svg> Visit Full Marketplace</a>
+    <a class="vt-btn vt-btn--primary" href="vihiga-market-place/index.html" aria-label="Visit the full Vihiga Times Marketplace">Visit Full Marketplace</a>
   </div>
   
   <div class="vt-disclaimer">
@@ -4508,7 +4516,7 @@ Replace all dummy text, images, and dates with your actual content.
             </fieldset>
             <fieldset class="vt-fieldset">
               <legend class="vt-legend">D. Photographs</legend>
-              <p class="vt-note" style="margin-bottom: 12px; background: #f0f9ff; padding: 12px; border-radius: 8px; border-left: 4px solid #0ea5e9; font-size: 0.9em;">
+              <p class="vt-notice-info" style="margin-bottom: 12px;">
                 <strong>Notice:</strong> If your image is too big or heavy to upload here, you can send your images directly to us via WhatsApp.
               </p>
               <div class="photo-drop" id="photoDrop" tabindex="0" role="button" aria-label="Add photographs. At least one photograph is required.">
@@ -4522,8 +4530,8 @@ Replace all dummy text, images, and dates with your actual content.
               <span class="vt-error" data-error-for="photoInput" id="photoError">Please add at least one photograph.</span>
               
               <div style="margin-top: 16px; text-align: center;">
-                <a href="https://wa.me/254769882553?text=Hello%20Vihiga%20Times,%20I%20would%20like%20to%20upload%20my%20product%20images%20because%20they%20are%20too%20large%20for%20the%20website." target="_blank" rel="noopener noreferrer" class="vt-btn vt-btn--outline" style="display: inline-flex; align-items: center; gap: 8px;">
-                  <svg class="ico" aria-hidden="true" style="width: 20px; height: 20px; fill: #25D366;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                <a href="https://wa.me/254769882553?text=Hello%20Vihiga%20Times,%20I%20would%20like%20to%20upload%20my%20product%20images%20because%20they%20are%20too%20large%20for%20the%20website." target="_blank" rel="noopener noreferrer" class="vt-btn vt-btn-whatsapp">
+                  <svg class="ico" aria-hidden="true" style="width: 20px; height: 20px; fill: currentColor; stroke: none;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                   Upload via WhatsApp
                 </a>
               </div>
@@ -4605,6 +4613,853 @@ Replace all dummy text, images, and dates with your actual content.
 </section>
 
 <div class="vt-toast" id="vtToast" role="status" aria-live="polite"></div>
+
+
+
+<!-- ============ MARKETPLACE SCRIPT ============ -->
+<script>
+(function () {
+'use strict';
+var CONFIG = {
+  formEndpoint: 'https://formsubmit.co/ajax/vihigamarketplaceteam@gmail.com',
+  contactEmail: 'vihigamarketplaceteam@gmail.com',
+  mpesa: {
+    till: { number: '1234567' },
+    pochi: { number: '0769882553' }
+  },
+  cardPrice: 10,
+  miniShopPrice: 250,
+  generalShopPrice: 500,
+  premiumThreshold: 10,
+  maxPhotos: 5,
+  maxPhotoBytes: 5 * 1024 * 1024,
+  maxTotalBytes: 8 * 1024 * 1024,
+  autoplayMs: 5000
+};
+
+var root = document.getElementById('vt-marketplace');
+function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+var toastEl = document.getElementById('vtToast');
+var toastTimer = null;
+function toast(message, type) {
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  toastEl.className = 'vt-toast is-visible' + (type ? ' is-' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 3200);
+}
+
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0;';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, ta.value.length);
+  var ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copyText(text) {
+  if (!text) { toast('This detail is not configured yet.', 'error'); return; }
+  var done = function () { toast('Copied successfully!'); };
+  var fail = function () {
+    if (fallbackCopy(text)) { done(); }
+    else { toast('Could not copy automatically. Please copy it manually.', 'error'); }
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(fail);
+  } else { fail(); }
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+function checkFormServiceResponse(res) {
+  if (!res.ok) { throw new Error('Server responded with status ' + res.status + '.'); }
+  return res.text().then(function (text) {
+    var data;
+    try { data = text ? JSON.parse(text) : null; }
+    catch (e) { throw new Error('Unexpected response from the form service. Please try again, or email ' + CONFIG.contactEmail + '.'); }
+    var ok = data && (data.success === 'true' || data.success === true);
+    if (!ok) { throw new Error((data && data.message) || 'The form service did not confirm that the submission was sent.'); }
+    return data;
+  });
+}
+
+/* ---------- Modal manager ---------- */
+var openStack = [];
+function openModal(el) {
+  if (!el || openStack.indexOf(el) !== -1) return;
+  el._returnFocus = document.activeElement;
+  el.hidden = false;
+  document.body.classList.add('vt-locked');
+  openStack.push(el);
+  var target = el.querySelector('[data-autofocus]') || el.querySelector('button, input, select, textarea, a[href]');
+  if (target) { setTimeout(function () { try { target.focus(); } catch (e) { } }, 40); }
+}
+
+function closeModal(el) {
+  if (!el) return;
+  el.hidden = true;
+  var i = openStack.indexOf(el);
+  if (i > -1) openStack.splice(i, 1);
+  if (!openStack.length) document.body.classList.remove('vt-locked');
+  if (el._returnFocus && typeof el._returnFocus.focus === 'function') {
+    try { el._returnFocus.focus(); } catch (e) { }
+  }
+}
+
+function closeTopModal() {
+  if (openStack.length) closeModal(openStack[openStack.length - 1]);
+}
+
+document.addEventListener('keydown', function (e) {
+  if (!openStack.length) return;
+  var top = openStack[openStack.length - 1];
+  if (e.key === 'Escape') { e.preventDefault(); closeTopModal(); return; }
+  if (e.key === 'Tab') {
+    var focusables = $$(
+      'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', top
+    ).filter(function (n) { return n.offsetParent !== null || n === document.activeElement; });
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+$$('[data-close]', root).forEach(function (btn) {
+  btn.addEventListener('click', function () { closeModal(btn.closest('.vt-modal')); });
+});
+
+$$('.vt-modal', root).forEach(function (modal) {
+  modal.addEventListener('mousedown', function (e) { if (e.target === modal) closeModal(modal); });
+});
+
+/* ---------- Payment details ---------- */
+function initPaymentDetails() {
+  var map = {
+    tillNumber: CONFIG.mpesa.till.number,
+    pochiNumber: CONFIG.mpesa.pochi.number
+  };
+  Object.keys(map).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var val = map[id];
+    el.textContent = val || 'Not configured yet';
+    el.dataset.copy = val || '';
+    el.classList.toggle('is-empty', !val);
+  });
+}
+initPaymentDetails();
+
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('.copy-btn') : null;
+  if (!btn) return;
+  if (btn.hasAttribute('data-copy-amount')) { copyText(String(getTotal())); return; }
+  var fromId = btn.getAttribute('data-copy-from');
+  if (fromId) {
+    var source = document.getElementById(fromId);
+    copyText(source ? (source.dataset.copy || '') : '');
+  }
+});
+
+/* ---------- Carousel ---------- */
+var carousel = document.getElementById('vtCarousel');
+var track = document.getElementById('vtTrack');
+var cards = $$('.mcard', track);
+var counter = document.getElementById('vtCounter');
+var prevBtn = document.getElementById('vtPrev');
+var nextBtn = document.getElementById('vtNext');
+var activeIndex = 0;
+var autoplayTimer = null;
+var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function layoutCarousel() {
+  if (!carousel || !cards.length) return;
+  var gapRaw = getComputedStyle(carousel).getPropertyValue('--card-gap');
+  var gap = parseFloat(gapRaw) || 16;
+  var cardWidth = cards[0].offsetWidth || 280;
+  var step = cardWidth + gap;
+  var total = cards.length;
+  var half = total / 2;
+  for (var i = 0; i < total; i++) {
+    var card = cards[i];
+    var rel = i - activeIndex;
+    if (rel > half) rel -= total;
+    if (rel < -half) rel += total;
+    var abs = Math.abs(rel);
+    var x = rel * step;
+    var scale = abs === 0 ? 1.02 : (abs === 1 ? 0.86 : 0.78);
+    var lift = abs === 0 ? -12 : 0;
+    var opacity = abs === 0 ? 1 : (abs === 1 ? 0.90 : (abs === 2 ? 0.35 : 0));
+    var visible = abs <= 2;
+    card.style.transform = 'translate(-50%, -50%) translateX(' + x + 'px) translateY(' + lift + 'px) scale(' + scale + ')';
+    card.style.opacity = String(opacity);
+    card.style.visibility = visible ? 'visible' : 'hidden';
+    card.style.pointerEvents = visible ? 'auto' : 'none';
+    card.style.zIndex = String(10 - abs);
+    card.classList.toggle('is-active', abs === 0);
+    card.setAttribute('aria-hidden', abs === 0 ? 'false' : 'true');
+    if ('inert' in card) card.inert = abs > 1;
+  }
+  if (counter) counter.textContent = (activeIndex + 1) + ' / ' + total;
+}
+
+function goTo(index) {
+  var total = cards.length;
+  if (!total) return;
+  activeIndex = ((index % total) + total) % total;
+  layoutCarousel();
+}
+function next() { goTo(activeIndex + 1); }
+function prev() { goTo(activeIndex - 1); }
+function startAutoplay() { if (reducedMotion || autoplayTimer) return; autoplayTimer = setInterval(next, CONFIG.autoplayMs); }
+function stopAutoplay() { if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; } }
+function restartAutoplay() { stopAutoplay(); startAutoplay(); }
+
+if (nextBtn) nextBtn.addEventListener('click', function () { next(); restartAutoplay(); });
+if (prevBtn) prevBtn.addEventListener('click', function () { prev(); restartAutoplay(); });
+if (carousel) {
+  carousel.addEventListener('pointerenter', stopAutoplay);
+  carousel.addEventListener('pointerleave', startAutoplay);
+  carousel.addEventListener('focusin', stopAutoplay);
+  carousel.addEventListener('focusout', function (e) { if (!carousel.contains(e.relatedTarget)) startAutoplay(); });
+}
+document.addEventListener('visibilitychange', function () { if (document.hidden) stopAutoplay(); else startAutoplay(); });
+
+var touchStartX = 0, touchStartY = 0, touchTracking = false;
+if (carousel) {
+  carousel.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { touchTracking = false; return; }
+    touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; touchTracking = true; stopAutoplay();
+  }, { passive: true });
+  carousel.addEventListener('touchend', function (e) {
+    if (!touchTracking) return; touchTracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - touchStartX; var dy = t.clientY - touchStartY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) next(); else prev(); }
+    restartAutoplay();
+  }, { passive: true });
+  carousel.addEventListener('touchcancel', function () { touchTracking = false; restartAutoplay(); }, { passive: true });
+}
+
+var mouseDown = false, mouseStartX = 0, mouseMoved = false, suppressClick = false;
+if (carousel) {
+  carousel.addEventListener('mousedown', function (e) {
+    if (e.button !== 0) return; mouseDown = true; mouseStartX = e.clientX; mouseMoved = false; stopAutoplay();
+  });
+}
+window.addEventListener('mousemove', function (e) { if (!mouseDown) return; if (Math.abs(e.clientX - mouseStartX) > 8) mouseMoved = true; });
+window.addEventListener('mouseup', function (e) {
+  if (!mouseDown) return; mouseDown = false;
+  var dx = e.clientX - mouseStartX;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 20) { if (dx < 0) next(); else prev(); suppressClick = true; }
+  else if (mouseMoved) { suppressClick = true; }
+  if (suppressClick) setTimeout(function () { suppressClick = false; }, 60);
+  restartAutoplay();
+});
+if (carousel) { carousel.addEventListener('click', function (e) { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true); }
+
+var resizeTimer = null;
+window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(layoutCarousel, 120); });
+if (carousel) { layoutCarousel(); startAutoplay(); }
+
+/* ---------- Tabs + empty state ---------- */
+var EMPTY_STATES = {
+  products: { title: 'No Products Listed Yet!', text: 'Be among the first sellers to showcase your products on Vihiga Times Marketplace. Book an advertising card and connect with potential customers around Vihiga and beyond.' },
+  services: { title: 'No Services Listed Yet!', text: 'Are you a service provider? Advertise your services and let customers discover what you offer.' },
+  shops: { title: 'No Shops Listed Yet!', text: 'Bring your shop online and showcase your business to customers across Vihiga.' }
+};
+var emptyModal = document.getElementById('emptyModal');
+var emptyTitleEl = document.getElementById('emptyTitle');
+var emptyTextEl = document.getElementById('emptyText');
+var tabButtons = $$('.vt-tab', root);
+
+function setActiveTab(name) {
+  tabButtons.forEach(function (btn) {
+    var isActive = btn.getAttribute('data-tab') === name;
+    btn.classList.toggle('is-active', isActive);
+    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+  });
+}
+
+tabButtons.forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var key = btn.getAttribute('data-tab');
+    setActiveTab('all');
+    if (key === 'all') { closeModal(emptyModal); return; }
+    var state = EMPTY_STATES[key];
+    if (!state) return;
+    emptyTitleEl.textContent = state.title;
+    emptyTextEl.textContent = state.text;
+    openModal(emptyModal);
+  });
+});
+
+/* ---------- Booking state ---------- */
+var bookingState = { pkg: 'individual', qty: 1, method: 'pochi' };
+
+function getTotal() {
+  if (bookingState.pkg === 'mini') return CONFIG.miniShopPrice;
+  if (bookingState.pkg === 'general') return CONFIG.generalShopPrice;
+  return bookingState.qty * CONFIG.cardPrice;
+}
+
+function getPackageLabel() {
+  if (bookingState.pkg === 'mini') return 'Mini Shop';
+  if (bookingState.pkg === 'general') return 'General Shop';
+  return 'Individual Advertising Cards';
+}
+
+function getMethodLabel() {
+  if (bookingState.method === 'till') return 'Till Number';
+  return 'Pochi La Biashara';
+}
+
+function isPremiumEligible() {
+  return bookingState.pkg === 'individual' && bookingState.qty > CONFIG.premiumThreshold;
+}
+
+var qtyBlock = document.getElementById('qtyBlock');
+var qtyInput = document.getElementById('cardQty');
+var qtyChips = $$('.chip[data-qty]', root);
+var premiumNote = document.getElementById('premiumNote');
+var sumPackage = document.getElementById('sumPackage');
+var sumCardsRow = document.getElementById('sumCardsRow');
+var sumCards = document.getElementById('sumCards');
+var sumPremium = document.getElementById('sumPremium');
+var sumTotal = document.getElementById('sumTotal');
+var bkPackage = document.getElementById('bkPackage');
+var bkCards = document.getElementById('bkCards');
+var bkAmount = document.getElementById('bkAmount');
+var bkMethod = document.getElementById('bkMethod');
+
+function updateBookingUI() {
+  var total = getTotal();
+  var isIndividual = bookingState.pkg === 'individual';
+  if (sumPackage) sumPackage.textContent = getPackageLabel();
+  if (sumCardsRow) sumCardsRow.style.display = isIndividual ? '' : 'none';
+  if (sumCards) sumCards.textContent = String(bookingState.qty);
+  if (sumPremium) sumPremium.textContent = isPremiumEligible() ? 'Eligible (premium benefits)' : 'Not eligible';
+  if (sumTotal) sumTotal.textContent = 'KSh ' + total;
+  $$('.js-amount', root).forEach(function (el) { el.textContent = 'KSh ' + total; });
+  if (premiumNote) premiumNote.hidden = !isPremiumEligible();
+  if (qtyBlock) qtyBlock.style.display = isIndividual ? '' : 'none';
+  if (bkPackage) bkPackage.value = getPackageLabel();
+  if (bkCards) bkCards.value = isIndividual ? String(bookingState.qty) : 'N/A (shop subscription)';
+  if (bkAmount) bkAmount.value = 'KSh ' + total;
+  if (bkMethod) bkMethod.value = getMethodLabel();
+}
+
+var bkPackageSelect = document.getElementById('bkPackageSelect');
+if (bkPackageSelect) {
+  bkPackageSelect.addEventListener('change', function () {
+    bookingState.pkg = bkPackageSelect.value;
+    updateBookingUI();
+  });
+  bookingState.pkg = bkPackageSelect.value;
+}
+
+function setQty(value) {
+  var v = parseInt(value, 10);
+  if (isNaN(v)) v = 1;
+  v = Math.max(1, Math.min(100, v));
+  bookingState.qty = v;
+  if (qtyInput) qtyInput.value = String(v);
+  qtyChips.forEach(function (chip) {
+    chip.classList.toggle('is-active', parseInt(chip.getAttribute('data-qty'), 10) === v);
+  });
+  updateBookingUI();
+}
+
+qtyChips.forEach(function (chip) {
+  chip.addEventListener('click', function () { setQty(chip.getAttribute('data-qty')); });
+});
+if (qtyInput) {
+  qtyInput.addEventListener('input', function () { var v = parseInt(qtyInput.value, 10); if (!isNaN(v)) setQty(v); });
+  qtyInput.addEventListener('blur', function () { setQty(qtyInput.value); });
+}
+$$('[data-qty-step]', root).forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var step = parseInt(btn.getAttribute('data-qty-step'), 10);
+    setQty(bookingState.qty + step);
+  });
+});
+
+var bkPaymentMethod = document.getElementById('bkPaymentMethod');
+var payDetailsPochi = document.getElementById('payDetailsPochi');
+var payDetailsTill = document.getElementById('payDetailsTill');
+
+if (bkPaymentMethod) {
+  bkPaymentMethod.addEventListener('change', function () {
+    bookingState.method = bkPaymentMethod.value;
+    if (payDetailsPochi) payDetailsPochi.hidden = (bookingState.method !== 'pochi');
+    if (payDetailsTill) payDetailsTill.hidden = (bookingState.method !== 'till');
+    updateBookingUI();
+  });
+  bookingState.method = bkPaymentMethod.value;
+  if (payDetailsPochi) payDetailsPochi.hidden = (bookingState.method !== 'pochi');
+  if (payDetailsTill) payDetailsTill.hidden = (bookingState.method !== 'till');
+}
+
+var openMpesaBtn = document.getElementById('openMpesaBtn');
+if (openMpesaBtn) {
+  openMpesaBtn.addEventListener('click', function () {
+    var isAndroid = /android/i.test(navigator.userAgent);
+    if (isAndroid) {
+      try { window.location.href = 'intent://#Intent;package=com.safaricom.mpesa.lifestyle;end'; } catch (err) { }
+      setTimeout(function () { toast('If M-PESA did not open, launch it from your app drawer or dial *334#.'); }, 1400);
+    } else {
+      toast('Open the M-PESA app manually on this device, or dial *334#.');
+    }
+  });
+}
+updateBookingUI();
+
+/* ---------- Open triggers ---------- */
+document.addEventListener('click', function (e) {
+  var t = e.target;
+  if (t.closest('[data-open-learn-more]')) {
+    e.preventDefault();
+    openModal(document.getElementById('learnMoreModal'));
+    return;
+  }
+  if (t.closest('[data-open-booking]')) {
+    e.preventDefault();
+    closeModal(emptyModal);
+    closeModal(document.getElementById('uploadModal'));
+    openModal(document.getElementById('bookModal'));
+    return;
+  }
+  if (t.closest('[data-open-upload]')) {
+    e.preventDefault();
+    closeModal(emptyModal);
+    closeModal(document.getElementById('bookModal'));
+    openUploadModal();
+    return;
+  }
+  if (t.closest('[data-gate-continue]')) { e.preventDefault(); showUploadForm(); return; }
+  if (t.closest('[data-gate-book]')) {
+    e.preventDefault();
+    closeModal(document.getElementById('uploadModal'));
+    openModal(document.getElementById('bookModal'));
+    return;
+  }
+});
+
+/* ---------- Booking submission ---------- */
+var bookingForm = document.getElementById('bookingForm');
+var bookingStatus = document.getElementById('bookingStatus');
+var bookingSubmit = document.getElementById('bookingSubmit');
+
+function setStatus(el, message, type) {
+  if (!el) return;
+  el.textContent = message;
+  el.className = 'vt-status vt-status--' + type;
+  el.classList.remove('vt-hidden');
+}
+
+function clearStatus(el) {
+  if (!el) return;
+  el.classList.add('vt-hidden');
+  el.textContent = '';
+}
+
+function markInvalid(fieldId, invalid) {
+  var field = document.getElementById(fieldId);
+  var err = document.querySelector('[data-error-for="' + fieldId + '"]');
+  if (field) field.classList.toggle('is-invalid', invalid);
+  if (err) err.classList.toggle('is-visible', invalid);
+}
+
+function isValidPhone(value) {
+  var cleaned = value.replace(/[\s\-()]/g, '');
+  return /^(\+?254|0)?[17]\d{8}$/.test(cleaned);
+}
+
+function isValidEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+}
+
+if (bookingForm) {
+  bookingForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearStatus(bookingStatus);
+    var name = document.getElementById('bkName').value.trim();
+    var phone = document.getElementById('bkPhone').value.trim();
+    var email = document.getElementById('bkEmail').value.trim();
+    var code = document.getElementById('bkCode').value.trim();
+    var ok = true;
+
+    if (name.length < 2) { markInvalid('bkName', true); ok = false; } else markInvalid('bkName', false);
+    if (!isValidPhone(phone)) { markInvalid('bkPhone', true); ok = false; } else markInvalid('bkPhone', false);
+    if (email && !isValidEmail(email)) { markInvalid('bkEmail', true); ok = false; } else markInvalid('bkEmail', false);
+    if (code.length < 6) { markInvalid('bkCode', true); ok = false; } else markInvalid('bkCode', false);
+
+    if (!ok) {
+      setStatus(bookingStatus, 'Please correct the highlighted fields and try again.', 'error');
+      var firstInvalid = bookingForm.querySelector('.is-invalid');
+      if (firstInvalid) firstInvalid.focus();
+      return;
+    }
+
+    var payload = {
+      _subject: 'Marketplace Booking – ' + name,
+      _template: 'table',
+      _captcha: 'false',
+      'Full Name': name,
+      'Phone Number': phone,
+      'Email Address': email || 'Not provided',
+      'Selected Package': getPackageLabel(),
+      'Number of Cards': bookingState.pkg === 'individual' ? String(bookingState.qty) : 'N/A (shop subscription)',
+      'Amount Paid (KSh)': String(getTotal()),
+      'Payment Method': getMethodLabel(),
+      'M-PESA Transaction Code': code,
+      'Premium Eligibility': isPremiumEligible() ? 'Yes (11+ cards)' : 'No',
+      'Submitted At': new Date().toLocaleString('en-GB'),
+      'Note': 'Payment is NOT auto-verified. Manual verification required before activation.'
+    };
+
+    bookingSubmit.disabled = true;
+    bookingSubmit.textContent = 'Submitting…';
+    fetch(CONFIG.formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(checkFormServiceResponse)
+    .then(function () {
+      var success = document.createElement('div');
+      success.className = 'vt-success-card';
+      success.innerHTML =
+        '<div class="vt-modal-icon"><svg class="ico" aria-hidden="true"><use href="#mkt-check"/></svg></div>' +
+        '<h3>Booking confirmation received!</h3>' +
+        '<p>Your data has been sent successfully. You can continue with payment using the Till Number or Pochi La Biashara number above by just copying and pasting it.</p>' +
+        '<p><strong>Next step:</strong> After payment, you need to upload your products or product details using the "Upload Your Product" form.</p>' +
+        '<button type="button" class="vt-btn vt-btn--primary" data-close>Close</button>';
+      bookingForm.parentNode.replaceChild(success, bookingForm);
+      var closeBtn = success.querySelector('[data-close]');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () { closeModal(document.getElementById('bookModal')); });
+      }
+      toast('Booking confirmation submitted successfully!');
+    })
+    .catch(function (err) {
+      setStatus(bookingStatus, 'Sorry, we could not submit your booking right now. Please check your internet connection and try again, or email ' + CONFIG.contactEmail + '.', 'error');
+      bookingSubmit.disabled = false;
+      bookingSubmit.textContent = 'Submit Booking Confirmation';
+      console.error('Booking submission error:', err);
+    });
+  });
+}
+
+/* ---------- Upload modal ---------- */
+var uploadModal = document.getElementById('uploadModal');
+var uploadGate = document.getElementById('uploadGate');
+var uploadForm = document.getElementById('uploadForm');
+var photoDrop = document.getElementById('photoDrop');
+var photoInput = document.getElementById('photoInput');
+var photoGrid = document.getElementById('photoGrid');
+var photoCount = document.getElementById('photoCount');
+var photoError = document.getElementById('photoError');
+var uploadStatus = document.getElementById('uploadStatus');
+var uploadSubmit = document.getElementById('uploadSubmit');
+var photos = [];
+var photoTouched = false;
+
+function openUploadModal() {
+  if (uploadGate) uploadGate.classList.remove('vt-hidden');
+  if (uploadForm) uploadForm.classList.add('vt-hidden');
+  openModal(uploadModal);
+}
+
+function showUploadForm() {
+  if (uploadGate) uploadGate.classList.add('vt-hidden');
+  if (uploadForm) uploadForm.classList.remove('vt-hidden');
+  var firstField = document.getElementById('upName');
+  if (firstField) setTimeout(function () { firstField.focus(); }, 60);
+}
+
+function renderPhotos() {
+  if (!photoGrid) return;
+  photoGrid.innerHTML = '';
+  photos.forEach(function (item, index) {
+    var div = document.createElement('div');
+    div.className = 'photo-item';
+    div.innerHTML =
+      '<img src="' + item.url + '" alt="Photograph ' + (index + 1) + '">' +
+      '<button type="button" class="photo-remove" aria-label="Remove photograph ' + (index + 1) + '">' +
+      '<svg class="ico" aria-hidden="true"><use href="#mkt-trash"/></svg></button>';
+    div.querySelector('.photo-remove').addEventListener('click', function () {
+      URL.revokeObjectURL(item.url);
+      photos.splice(index, 1);
+      renderPhotos();
+    });
+    photoGrid.appendChild(div);
+  });
+  if (photoCount) photoCount.textContent = photos.length + ' of ' + CONFIG.maxPhotos + ' photographs added';
+  if (photoError) photoError.classList.toggle('is-visible', photos.length === 0 && photoTouched);
+}
+
+function compressImage(file, maxDim, quality) {
+  return new Promise(function (resolve, reject) {
+    var objectUrl = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      URL.revokeObjectURL(objectUrl);
+      var width = img.naturalWidth || img.width;
+      var height = img.naturalHeight || img.height;
+      if (width > maxDim || height > maxDim) {
+        var ratio = Math.min(maxDim / width, maxDim / height);
+        width = Math.round(width * ratio);
+        height = Math.round(height * ratio);
+      }
+      var canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
+      canvas.toBlob(function (blob) {
+        if (blob) resolve(blob); else reject(new Error('Compression failed'));
+      }, 'image/jpeg', quality);
+    };
+    img.onerror = function () {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('Could not read image'));
+    };
+    img.src = objectUrl;
+  });
+}
+
+function handleFiles(fileList) {
+  photoTouched = true;
+  var files = Array.prototype.slice.call(fileList || []);
+  if (!files.length) return;
+  var allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+  var slots = CONFIG.maxPhotos - photos.length;
+  if (slots <= 0) {
+    toast('You can upload a maximum of ' + CONFIG.maxPhotos + ' photographs.', 'error');
+    return;
+  }
+  var toProcess = files.slice(0, slots);
+  if (files.length > slots) {
+    toast('Only the first ' + slots + ' photograph(s) were added (maximum ' + CONFIG.maxPhotos + ').', 'error');
+  }
+  toProcess.forEach(function (file) {
+    if (allowed.indexOf(file.type.toLowerCase()) === -1) {
+      toast('"' + file.name + '" is not a supported image type.', 'error');
+      return;
+    }
+    if (file.size > CONFIG.maxPhotoBytes) {
+      toast('"' + file.name + '" is larger than 5 MB and was skipped.', 'error');
+      return;
+    }
+    compressImage(file, 1400, 0.82)
+      .then(function (blob) {
+        var name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+        var compressed = new File([blob], name, { type: 'image/jpeg' });
+        photos.push({ file: compressed, url: URL.createObjectURL(compressed) });
+        renderPhotos();
+        if (photos.length > CONFIG.maxPhotos) {
+          var removed = photos.pop();
+          URL.revokeObjectURL(removed.url);
+          renderPhotos();
+        }
+      })
+      .catch(function () {
+        toast('Could not process "' + file.name + '". Please try a different image.', 'error');
+      });
+  });
+}
+
+if (photoDrop) {
+  photoDrop.addEventListener('click', function () { photoInput.click(); });
+  photoDrop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); photoInput.click(); }
+  });
+  photoDrop.addEventListener('dragover', function (e) { e.preventDefault(); photoDrop.classList.add('is-dragover'); });
+  photoDrop.addEventListener('dragleave', function () { photoDrop.classList.remove('is-dragover'); });
+  photoDrop.addEventListener('drop', function (e) {
+    e.preventDefault();
+    photoDrop.classList.remove('is-dragover');
+    handleFiles(e.dataTransfer.files);
+  });
+}
+if (photoInput) {
+  photoInput.addEventListener('change', function () {
+    handleFiles(photoInput.files);
+    photoInput.value = '';
+  });
+}
+renderPhotos();
+
+var uploadFields = {
+  upName: function (v) { return v.trim().length >= 2; },
+  upBusiness: function (v) { return v.trim().length >= 2; },
+  upPhone: function (v) { return isValidPhone(v.trim()); },
+  upEmail: function (v) { return !v.trim() || isValidEmail(v.trim()); },
+  upType: function (v) { return v !== ''; },
+  upCategory: function (v) { return v !== ''; },
+  upTitle: function (v) { return v.trim().length >= 2; },
+  upDesc: function (v) { return v.trim().length >= 5; },
+  upLocation: function (v) { return v.trim().length >= 2; },
+  upCode: function (v) { return v.trim().length >= 6; },
+  upCards: function (v) { 
+    if (!v || v.trim() === '') return true; // optional
+    return parseInt(v, 10) >= 1; 
+  },
+  upBookingType: function (v) { return v !== ''; }
+};
+
+function validateUploadForm() {
+  var ok = true;
+  Object.keys(uploadFields).forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var valid = uploadFields[id](el.value || '');
+    markInvalid(id, !valid);
+    if (!valid) ok = false;
+  });
+  if (photos.length === 0) {
+    if (photoError) photoError.classList.add('is-visible');
+    ok = false;
+  } else if (photoError) { photoError.classList.remove('is-visible'); }
+  
+  var d1 = document.getElementById('upDeclare1');
+  var d2 = document.getElementById('upDeclare2');
+  var d3 = document.getElementById('upDeclare3');
+  var declareError = document.getElementById('declareError');
+  var allDeclared = !!(d1 && d1.checked && d2 && d2.checked && d3 && d3.checked);
+  if (declareError) declareError.classList.toggle('is-visible', !allDeclared);
+  if (!allDeclared) ok = false;
+  return ok;
+}
+
+if (uploadForm) {
+  uploadForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearStatus(uploadStatus);
+    photoTouched = true;
+    if (!validateUploadForm()) {
+      setStatus(uploadStatus, 'Please complete all required fields, add at least one photograph and accept the declarations.', 'error');
+      var firstInvalid = uploadForm.querySelector('.is-invalid');
+      if (firstInvalid) {
+        firstInvalid.focus();
+        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+    var totalBytes = photos.reduce(function (sum, p) { return sum + p.file.size; }, 0);
+    if (totalBytes > CONFIG.maxTotalBytes) {
+      setStatus(uploadStatus, 'Your photographs are too large in total (over 8 MB). Please remove one or two photographs and try again.', 'error');
+      return;
+    }
+    var fd = new FormData();
+    fd.append('_subject', 'Marketplace Listing Submission – ' + document.getElementById('upBusiness').value.trim());
+    fd.append('_template', 'table');
+    fd.append('_captcha', 'false');
+    fd.append('Seller Name', document.getElementById('upName').value.trim());
+    fd.append('Business Name', document.getElementById('upBusiness').value.trim());
+    fd.append('Phone Number', document.getElementById('upPhone').value.trim());
+    fd.append('Email', document.getElementById('upEmail').value.trim() || 'Not provided');
+    fd.append('Listing Type', document.getElementById('upType').value);
+    fd.append('Category', document.getElementById('upCategory').value);
+    fd.append('Listing Name', document.getElementById('upTitle').value.trim());
+    fd.append('Short Description', document.getElementById('upDesc').value.trim());
+    fd.append('Location', document.getElementById('upLocation').value.trim());
+    fd.append('Price (KSh)', document.getElementById('upPrice').value || 'Not specified');
+    fd.append('Price Type', document.getElementById('upPriceType').value);
+    fd.append('Brand', document.getElementById('upBrand').value.trim() || '—');
+    fd.append('Model', document.getElementById('upModel').value.trim() || '—');
+    fd.append('Product Type', document.getElementById('upProductType').value.trim() || '—');
+    fd.append('Specifications', document.getElementById('upSpecs').value.trim() || '—');
+    fd.append('Condition', document.getElementById('upCondition').value || '—');
+    fd.append('Additional Information', document.getElementById('upExtra').value.trim() || '—');
+    fd.append('M-PESA Code', document.getElementById('upCode').value.trim());
+    fd.append('Cards Purchased', document.getElementById('upCards').value || 'Not specified');
+    fd.append('Booking Type', document.getElementById('upBookingType').value);
+    fd.append('Declaration', 'Seller confirmed accuracy, ownership/authorisation and marketplace terms.');
+    fd.append('Submitted At', new Date().toLocaleString('en-GB'));
+    fd.append('Status', 'PENDING MANUAL REVIEW — not published');
+    
+    photos.forEach(function (p) { fd.append('attachment', p.file, p.file.name); });
+    
+    uploadSubmit.disabled = true;
+    uploadSubmit.textContent = 'Submitting…';
+    fetch(CONFIG.formEndpoint, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+      .then(checkFormServiceResponse)
+      .then(function () {
+        var success = document.createElement('div');
+        success.className = 'vt-success-card';
+        success.innerHTML =
+          '<div class="vt-modal-icon"><svg class="ico" aria-hidden="true"><use href="#mkt-check"/></svg></div>' +
+          '<h3>Your submission has been received successfully!</h3>' +
+          '<p>Thank you for choosing Vihiga Times Marketplace. Our team will review your information and contact you shortly.</p>' +
+          '<p style="margin-top:12px;font-size:12.5px;">Your listing will remain unpublished until it has been reviewed and approved.</p>' +
+          '<button type="button" class="vt-btn vt-btn--primary" data-close>Close</button>';
+        uploadForm.parentNode.replaceChild(success, uploadForm);
+        var closeBtn = success.querySelector('[data-close]');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function () { closeModal(uploadModal); });
+        }
+        toast('Submission received successfully!');
+      })
+      .catch(function (err) {
+        setStatus(uploadStatus, 'Sorry, your submission could not be sent right now. This is often caused by the total attachment size. Please try again with fewer photographs, or email ' + CONFIG.contactEmail + '.', 'error');
+        uploadSubmit.disabled = false;
+        uploadSubmit.textContent = 'Submit for Review';
+        console.error('Upload submission error:', err);
+      });
+  });
+}
+
+['bkName', 'bkPhone', 'bkEmail', 'bkCode'].forEach(function (id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('input', function () { markInvalid(id, false); });
+});
+
+Object.keys({
+  upName: 1, upBusiness: 1, upPhone: 1, upEmail: 1, upType: 1, upCategory: 1,
+  upTitle: 1, upDesc: 1, upLocation: 1, upCode: 1, upCards: 1, upBookingType: 1
+}).forEach(function (id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('input', function () { markInvalid(id, false); });
+  el.addEventListener('change', function () { markInvalid(id, false); });
+});
+
+['upDeclare1', 'upDeclare2', 'upDeclare3'].forEach(function (id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('change', function () {
+    var declareError = document.getElementById('declareError');
+    var d1 = document.getElementById('upDeclare1');
+    var d2 = document.getElementById('upDeclare2');
+    var d3 = document.getElementById('upDeclare3');
+    var all = d1.checked && d2.checked && d3.checked;
+    if (declareError) declareError.classList.toggle('is-visible', !all);
+  });
+});
+
+setActiveTab('all');
+})();
+</script>
+
+
 
 
 
@@ -5964,849 +6819,7 @@ render();
 <!-- ============ MARKETPLACE ============ -->
 
 
-<!-- ============ MARKETPLACE SCRIPT ============ -->
-<script>
-(function () {
-'use strict';
-var CONFIG = {
-  formEndpoint: 'https://formsubmit.co/ajax/vihigamarketplaceteam@gmail.com',
-  contactEmail: 'vihigamarketplaceteam@gmail.com',
-  mpesa: {
-    till: { number: '1234567' },
-    pochi: { number: '0769882553' }
-  },
-  cardPrice: 10,
-  miniShopPrice: 250,
-  generalShopPrice: 500,
-  premiumThreshold: 10,
-  maxPhotos: 5,
-  maxPhotoBytes: 5 * 1024 * 1024,
-  maxTotalBytes: 8 * 1024 * 1024,
-  autoplayMs: 5000
-};
 
-var root = document.getElementById('vt-marketplace');
-function $(sel, ctx) { return (ctx || document).querySelector(sel); }
-function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
-
-var toastEl = document.getElementById('vtToast');
-var toastTimer = null;
-function toast(message, type) {
-  if (!toastEl) return;
-  toastEl.textContent = message;
-  toastEl.className = 'vt-toast is-visible' + (type ? ' is-' + type : '');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 3200);
-}
-
-function fallbackCopy(text) {
-  var ta = document.createElement('textarea');
-  ta.value = text;
-  ta.setAttribute('readonly', '');
-  ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0;';
-  document.body.appendChild(ta);
-  ta.select();
-  ta.setSelectionRange(0, ta.value.length);
-  var ok = false;
-  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-  document.body.removeChild(ta);
-  return ok;
-}
-
-function copyText(text) {
-  if (!text) { toast('This detail is not configured yet.', 'error'); return; }
-  var done = function () { toast('Copied successfully!'); };
-  var fail = function () {
-    if (fallbackCopy(text)) { done(); }
-    else { toast('Could not copy automatically. Please copy it manually.', 'error'); }
-  };
-  if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(text).then(done).catch(fail);
-  } else { fail(); }
-}
-
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, function (c) {
-    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-  });
-}
-
-function checkFormServiceResponse(res) {
-  if (!res.ok) { throw new Error('Server responded with status ' + res.status + '.'); }
-  return res.text().then(function (text) {
-    var data;
-    try { data = text ? JSON.parse(text) : null; }
-    catch (e) { throw new Error('Unexpected response from the form service. Please try again, or email ' + CONFIG.contactEmail + '.'); }
-    var ok = data && (data.success === 'true' || data.success === true);
-    if (!ok) { throw new Error((data && data.message) || 'The form service did not confirm that the submission was sent.'); }
-    return data;
-  });
-}
-
-/* ---------- Modal manager ---------- */
-var openStack = [];
-function openModal(el) {
-  if (!el || openStack.indexOf(el) !== -1) return;
-  el._returnFocus = document.activeElement;
-  el.hidden = false;
-  document.body.classList.add('vt-locked');
-  openStack.push(el);
-  var target = el.querySelector('[data-autofocus]') || el.querySelector('button, input, select, textarea, a[href]');
-  if (target) { setTimeout(function () { try { target.focus(); } catch (e) { } }, 40); }
-}
-
-function closeModal(el) {
-  if (!el) return;
-  el.hidden = true;
-  var i = openStack.indexOf(el);
-  if (i > -1) openStack.splice(i, 1);
-  if (!openStack.length) document.body.classList.remove('vt-locked');
-  if (el._returnFocus && typeof el._returnFocus.focus === 'function') {
-    try { el._returnFocus.focus(); } catch (e) { }
-  }
-}
-
-function closeTopModal() {
-  if (openStack.length) closeModal(openStack[openStack.length - 1]);
-}
-
-document.addEventListener('keydown', function (e) {
-  if (!openStack.length) return;
-  var top = openStack[openStack.length - 1];
-  if (e.key === 'Escape') { e.preventDefault(); closeTopModal(); return; }
-  if (e.key === 'Tab') {
-    var focusables = $$(
-      'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', top
-    ).filter(function (n) { return n.offsetParent !== null || n === document.activeElement; });
-    if (!focusables.length) return;
-    var first = focusables[0];
-    var last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-});
-
-$$('[data-close]', root).forEach(function (btn) {
-  btn.addEventListener('click', function () { closeModal(btn.closest('.vt-modal')); });
-});
-
-$$('.vt-modal', root).forEach(function (modal) {
-  modal.addEventListener('mousedown', function (e) { if (e.target === modal) closeModal(modal); });
-});
-
-/* ---------- Payment details ---------- */
-function initPaymentDetails() {
-  var map = {
-    tillNumber: CONFIG.mpesa.till.number,
-    pochiNumber: CONFIG.mpesa.pochi.number
-  };
-  Object.keys(map).forEach(function (id) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    var val = map[id];
-    el.textContent = val || 'Not configured yet';
-    el.dataset.copy = val || '';
-    el.classList.toggle('is-empty', !val);
-  });
-}
-initPaymentDetails();
-
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest ? e.target.closest('.copy-btn') : null;
-  if (!btn) return;
-  if (btn.hasAttribute('data-copy-amount')) { copyText(String(getTotal())); return; }
-  var fromId = btn.getAttribute('data-copy-from');
-  if (fromId) {
-    var source = document.getElementById(fromId);
-    copyText(source ? (source.dataset.copy || '') : '');
-  }
-});
-
-/* ---------- Carousel ---------- */
-var carousel = document.getElementById('vtCarousel');
-var track = document.getElementById('vtTrack');
-var cards = $$('.mcard', track);
-var counter = document.getElementById('vtCounter');
-var prevBtn = document.getElementById('vtPrev');
-var nextBtn = document.getElementById('vtNext');
-var activeIndex = 0;
-var autoplayTimer = null;
-var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function layoutCarousel() {
-  if (!carousel || !cards.length) return;
-  var gapRaw = getComputedStyle(carousel).getPropertyValue('--card-gap');
-  var gap = parseFloat(gapRaw) || 16;
-  var cardWidth = cards[0].offsetWidth || 280;
-  var step = cardWidth + gap;
-  var total = cards.length;
-  var half = total / 2;
-  for (var i = 0; i < total; i++) {
-    var card = cards[i];
-    var rel = i - activeIndex;
-    if (rel > half) rel -= total;
-    if (rel < -half) rel += total;
-    var abs = Math.abs(rel);
-    var x = rel * step;
-    var scale = abs === 0 ? 1.02 : (abs === 1 ? 0.86 : 0.78);
-    var lift = abs === 0 ? -12 : 0;
-    var opacity = abs === 0 ? 1 : (abs === 1 ? 0.90 : (abs === 2 ? 0.35 : 0));
-    var visible = abs <= 2;
-    card.style.transform = 'translate(-50%, -50%) translateX(' + x + 'px) translateY(' + lift + 'px) scale(' + scale + ')';
-    card.style.opacity = String(opacity);
-    card.style.visibility = visible ? 'visible' : 'hidden';
-    card.style.pointerEvents = visible ? 'auto' : 'none';
-    card.style.zIndex = String(10 - abs);
-    card.classList.toggle('is-active', abs === 0);
-    card.setAttribute('aria-hidden', abs === 0 ? 'false' : 'true');
-    if ('inert' in card) card.inert = abs > 1;
-  }
-  if (counter) counter.textContent = (activeIndex + 1) + ' / ' + total;
-}
-
-function goTo(index) {
-  var total = cards.length;
-  if (!total) return;
-  activeIndex = ((index % total) + total) % total;
-  layoutCarousel();
-}
-function next() { goTo(activeIndex + 1); }
-function prev() { goTo(activeIndex - 1); }
-function startAutoplay() { if (reducedMotion || autoplayTimer) return; autoplayTimer = setInterval(next, CONFIG.autoplayMs); }
-function stopAutoplay() { if (autoplayTimer) { clearInterval(autoplayTimer); autoplayTimer = null; } }
-function restartAutoplay() { stopAutoplay(); startAutoplay(); }
-
-if (nextBtn) nextBtn.addEventListener('click', function () { next(); restartAutoplay(); });
-if (prevBtn) prevBtn.addEventListener('click', function () { prev(); restartAutoplay(); });
-if (carousel) {
-  carousel.addEventListener('pointerenter', stopAutoplay);
-  carousel.addEventListener('pointerleave', startAutoplay);
-  carousel.addEventListener('focusin', stopAutoplay);
-  carousel.addEventListener('focusout', function (e) { if (!carousel.contains(e.relatedTarget)) startAutoplay(); });
-}
-document.addEventListener('visibilitychange', function () { if (document.hidden) stopAutoplay(); else startAutoplay(); });
-
-var touchStartX = 0, touchStartY = 0, touchTracking = false;
-if (carousel) {
-  carousel.addEventListener('touchstart', function (e) {
-    if (e.touches.length !== 1) { touchTracking = false; return; }
-    touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY; touchTracking = true; stopAutoplay();
-  }, { passive: true });
-  carousel.addEventListener('touchend', function (e) {
-    if (!touchTracking) return; touchTracking = false;
-    var t = e.changedTouches[0];
-    var dx = t.clientX - touchStartX; var dy = t.clientY - touchStartY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) next(); else prev(); }
-    restartAutoplay();
-  }, { passive: true });
-  carousel.addEventListener('touchcancel', function () { touchTracking = false; restartAutoplay(); }, { passive: true });
-}
-
-var mouseDown = false, mouseStartX = 0, mouseMoved = false, suppressClick = false;
-if (carousel) {
-  carousel.addEventListener('mousedown', function (e) {
-    if (e.button !== 0) return; mouseDown = true; mouseStartX = e.clientX; mouseMoved = false; stopAutoplay();
-  });
-}
-window.addEventListener('mousemove', function (e) { if (!mouseDown) return; if (Math.abs(e.clientX - mouseStartX) > 8) mouseMoved = true; });
-window.addEventListener('mouseup', function (e) {
-  if (!mouseDown) return; mouseDown = false;
-  var dx = e.clientX - mouseStartX;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > 20) { if (dx < 0) next(); else prev(); suppressClick = true; }
-  else if (mouseMoved) { suppressClick = true; }
-  if (suppressClick) setTimeout(function () { suppressClick = false; }, 60);
-  restartAutoplay();
-});
-if (carousel) { carousel.addEventListener('click', function (e) { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true); }
-
-var resizeTimer = null;
-window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(layoutCarousel, 120); });
-if (carousel) { layoutCarousel(); startAutoplay(); }
-
-/* ---------- Tabs + empty state ---------- */
-var EMPTY_STATES = {
-  products: { title: 'No Products Listed Yet!', text: 'Be among the first sellers to showcase your products on Vihiga Times Marketplace. Book an advertising card and connect with potential customers around Vihiga and beyond.' },
-  services: { title: 'No Services Listed Yet!', text: 'Are you a service provider? Advertise your services and let customers discover what you offer.' },
-  shops: { title: 'No Shops Listed Yet!', text: 'Bring your shop online and showcase your business to customers across Vihiga.' }
-};
-var emptyModal = document.getElementById('emptyModal');
-var emptyTitleEl = document.getElementById('emptyTitle');
-var emptyTextEl = document.getElementById('emptyText');
-var tabButtons = $$('.vt-tab', root);
-
-function setActiveTab(name) {
-  tabButtons.forEach(function (btn) {
-    var isActive = btn.getAttribute('data-tab') === name;
-    btn.classList.toggle('is-active', isActive);
-    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-  });
-}
-
-tabButtons.forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var key = btn.getAttribute('data-tab');
-    setActiveTab('all');
-    if (key === 'all') { closeModal(emptyModal); return; }
-    var state = EMPTY_STATES[key];
-    if (!state) return;
-    emptyTitleEl.textContent = state.title;
-    emptyTextEl.textContent = state.text;
-    openModal(emptyModal);
-  });
-});
-
-/* ---------- Booking state ---------- */
-var bookingState = { pkg: 'individual', qty: 1, method: 'pochi' };
-
-function getTotal() {
-  if (bookingState.pkg === 'mini') return CONFIG.miniShopPrice;
-  if (bookingState.pkg === 'general') return CONFIG.generalShopPrice;
-  return bookingState.qty * CONFIG.cardPrice;
-}
-
-function getPackageLabel() {
-  if (bookingState.pkg === 'mini') return 'Mini Shop';
-  if (bookingState.pkg === 'general') return 'General Shop';
-  return 'Individual Advertising Cards';
-}
-
-function getMethodLabel() {
-  if (bookingState.method === 'till') return 'Till Number';
-  return 'Pochi La Biashara';
-}
-
-function isPremiumEligible() {
-  return bookingState.pkg === 'individual' && bookingState.qty > CONFIG.premiumThreshold;
-}
-
-var qtyBlock = document.getElementById('qtyBlock');
-var qtyInput = document.getElementById('cardQty');
-var qtyChips = $$('.chip[data-qty]', root);
-var premiumNote = document.getElementById('premiumNote');
-var sumPackage = document.getElementById('sumPackage');
-var sumCardsRow = document.getElementById('sumCardsRow');
-var sumCards = document.getElementById('sumCards');
-var sumPremium = document.getElementById('sumPremium');
-var sumTotal = document.getElementById('sumTotal');
-var bkPackage = document.getElementById('bkPackage');
-var bkCards = document.getElementById('bkCards');
-var bkAmount = document.getElementById('bkAmount');
-var bkMethod = document.getElementById('bkMethod');
-
-function updateBookingUI() {
-  var total = getTotal();
-  var isIndividual = bookingState.pkg === 'individual';
-  if (sumPackage) sumPackage.textContent = getPackageLabel();
-  if (sumCardsRow) sumCardsRow.style.display = isIndividual ? '' : 'none';
-  if (sumCards) sumCards.textContent = String(bookingState.qty);
-  if (sumPremium) sumPremium.textContent = isPremiumEligible() ? 'Eligible (premium benefits)' : 'Not eligible';
-  if (sumTotal) sumTotal.textContent = 'KSh ' + total;
-  $$('.js-amount', root).forEach(function (el) { el.textContent = 'KSh ' + total; });
-  if (premiumNote) premiumNote.hidden = !isPremiumEligible();
-  if (qtyBlock) qtyBlock.style.display = isIndividual ? '' : 'none';
-  if (bkPackage) bkPackage.value = getPackageLabel();
-  if (bkCards) bkCards.value = isIndividual ? String(bookingState.qty) : 'N/A (shop subscription)';
-  if (bkAmount) bkAmount.value = 'KSh ' + total;
-  if (bkMethod) bkMethod.value = getMethodLabel();
-}
-
-var bkPackageSelect = document.getElementById('bkPackageSelect');
-if (bkPackageSelect) {
-  bkPackageSelect.addEventListener('change', function () {
-    bookingState.pkg = bkPackageSelect.value;
-    updateBookingUI();
-  });
-  bookingState.pkg = bkPackageSelect.value;
-}
-
-function setQty(value) {
-  var v = parseInt(value, 10);
-  if (isNaN(v)) v = 1;
-  v = Math.max(1, Math.min(100, v));
-  bookingState.qty = v;
-  if (qtyInput) qtyInput.value = String(v);
-  qtyChips.forEach(function (chip) {
-    chip.classList.toggle('is-active', parseInt(chip.getAttribute('data-qty'), 10) === v);
-  });
-  updateBookingUI();
-}
-
-qtyChips.forEach(function (chip) {
-  chip.addEventListener('click', function () { setQty(chip.getAttribute('data-qty')); });
-});
-if (qtyInput) {
-  qtyInput.addEventListener('input', function () { var v = parseInt(qtyInput.value, 10); if (!isNaN(v)) setQty(v); });
-  qtyInput.addEventListener('blur', function () { setQty(qtyInput.value); });
-}
-$$('[data-qty-step]', root).forEach(function (btn) {
-  btn.addEventListener('click', function () {
-    var step = parseInt(btn.getAttribute('data-qty-step'), 10);
-    setQty(bookingState.qty + step);
-  });
-});
-
-var bkPaymentMethod = document.getElementById('bkPaymentMethod');
-var payDetailsPochi = document.getElementById('payDetailsPochi');
-var payDetailsTill = document.getElementById('payDetailsTill');
-
-if (bkPaymentMethod) {
-  bkPaymentMethod.addEventListener('change', function () {
-    bookingState.method = bkPaymentMethod.value;
-    if (payDetailsPochi) payDetailsPochi.hidden = (bookingState.method !== 'pochi');
-    if (payDetailsTill) payDetailsTill.hidden = (bookingState.method !== 'till');
-    updateBookingUI();
-  });
-  bookingState.method = bkPaymentMethod.value;
-  if (payDetailsPochi) payDetailsPochi.hidden = (bookingState.method !== 'pochi');
-  if (payDetailsTill) payDetailsTill.hidden = (bookingState.method !== 'till');
-}
-
-var openMpesaBtn = document.getElementById('openMpesaBtn');
-if (openMpesaBtn) {
-  openMpesaBtn.addEventListener('click', function () {
-    var isAndroid = /android/i.test(navigator.userAgent);
-    if (isAndroid) {
-      try { window.location.href = 'intent://#Intent;package=com.safaricom.mpesa.lifestyle;end'; } catch (err) { }
-      setTimeout(function () { toast('If M-PESA did not open, launch it from your app drawer or dial *334#.'); }, 1400);
-    } else {
-      toast('Open the M-PESA app manually on this device, or dial *334#.');
-    }
-  });
-}
-updateBookingUI();
-
-/* ---------- Open triggers ---------- */
-document.addEventListener('click', function (e) {
-  var t = e.target;
-  if (t.closest('[data-open-learn-more]')) {
-    e.preventDefault();
-    openModal(document.getElementById('learnMoreModal'));
-    return;
-  }
-  if (t.closest('[data-open-booking]')) {
-    e.preventDefault();
-    closeModal(emptyModal);
-    closeModal(document.getElementById('uploadModal'));
-    openModal(document.getElementById('bookModal'));
-    return;
-  }
-  if (t.closest('[data-open-upload]')) {
-    e.preventDefault();
-    closeModal(emptyModal);
-    closeModal(document.getElementById('bookModal'));
-    openUploadModal();
-    return;
-  }
-  if (t.closest('[data-gate-continue]')) { e.preventDefault(); showUploadForm(); return; }
-  if (t.closest('[data-gate-book]')) {
-    e.preventDefault();
-    closeModal(document.getElementById('uploadModal'));
-    openModal(document.getElementById('bookModal'));
-    return;
-  }
-});
-
-/* ---------- Booking submission ---------- */
-var bookingForm = document.getElementById('bookingForm');
-var bookingStatus = document.getElementById('bookingStatus');
-var bookingSubmit = document.getElementById('bookingSubmit');
-
-function setStatus(el, message, type) {
-  if (!el) return;
-  el.textContent = message;
-  el.className = 'vt-status vt-status--' + type;
-  el.classList.remove('vt-hidden');
-}
-
-function clearStatus(el) {
-  if (!el) return;
-  el.classList.add('vt-hidden');
-  el.textContent = '';
-}
-
-function markInvalid(fieldId, invalid) {
-  var field = document.getElementById(fieldId);
-  var err = document.querySelector('[data-error-for="' + fieldId + '"]');
-  if (field) field.classList.toggle('is-invalid', invalid);
-  if (err) err.classList.toggle('is-visible', invalid);
-}
-
-function isValidPhone(value) {
-  var cleaned = value.replace(/[\s\-()]/g, '');
-  return /^(\+?254|0)?[17]\d{8}$/.test(cleaned);
-}
-
-function isValidEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
-}
-
-if (bookingForm) {
-  bookingForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    clearStatus(bookingStatus);
-    var name = document.getElementById('bkName').value.trim();
-    var phone = document.getElementById('bkPhone').value.trim();
-    var email = document.getElementById('bkEmail').value.trim();
-    var code = document.getElementById('bkCode').value.trim();
-    var ok = true;
-
-    if (name.length < 2) { markInvalid('bkName', true); ok = false; } else markInvalid('bkName', false);
-    if (!isValidPhone(phone)) { markInvalid('bkPhone', true); ok = false; } else markInvalid('bkPhone', false);
-    if (email && !isValidEmail(email)) { markInvalid('bkEmail', true); ok = false; } else markInvalid('bkEmail', false);
-    if (code.length < 6) { markInvalid('bkCode', true); ok = false; } else markInvalid('bkCode', false);
-
-    if (!ok) {
-      setStatus(bookingStatus, 'Please correct the highlighted fields and try again.', 'error');
-      var firstInvalid = bookingForm.querySelector('.is-invalid');
-      if (firstInvalid) firstInvalid.focus();
-      return;
-    }
-
-    var payload = {
-      _subject: 'Marketplace Booking – ' + name,
-      _template: 'table',
-      _captcha: 'false',
-      'Full Name': name,
-      'Phone Number': phone,
-      'Email Address': email || 'Not provided',
-      'Selected Package': getPackageLabel(),
-      'Number of Cards': bookingState.pkg === 'individual' ? String(bookingState.qty) : 'N/A (shop subscription)',
-      'Amount Paid (KSh)': String(getTotal()),
-      'Payment Method': getMethodLabel(),
-      'M-PESA Transaction Code': code,
-      'Premium Eligibility': isPremiumEligible() ? 'Yes (11+ cards)' : 'No',
-      'Submitted At': new Date().toLocaleString('en-GB'),
-      'Note': 'Payment is NOT auto-verified. Manual verification required before activation.'
-    };
-
-    bookingSubmit.disabled = true;
-    bookingSubmit.textContent = 'Submitting…';
-    fetch(CONFIG.formEndpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    })
-    .then(checkFormServiceResponse)
-    .then(function () {
-      var success = document.createElement('div');
-      success.className = 'vt-success-card';
-      success.innerHTML =
-        '<div class="vt-modal-icon"><svg class="ico" aria-hidden="true"><use href="#mkt-check"/></svg></div>' +
-        '<h3>Booking confirmation received!</h3>' +
-        '<p>Your data has been sent successfully. You can continue with payment using the Till Number or Pochi La Biashara number above by just copying and pasting it.</p>' +
-        '<p><strong>Next step:</strong> After payment, you need to upload your products or product details using the "Upload Your Product" form.</p>' +
-        '<button type="button" class="vt-btn vt-btn--primary" data-close>Close</button>';
-      bookingForm.parentNode.replaceChild(success, bookingForm);
-      var closeBtn = success.querySelector('[data-close]');
-      if (closeBtn) {
-        closeBtn.addEventListener('click', function () { closeModal(document.getElementById('bookModal')); });
-      }
-      toast('Booking confirmation submitted successfully!');
-    })
-    .catch(function (err) {
-      setStatus(bookingStatus, 'Sorry, we could not submit your booking right now. Please check your internet connection and try again, or email ' + CONFIG.contactEmail + '.', 'error');
-      bookingSubmit.disabled = false;
-      bookingSubmit.textContent = 'Submit Booking Confirmation';
-      console.error('Booking submission error:', err);
-    });
-  });
-}
-
-/* ---------- Upload modal ---------- */
-var uploadModal = document.getElementById('uploadModal');
-var uploadGate = document.getElementById('uploadGate');
-var uploadForm = document.getElementById('uploadForm');
-var photoDrop = document.getElementById('photoDrop');
-var photoInput = document.getElementById('photoInput');
-var photoGrid = document.getElementById('photoGrid');
-var photoCount = document.getElementById('photoCount');
-var photoError = document.getElementById('photoError');
-var uploadStatus = document.getElementById('uploadStatus');
-var uploadSubmit = document.getElementById('uploadSubmit');
-var photos = [];
-var photoTouched = false;
-
-function openUploadModal() {
-  if (uploadGate) uploadGate.classList.remove('vt-hidden');
-  if (uploadForm) uploadForm.classList.add('vt-hidden');
-  openModal(uploadModal);
-}
-
-function showUploadForm() {
-  if (uploadGate) uploadGate.classList.add('vt-hidden');
-  if (uploadForm) uploadForm.classList.remove('vt-hidden');
-  var firstField = document.getElementById('upName');
-  if (firstField) setTimeout(function () { firstField.focus(); }, 60);
-}
-
-function renderPhotos() {
-  if (!photoGrid) return;
-  photoGrid.innerHTML = '';
-  photos.forEach(function (item, index) {
-    var div = document.createElement('div');
-    div.className = 'photo-item';
-    div.innerHTML =
-      '<img src="' + item.url + '" alt="Photograph ' + (index + 1) + '">' +
-      '<button type="button" class="photo-remove" aria-label="Remove photograph ' + (index + 1) + '">' +
-      '<svg class="ico" aria-hidden="true"><use href="#mkt-trash"/></svg></button>';
-    div.querySelector('.photo-remove').addEventListener('click', function () {
-      URL.revokeObjectURL(item.url);
-      photos.splice(index, 1);
-      renderPhotos();
-    });
-    photoGrid.appendChild(div);
-  });
-  if (photoCount) photoCount.textContent = photos.length + ' of ' + CONFIG.maxPhotos + ' photographs added';
-  if (photoError) photoError.classList.toggle('is-visible', photos.length === 0 && photoTouched);
-}
-
-function compressImage(file, maxDim, quality) {
-  return new Promise(function (resolve, reject) {
-    var objectUrl = URL.createObjectURL(file);
-    var img = new Image();
-    img.onload = function () {
-      URL.revokeObjectURL(objectUrl);
-      var width = img.naturalWidth || img.width;
-      var height = img.naturalHeight || img.height;
-      if (width > maxDim || height > maxDim) {
-        var ratio = Math.min(maxDim / width, maxDim / height);
-        width = Math.round(width * ratio);
-        height = Math.round(height * ratio);
-      }
-      var canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      var ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(0, 0, width, height);
-      ctx.drawImage(img, 0, 0, width, height);
-      canvas.toBlob(function (blob) {
-        if (blob) resolve(blob); else reject(new Error('Compression failed'));
-      }, 'image/jpeg', quality);
-    };
-    img.onerror = function () {
-      URL.revokeObjectURL(objectUrl);
-      reject(new Error('Could not read image'));
-    };
-    img.src = objectUrl;
-  });
-}
-
-function handleFiles(fileList) {
-  photoTouched = true;
-  var files = Array.prototype.slice.call(fileList || []);
-  if (!files.length) return;
-  var allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-  var slots = CONFIG.maxPhotos - photos.length;
-  if (slots <= 0) {
-    toast('You can upload a maximum of ' + CONFIG.maxPhotos + ' photographs.', 'error');
-    return;
-  }
-  var toProcess = files.slice(0, slots);
-  if (files.length > slots) {
-    toast('Only the first ' + slots + ' photograph(s) were added (maximum ' + CONFIG.maxPhotos + ').', 'error');
-  }
-  toProcess.forEach(function (file) {
-    if (allowed.indexOf(file.type.toLowerCase()) === -1) {
-      toast('"' + file.name + '" is not a supported image type.', 'error');
-      return;
-    }
-    if (file.size > CONFIG.maxPhotoBytes) {
-      toast('"' + file.name + '" is larger than 5 MB and was skipped.', 'error');
-      return;
-    }
-    compressImage(file, 1400, 0.82)
-      .then(function (blob) {
-        var name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
-        var compressed = new File([blob], name, { type: 'image/jpeg' });
-        photos.push({ file: compressed, url: URL.createObjectURL(compressed) });
-        renderPhotos();
-        if (photos.length > CONFIG.maxPhotos) {
-          var removed = photos.pop();
-          URL.revokeObjectURL(removed.url);
-          renderPhotos();
-        }
-      })
-      .catch(function () {
-        toast('Could not process "' + file.name + '". Please try a different image.', 'error');
-      });
-  });
-}
-
-if (photoDrop) {
-  photoDrop.addEventListener('click', function () { photoInput.click(); });
-  photoDrop.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); photoInput.click(); }
-  });
-  photoDrop.addEventListener('dragover', function (e) { e.preventDefault(); photoDrop.classList.add('is-dragover'); });
-  photoDrop.addEventListener('dragleave', function () { photoDrop.classList.remove('is-dragover'); });
-  photoDrop.addEventListener('drop', function (e) {
-    e.preventDefault();
-    photoDrop.classList.remove('is-dragover');
-    handleFiles(e.dataTransfer.files);
-  });
-}
-if (photoInput) {
-  photoInput.addEventListener('change', function () {
-    handleFiles(photoInput.files);
-    photoInput.value = '';
-  });
-}
-renderPhotos();
-
-var uploadFields = {
-  upName: function (v) { return v.trim().length >= 2; },
-  upBusiness: function (v) { return v.trim().length >= 2; },
-  upPhone: function (v) { return isValidPhone(v.trim()); },
-  upEmail: function (v) { return !v.trim() || isValidEmail(v.trim()); },
-  upType: function (v) { return v !== ''; },
-  upCategory: function (v) { return v !== ''; },
-  upTitle: function (v) { return v.trim().length >= 2; },
-  upDesc: function (v) { return v.trim().length >= 5; },
-  upLocation: function (v) { return v.trim().length >= 2; },
-  upCode: function (v) { return v.trim().length >= 6; },
-  upCards: function (v) { 
-    if (!v || v.trim() === '') return true; // optional
-    return parseInt(v, 10) >= 1; 
-  },
-  upBookingType: function (v) { return v !== ''; }
-};
-
-function validateUploadForm() {
-  var ok = true;
-  Object.keys(uploadFields).forEach(function (id) {
-    var el = document.getElementById(id);
-    if (!el) return;
-    var valid = uploadFields[id](el.value || '');
-    markInvalid(id, !valid);
-    if (!valid) ok = false;
-  });
-  if (photos.length === 0) {
-    if (photoError) photoError.classList.add('is-visible');
-    ok = false;
-  } else if (photoError) { photoError.classList.remove('is-visible'); }
-  
-  var d1 = document.getElementById('upDeclare1');
-  var d2 = document.getElementById('upDeclare2');
-  var d3 = document.getElementById('upDeclare3');
-  var declareError = document.getElementById('declareError');
-  var allDeclared = !!(d1 && d1.checked && d2 && d2.checked && d3 && d3.checked);
-  if (declareError) declareError.classList.toggle('is-visible', !allDeclared);
-  if (!allDeclared) ok = false;
-  return ok;
-}
-
-if (uploadForm) {
-  uploadForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    clearStatus(uploadStatus);
-    photoTouched = true;
-    if (!validateUploadForm()) {
-      setStatus(uploadStatus, 'Please complete all required fields, add at least one photograph and accept the declarations.', 'error');
-      var firstInvalid = uploadForm.querySelector('.is-invalid');
-      if (firstInvalid) {
-        firstInvalid.focus();
-        firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      return;
-    }
-    var totalBytes = photos.reduce(function (sum, p) { return sum + p.file.size; }, 0);
-    if (totalBytes > CONFIG.maxTotalBytes) {
-      setStatus(uploadStatus, 'Your photographs are too large in total (over 8 MB). Please remove one or two photographs and try again.', 'error');
-      return;
-    }
-    var fd = new FormData();
-    fd.append('_subject', 'Marketplace Listing Submission – ' + document.getElementById('upBusiness').value.trim());
-    fd.append('_template', 'table');
-    fd.append('_captcha', 'false');
-    fd.append('Seller Name', document.getElementById('upName').value.trim());
-    fd.append('Business Name', document.getElementById('upBusiness').value.trim());
-    fd.append('Phone Number', document.getElementById('upPhone').value.trim());
-    fd.append('Email', document.getElementById('upEmail').value.trim() || 'Not provided');
-    fd.append('Listing Type', document.getElementById('upType').value);
-    fd.append('Category', document.getElementById('upCategory').value);
-    fd.append('Listing Name', document.getElementById('upTitle').value.trim());
-    fd.append('Short Description', document.getElementById('upDesc').value.trim());
-    fd.append('Location', document.getElementById('upLocation').value.trim());
-    fd.append('Price (KSh)', document.getElementById('upPrice').value || 'Not specified');
-    fd.append('Price Type', document.getElementById('upPriceType').value);
-    fd.append('Brand', document.getElementById('upBrand').value.trim() || '—');
-    fd.append('Model', document.getElementById('upModel').value.trim() || '—');
-    fd.append('Product Type', document.getElementById('upProductType').value.trim() || '—');
-    fd.append('Specifications', document.getElementById('upSpecs').value.trim() || '—');
-    fd.append('Condition', document.getElementById('upCondition').value || '—');
-    fd.append('Additional Information', document.getElementById('upExtra').value.trim() || '—');
-    fd.append('M-PESA Code', document.getElementById('upCode').value.trim());
-    fd.append('Cards Purchased', document.getElementById('upCards').value || 'Not specified');
-    fd.append('Booking Type', document.getElementById('upBookingType').value);
-    fd.append('Declaration', 'Seller confirmed accuracy, ownership/authorisation and marketplace terms.');
-    fd.append('Submitted At', new Date().toLocaleString('en-GB'));
-    fd.append('Status', 'PENDING MANUAL REVIEW — not published');
-    
-    photos.forEach(function (p) { fd.append('attachment', p.file, p.file.name); });
-    
-    uploadSubmit.disabled = true;
-    uploadSubmit.textContent = 'Submitting…';
-    fetch(CONFIG.formEndpoint, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
-      .then(checkFormServiceResponse)
-      .then(function () {
-        var success = document.createElement('div');
-        success.className = 'vt-success-card';
-        success.innerHTML =
-          '<div class="vt-modal-icon"><svg class="ico" aria-hidden="true"><use href="#mkt-check"/></svg></div>' +
-          '<h3>Your submission has been received successfully!</h3>' +
-          '<p>Thank you for choosing Vihiga Times Marketplace. Our team will review your information and contact you shortly.</p>' +
-          '<p style="margin-top:12px;font-size:12.5px;">Your listing will remain unpublished until it has been reviewed and approved.</p>' +
-          '<button type="button" class="vt-btn vt-btn--primary" data-close>Close</button>';
-        uploadForm.parentNode.replaceChild(success, uploadForm);
-        var closeBtn = success.querySelector('[data-close]');
-        if (closeBtn) {
-          closeBtn.addEventListener('click', function () { closeModal(uploadModal); });
-        }
-        toast('Submission received successfully!');
-      })
-      .catch(function (err) {
-        setStatus(uploadStatus, 'Sorry, your submission could not be sent right now. This is often caused by the total attachment size. Please try again with fewer photographs, or email ' + CONFIG.contactEmail + '.', 'error');
-        uploadSubmit.disabled = false;
-        uploadSubmit.textContent = 'Submit for Review';
-        console.error('Upload submission error:', err);
-      });
-  });
-}
-
-['bkName', 'bkPhone', 'bkEmail', 'bkCode'].forEach(function (id) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener('input', function () { markInvalid(id, false); });
-});
-
-Object.keys({
-  upName: 1, upBusiness: 1, upPhone: 1, upEmail: 1, upType: 1, upCategory: 1,
-  upTitle: 1, upDesc: 1, upLocation: 1, upCode: 1, upCards: 1, upBookingType: 1
-}).forEach(function (id) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener('input', function () { markInvalid(id, false); });
-  el.addEventListener('change', function () { markInvalid(id, false); });
-});
-
-['upDeclare1', 'upDeclare2', 'upDeclare3'].forEach(function (id) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener('change', function () {
-    var declareError = document.getElementById('declareError');
-    var d1 = document.getElementById('upDeclare1');
-    var d2 = document.getElementById('upDeclare2');
-    var d3 = document.getElementById('upDeclare3');
-    var all = d1.checked && d2.checked && d3.checked;
-    if (declareError) declareError.classList.toggle('is-visible', !all);
-  });
-});
-
-setActiveTab('all');
-})();
-
-</script>
 
 <!-- ============ STORY SUBMIT ============ -->
 <script>
