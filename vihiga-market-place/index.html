@@ -1,0 +1,4657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Vihiga Marketplace — Buy &amp; Sell Locally | Vihiga Times</title>
+  <meta name="description"
+    content="Vihiga Times Marketplace connects local shoppers with sellers across Vihiga. Book advertising cards, mini shops and general shops from KSh 10/month. Pay via M-PESA Pochi or Buy Goods Till.">
+  <link rel="canonical" href="https://vihigatimes.co.ke/vihiga-market-place/">
+  <meta property="og:title" content="Vihiga Marketplace — Buy & Sell Locally">
+  <meta property="og:description"
+    content="Book a product space from KSh 10/month and reach local buyers across Vihiga.">
+  <meta property="og:url" content="https://vihigatimes.co.ke/vihiga-market-place/">
+  <meta property="og:type" content="website">
+  <meta property="og:image"
+    content="https://ik.imagekit.io/vihigatimes/sports/vihiga%20market%20place/cart%20market%20place.jpeg">
+  <meta name="theme-color" content="#08734F">
+  <!-- ★ BROWSER TAB LOGO (favicon) — inline SVG, no extra file needed ★ -->
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230A8A5F'/%3E%3Cstop offset='1' stop-color='%23075B42'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M8 12h16l-2 12H10L8 12z' fill='%23fff'/%3E%3Cpath d='M12 12a4 4 0 0 1 8 0' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+  <!-- Lightweight font: Manrope (one family, swap so text shows instantly) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════════
+   VIHIGA MARKETPLACE — EMBEDDED STYLES
+   1 Tokens · 2 Base · 3 Buttons · 4 Header · 5 Hero · 6 Grid ·
+   7 Rails · 8 Packages · 9 Steps · 10 Renewal · 11 Help/FAQ ·
+   12 Legal · 13 Footer · 14 Modals/Forms · 15 FAB · 16 Toast ·
+   17 Responsive · 18 Reduced motion
+═══════════════════════════════════════════════════════════════ */
+
+    /* ── 1 · TOKENS — edit the whole look here ── */
+    :root {
+      --green: #08734F;
+      --green2: #075B42;
+      --green3: #0A8A5F;
+      --mint: #EAF5EF;
+      --bg: #F7FAF7;
+      --card: #fff;
+      --ink: #1E2620;
+      --muted: #5C6B60;
+      --line: #E1E8E1;
+      --gold: #B7791F;
+      --gold-bg: #FFF6E8;
+      --wa: #1DA851;
+      --danger: #B3261E;
+      --grad: linear-gradient(135deg, var(--green3), var(--green) 55%, var(--green2));
+      --glass: rgba(255, 255, 255, .72);
+      --glass-brd: rgba(255, 255, 255, .55);
+      --r: 14px;
+      --r-lg: 20px;
+      --shadow: 0 6px 24px rgba(23, 42, 32, .08);
+      --shadow-lg: 0 18px 50px rgba(23, 42, 32, .18);
+      --font: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      /* ★ BACKGROUND IMAGES — replace these ImageKit URLs with your own ★ */
+      --img-hero: url('https://ik.imagekit.io/vihigatimes/sports/vihiga%20market%20place/cart%20market%20place.jpeg?updatedAt=1796912922685');
+      --img-card: url('https://ik.imagekit.io/vihigatimes/sports/vihiga%20market%20place/cart%20market%20place.jpeg?updatedAt=1796912922685&tr=w-600,bl-6,q-60');
+    }
+
+    /* ── 2 · BASE ── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      font: 16px/1.55 var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased
+    }
+
+    body.no-scroll {
+      overflow: hidden
+    }
+
+    img {
+      max-width: 100%;
+      display: block
+    }
+
+    a {
+      color: var(--green)
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      line-height: 1.2;
+      margin: 0 0 .5em;
+      font-weight: 800;
+      letter-spacing: -.01em
+    }
+
+    p {
+      margin: 0 0 .8em
+    }
+
+    button {
+      font-family: inherit
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    :focus-visible {
+      outline: 3px solid rgba(8, 115, 79, .55);
+      outline-offset: 2px;
+      border-radius: 6px
+    }
+
+    .ic {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .ic.big {
+      width: 40px;
+      height: 40px;
+      color: var(--muted)
+    }
+
+    .wrap {
+      width: min(1160px, 100% - 2rem);
+      margin-inline: auto
+    }
+
+    .section {
+      padding: clamp(36px, 6vw, 64px) 0
+    }
+
+    .section.alt {
+      background: linear-gradient(180deg, var(--mint), var(--bg))
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: var(--mint);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px
+    }
+
+    .eyebrow.light {
+      background: rgba(255, 255, 255, .16);
+      color: #fff;
+      backdrop-filter: blur(6px)
+    }
+
+    .eyebrow.gold {
+      background: var(--gold-bg);
+      color: var(--gold)
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.35rem, 3.4vw, 1.9rem);
+      color: var(--green2)
+    }
+
+    .section-head .sub {
+      color: var(--muted);
+      max-width: 680px
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .muted.light {
+      color: #CFE3D6
+    }
+
+    .small {
+      font-size: .85rem
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      z-index: 500;
+      background: var(--green);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: top .2s
+    }
+
+    .skip-link:focus {
+      top: 12px
+    }
+
+    .hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0
+    }
+
+    .noscript {
+      background: var(--gold-bg);
+      color: var(--gold);
+      text-align: center;
+      padding: 12px;
+      margin: 0
+    }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border: 1px solid var(--glass-brd)
+    }
+
+    .notice {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--gold-bg);
+      border: 1px solid #F0E2C8;
+      color: #6B5312;
+      font-size: .86rem;
+      padding: 13px 15px;
+      border-radius: var(--r);
+      margin: 0 0 16px
+    }
+
+    .notice .ic {
+      color: var(--gold);
+      margin-top: 2px
+    }
+
+    .notice a {
+      color: #6B5312;
+      font-weight: 700
+    }
+
+    /* ── 3 · BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      font-size: .95rem;
+      line-height: 1.25;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter .18s, background .18s, color .18s, border-color .18s, transform .18s, box-shadow .18s;
+      text-align: center
+    }
+
+    .btn:active {
+      transform: translateY(1px)
+    }
+
+    .btn-primary {
+      background: var(--grad);
+      color: #fff
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(8, 115, 79, .3)
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--green);
+      border-color: var(--green)
+    }
+
+    .btn-outline:hover {
+      background: var(--mint)
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, .55);
+      backdrop-filter: blur(6px)
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, .22)
+    }
+
+    .btn-ghost,
+    .btn-soft {
+      background: var(--mint);
+      color: var(--green2)
+    }
+
+    .btn-ghost:hover,
+    .btn-soft:hover {
+      background: #DCEDE2
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #25C05E, #178F44);
+      color: #fff
+    }
+
+    .btn-wa:hover {
+      filter: brightness(1.06)
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--green2)
+    }
+
+    .btn-white:hover {
+      background: var(--mint)
+    }
+
+    .btn-sm {
+      padding: 9px 13px;
+      font-size: .85rem;
+      border-radius: 10px
+    }
+
+    .btn-block {
+      width: 100%
+    }
+
+    .btn[disabled] {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important
+    }
+
+    .btn.loading {
+      opacity: .7;
+      pointer-events: none
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--green2);
+      cursor: pointer;
+      transition: background .15s, border-color .15s
+    }
+
+    .icon-btn:hover {
+      background: var(--mint);
+      border-color: var(--green)
+    }
+
+    .link-btn {
+      background: none;
+      border: 0;
+      color: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+      font: inherit
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px
+    }
+
+    .btn-row .btn {
+      flex: 1
+    }
+
+    /* ── 4 · HEADER (glass) ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, .78);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border-bottom: 1px solid rgba(225, 232, 225, .7);
+      transition: box-shadow .2s
+    }
+
+    .site-header.scrolled {
+      box-shadow: var(--shadow)
+    }
+
+    .header-in {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 0
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink)
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--grad);
+      color: #fff
+    }
+
+    .brand-txt {
+      font-weight: 800;
+      line-height: 1.1
+    }
+
+    .brand-txt b {
+      color: var(--green)
+    }
+
+    .brand-txt small {
+      display: block;
+      font-weight: 600;
+      font-size: .68rem;
+      color: var(--muted);
+      letter-spacing: .06em;
+      text-transform: uppercase
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 4px;
+      margin-left: auto
+    }
+
+    .main-nav a {
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: .92rem
+    }
+
+    .main-nav a:hover {
+      background: var(--mint);
+      color: var(--green2)
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto
+    }
+
+    .main-nav+.header-actions {
+      margin-left: 0
+    }
+
+    .menu-btn {
+      display: none
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(14px)
+    }
+
+    .mobile-menu.open {
+      display: flex
+    }
+
+    .mobile-menu a {
+      padding: 11px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .mobile-menu a:hover {
+      background: var(--mint)
+    }
+
+    /* ── 5 · HERO (background image + gradient overlay + glass) ── */
+    .hero {
+      position: relative;
+      color: #fff;
+      padding: clamp(48px, 8vw, 92px) 0 clamp(44px, 6vw, 72px);
+      background: linear-gradient(155deg, rgba(6, 74, 54, .93), rgba(8, 115, 79, .85) 48%, rgba(10, 138, 95, .76)), var(--img-hero) center/cover no-repeat
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      margin-bottom: .3em;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, .25)
+    }
+
+    .hero .lead {
+      max-width: 640px;
+      color: #EAF5EF;
+      font-size: clamp(1rem, 2vw, 1.12rem)
+    }
+
+    .trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 22px
+    }
+
+    .trust li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, .14);
+      border: 1px solid rgba(255, 255, 255, .3);
+      backdrop-filter: blur(8px);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 600
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      padding: 6px 6px 6px 16px;
+      max-width: 640px;
+      box-shadow: var(--shadow-lg)
+    }
+
+    .search-ic {
+      color: var(--muted)
+    }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      font: inherit;
+      padding: 10px 4px;
+      color: var(--ink);
+      background: transparent
+    }
+
+    .search input:focus {
+      outline: none
+    }
+
+    .search .btn {
+      border-radius: 999px
+    }
+
+    .search-clear {
+      display: none;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px
+    }
+
+    .search-clear.show {
+      display: inline-flex
+    }
+
+    .hint {
+      font-size: .82rem;
+      color: #DCEDE2;
+      margin: 12px 0 0;
+      max-width: 640px
+    }
+
+    /* ── 6 · DISCOVER GRID ── */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0 12px
+    }
+
+    .auto-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--green2);
+      font-weight: 700;
+      font-size: .82rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer
+    }
+
+    .auto-btn:hover {
+      border-color: var(--green);
+      background: var(--mint)
+    }
+
+    .count {
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem
+    }
+
+    .count b {
+      color: var(--green2)
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: none;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: .86rem;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .chip .ic {
+      width: 17px;
+      height: 17px;
+      color: var(--green)
+    }
+
+    .chip:hover {
+      border-color: var(--green);
+      background: var(--mint)
+    }
+
+    .chip.active {
+      background: var(--grad);
+      border-color: var(--green);
+      color: #fff
+    }
+
+    .chip.active .ic {
+      color: #fff
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 6px
+    }
+
+    /* Empty bookable space — background image under a glassy overlay.
+   ★ Per-category image: .slot[data-category="food"]{--img-card:url(...)} ★ */
+    .slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+      min-height: 172px;
+      padding: 36px 16px 18px;
+      border: 1.5px dashed #B9CDBE;
+      border-radius: var(--r);
+      background: linear-gradient(rgba(255, 255, 255, .9), rgba(255, 255, 255, .82)), var(--img-card) center/cover;
+      transition: border-color .18s, transform .18s, box-shadow .18s
+    }
+
+    .slot::before {
+      content: attr(data-space);
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      color: var(--green2);
+      background: rgba(255, 255, 255, .8);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--glass-brd);
+      padding: 3px 8px;
+      border-radius: 6px
+    }
+
+    .slot h3 {
+      font-size: .98rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0
+    }
+
+    .slot button {
+      border: 0;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 700;
+      font-size: .82rem;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: filter .15s, transform .15s
+    }
+
+    .slot:hover {
+      border-color: var(--green);
+      border-style: solid;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      background: linear-gradient(rgba(255, 255, 255, .76), rgba(255, 255, 255, .66)), var(--img-card) center/cover
+    }
+
+    .slot:hover button {
+      filter: brightness(1.1);
+      transform: scale(1.04)
+    }
+
+    /* Real listing card (template in HTML) */
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      overflow: hidden;
+      transition: transform .18s, box-shadow .18s
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg)
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--mint)
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(7, 91, 66, .92);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px;
+      flex: 1
+    }
+
+    .card-body h3 {
+      font-size: 1rem;
+      margin: 0
+    }
+
+    .card-price {
+      color: var(--green);
+      font-weight: 800;
+      margin: 0
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: .84rem;
+      margin: 0
+    }
+
+    .card-meta .ic {
+      width: 15px;
+      height: 15px
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 10px
+    }
+
+    .card-actions .btn {
+      flex: 1
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 44px 16px;
+      background: #fff;
+      border: 1.5px dashed var(--line);
+      border-radius: var(--r-lg);
+      margin-top: 10px
+    }
+
+    .no-results .ic.big {
+      margin: 0 auto 10px
+    }
+
+    .grid-nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px
+    }
+
+    .disclaimer {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--gold-bg);
+      border: 1px solid #F0E2C8;
+      color: #6B5312;
+      font-size: .85rem;
+      padding: 14px 16px;
+      border-radius: var(--r);
+      margin-top: 26px
+    }
+
+    .disclaimer .ic {
+      color: var(--gold);
+      margin-top: 2px
+    }
+
+    /* ── 7 · RAILS (scroll-snap carousels) ── */
+    #advertise {
+      background: linear-gradient(rgba(234, 245, 239, .94), rgba(247, 250, 247, .96)), var(--img-card) center/cover
+    }
+
+    .rail-wrap {
+      position: relative
+    }
+
+    .rail {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 6px 2px 14px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch
+    }
+
+    .rail::-webkit-scrollbar {
+      display: none
+    }
+
+    .slide {
+      flex: 0 0 min(300px, 82%);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid var(--glass-brd);
+      border-radius: var(--r-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      background: linear-gradient(rgba(255, 255, 255, .93), rgba(255, 255, 255, .88)), var(--img-card) center/cover
+    }
+
+    .slide-ic {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--grad);
+      color: #fff;
+      margin-bottom: 6px
+    }
+
+    .slide-ic .ic {
+      width: 26px;
+      height: 26px
+    }
+
+    .slide .kicker {
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin: 0
+    }
+
+    .slide h3 {
+      font-size: 1.06rem;
+      color: var(--green2);
+      margin: 0
+    }
+
+    .slide p {
+      color: var(--muted);
+      font-size: .9rem;
+      margin: 0 0 8px
+    }
+
+    .slide .btn {
+      margin-top: auto;
+      align-self: flex-start
+    }
+
+    .rail-ctl {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 8px
+    }
+
+    .counter {
+      margin: 0;
+      font-weight: 700;
+      color: var(--muted)
+    }
+
+    .counter b {
+      color: var(--green2)
+    }
+
+    /* ── 8 · PACKAGES (glass cards on gradient) ── */
+    #packages {
+      background: linear-gradient(180deg, var(--bg), var(--mint) 60%, var(--bg))
+    }
+
+    .pkg-rail {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      overflow: visible;
+      padding: 0
+    }
+
+    .pkg {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--glass-brd);
+      border-radius: var(--r-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow)
+    }
+
+    .pkg.popular {
+      border-color: var(--green);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-6px)
+    }
+
+    .ribbon {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--grad);
+      color: #fff;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin: 0;
+      white-space: nowrap
+    }
+
+    .pkg h3 {
+      color: var(--green2);
+      font-size: 1.1rem
+    }
+
+    .price {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--green);
+      margin: 0 0 14px
+    }
+
+    .price small {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--muted)
+    }
+
+    .feat {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      display: grid;
+      gap: 9px
+    }
+
+    .feat li {
+      display: flex;
+      gap: 9px;
+      font-size: .9rem
+    }
+
+    .feat .ic {
+      width: 17px;
+      height: 17px;
+      color: var(--green);
+      margin-top: 3px
+    }
+
+    .ideal {
+      font-size: .83rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: auto
+    }
+
+    .pkg-ctl {
+      display: none
+    }
+
+    .prompt-cta {
+      text-align: center;
+      margin-top: 26px
+    }
+
+    .prompt-cta .btn {
+      font-size: 1rem;
+      padding: 14px 26px
+    }
+
+    .prompt-cta p {
+      margin: 10px 0 0
+    }
+
+    /* ── 9 · STEPS ── */
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: grid
+    }
+
+    .steps li {
+      position: relative;
+      display: flex;
+      gap: 16px;
+      padding: 0 0 26px
+    }
+
+    .steps li::before {
+      content: "";
+      position: absolute;
+      left: 21px;
+      top: 44px;
+      bottom: 2px;
+      width: 2px;
+      background: var(--line)
+    }
+
+    .steps li:last-child::before {
+      display: none
+    }
+
+    .steps li:last-child {
+      padding-bottom: 0
+    }
+
+    .steps b {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--line);
+      color: var(--muted);
+      font-size: 1.05rem;
+      transition: all .25s
+    }
+
+    .steps h3 {
+      font-size: 1rem;
+      margin: 8px 0 2px;
+      color: var(--green2)
+    }
+
+    .steps p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .steps li.active b {
+      background: var(--grad);
+      border-color: var(--green);
+      color: #fff;
+      box-shadow: 0 0 0 6px rgba(8, 115, 79, .15)
+    }
+
+    .steps li.done b {
+      background: var(--mint);
+      border-color: var(--green);
+      color: var(--green)
+    }
+
+    .steps li.done::before {
+      background: var(--green)
+    }
+
+    /* ── 10 · RENEWAL ── */
+    .renew-band {
+      background: linear-gradient(135deg, #fff, var(--gold-bg));
+      border: 1px solid #F0E2C8;
+      border-radius: var(--r-lg);
+      padding: clamp(22px, 4vw, 40px)
+    }
+
+    .mini-steps {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 20px;
+      display: grid;
+      gap: 10px
+    }
+
+    .mini-steps li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .92rem
+    }
+
+    .mini-steps b {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--gold-bg);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-size: .85rem
+    }
+
+    .renew-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    /* ── 11 · HELP & FAQ ── */
+    .help-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 26px;
+      align-items: start
+    }
+
+    .contacts {
+      display: grid;
+      gap: 12px
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 16px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color .15s, transform .15s, box-shadow .15s
+    }
+
+    .contact-card:hover {
+      border-color: var(--green);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow)
+    }
+
+    .contact-card b {
+      display: block;
+      color: var(--green2)
+    }
+
+    .contact-card small {
+      color: var(--muted);
+      word-break: break-all
+    }
+
+    .contact-ic {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--mint);
+      color: var(--green)
+    }
+
+    .contact-ic.wa {
+      background: #E4F6EA;
+      color: var(--wa)
+    }
+
+    .faq {
+      display: grid;
+      gap: 10px
+    }
+
+    .faq details {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: 0 18px
+    }
+
+    .faq details[open] {
+      border-color: var(--green)
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--green2);
+      padding: 15px 28px 15px 0;
+      list-style: none;
+      position: relative
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none
+    }
+
+    .faq summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.3rem;
+      color: var(--green)
+    }
+
+    .faq details[open] summary::after {
+      content: "–"
+    }
+
+    .faq details p {
+      color: var(--muted);
+      font-size: .92rem;
+      padding-bottom: 16px;
+      margin: 0
+    }
+
+    /* ── 12 · LEGAL SECTION (glass cards over image + gradient) ── */
+    #legal {
+      background: linear-gradient(rgba(7, 91, 66, .94), rgba(6, 74, 54, .92)), var(--img-hero) center/cover;
+      color: #EAF5EF
+    }
+
+    #legal .section-head h2 {
+      color: #fff
+    }
+
+    #legal .section-head .sub {
+      color: #CFE3D6
+    }
+
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px
+    }
+
+    .legal-card {
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-brd);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      color: var(--ink);
+      box-shadow: var(--shadow-lg)
+    }
+
+    .legal-card h3 {
+      color: var(--green2);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.05rem
+    }
+
+    .legal-card h3 .ic {
+      color: var(--green)
+    }
+
+    .legal-card p,
+    .legal-card li {
+      font-size: .86rem;
+      color: #3A463D
+    }
+
+    .legal-card ul {
+      padding-left: 18px;
+      margin: 0 0 .8em;
+      display: grid;
+      gap: 5px
+    }
+
+    .legal-card a {
+      font-weight: 700
+    }
+
+    /* ── 13 · FOOTER ── */
+    .site-footer {
+      background: var(--green2);
+      color: #EAF5EF;
+      padding: 44px 0 22px
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, .15)
+    }
+
+    .footer-brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff
+    }
+
+    .footer-brand b {
+      color: #8FD4B4
+    }
+
+    .site-footer h4 {
+      color: #fff;
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 12px
+    }
+
+    .site-footer a {
+      display: block;
+      color: #CFE3D6;
+      text-decoration: none;
+      padding: 4px 0;
+      font-size: .92rem;
+      word-break: break-all
+    }
+
+    .site-footer a:hover {
+      color: #fff;
+      text-decoration: underline
+    }
+
+    .footer-legal {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 18px;
+      font-size: .85rem;
+      color: #A9C9B8
+    }
+
+    .footer-legal p {
+      margin: 0
+    }
+
+    .footer-legal a {
+      display: inline;
+      color: #CFE3D6
+    }
+
+    /* ── 14 · MODALS & FORMS ── */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: grid;
+      place-items: center;
+      padding: 16px
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 25, 18, .5);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transition: opacity .22s
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: min(560px, 100%);
+      max-height: min(88vh, 860px);
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(16px) scale(.98);
+      transition: opacity .22s, transform .22s
+    }
+
+    .modal.open .modal-backdrop {
+      opacity: 1
+    }
+
+    .modal.open .modal-dialog {
+      opacity: 1;
+      transform: none
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--mint), #fff);
+      border-radius: var(--r-lg) var(--r-lg) 0 0
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--green2)
+    }
+
+    .modal-head .card-badge {
+      position: static
+    }
+
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto
+    }
+
+    .bk-progress {
+      display: flex;
+      gap: 6px;
+      margin: 0 0 18px
+    }
+
+    .bk-progress b {
+      flex: 1;
+      text-align: center;
+      font-size: .75rem;
+      padding: 8px 4px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--line)
+    }
+
+    .bk-progress b.active {
+      background: var(--grad);
+      border-color: var(--green);
+      color: #fff
+    }
+
+    .bk-progress b.done {
+      background: var(--mint);
+      border-color: var(--green);
+      color: var(--green2)
+    }
+
+    .bk-space {
+      background: var(--mint);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: .88rem
+    }
+
+    .pkg-pick {
+      border: 0;
+      padding: 0;
+      margin: 0 0 16px;
+      display: grid;
+      gap: 8px
+    }
+
+    .pkg-pick legend {
+      font-weight: 700;
+      font-size: .88rem;
+      margin-bottom: 8px;
+      color: var(--green2)
+    }
+
+    .pkg-pick label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .92rem
+    }
+
+    .pkg-pick label:has(input:checked) {
+      border-color: var(--green);
+      background: var(--mint)
+    }
+
+    .pkg-pick input {
+      accent-color: var(--green)
+    }
+
+    .lbl {
+      font-weight: 700;
+      font-size: .88rem;
+      color: var(--green2);
+      margin: 0 0 8px
+    }
+
+    .qty-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px
+    }
+
+    .qchip {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .qchip:hover {
+      border-color: var(--green)
+    }
+
+    .qchip.active {
+      background: var(--grad);
+      border-color: var(--green);
+      color: #fff
+    }
+
+    .premium {
+      background: var(--gold-bg);
+      border: 1px solid #F0E2C8;
+      color: #6B5312;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: .86rem;
+      margin: 0 0 14px
+    }
+
+    .field {
+      margin-bottom: 14px
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--green2);
+      margin-bottom: 6px
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink)
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(8, 115, 79, .12)
+    }
+
+    .field.invalid input,
+    .field.invalid select,
+    .field.invalid textarea {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(179, 38, 30, .1)
+    }
+
+    .field input[type="file"] {
+      padding: 9px;
+      font-size: .85rem;
+      background: var(--bg)
+    }
+
+    .summary {
+      background: var(--mint);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: .92rem;
+      margin: 4px 0 14px
+    }
+
+    .summary .total {
+      color: var(--green);
+      font-size: 1.05rem
+    }
+
+    .small-sum {
+      font-size: .85rem
+    }
+
+    .amount-due {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      background: var(--mint);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px
+    }
+
+    .amount-due b {
+      font-size: 1.4rem;
+      color: var(--green)
+    }
+
+    .pay-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap
+    }
+
+    .pay-tabs button {
+      flex: 1;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 700;
+      font-size: .84rem;
+      cursor: pointer;
+      min-width: 130px
+    }
+
+    .pay-tabs button.active {
+      background: var(--grad);
+      border-color: var(--green);
+      color: #fff
+    }
+
+    .pay-panel {
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px
+    }
+
+    .pay-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 6px;
+      font-size: .95rem;
+      flex-wrap: wrap
+    }
+
+    .pay-row b {
+      color: var(--green2);
+      font-size: 1.1rem;
+      letter-spacing: .03em
+    }
+
+    .pay-how {
+      font-size: .82rem;
+      color: var(--muted);
+      margin: 6px 0 0
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 6px;
+      cursor: pointer;
+      color: var(--green)
+    }
+
+    .copy-btn:hover {
+      background: var(--mint);
+      border-color: var(--green)
+    }
+
+    .copy-btn .ic {
+      width: 15px;
+      height: 15px
+    }
+
+    /* ★ Scan-to-pay QR placeholder — swap in your real QR image ★ */
+    .qr-box {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      border: 1.5px dashed var(--green);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 0 0 14px;
+      background: rgba(234, 245, 239, .6);
+      backdrop-filter: blur(8px)
+    }
+
+    .qr-frame {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--green2)
+    }
+
+    .qr-frame .ic {
+      width: 52px;
+      height: 52px
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px
+    }
+
+    .qr-box b {
+      color: var(--green2);
+      display: block
+    }
+
+    .qr-box small {
+      color: var(--muted);
+      font-size: .8rem
+    }
+
+    .pay-actions {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px
+    }
+
+    .pay-steps {
+      margin: 0 0 14px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: .88rem;
+      display: grid;
+      gap: 5px
+    }
+
+    .ref-box {
+      background: var(--bg);
+      border: 1.5px dashed var(--line);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: .9rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .ref-box b {
+      color: var(--green);
+      letter-spacing: .05em
+    }
+
+    .shot-preview {
+      margin-top: 10px;
+      max-height: 180px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      object-fit: contain
+    }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line)
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .thumb button {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(0, 0, 0, .65);
+      color: #fff;
+      cursor: pointer;
+      font-size: .8rem;
+      line-height: 1
+    }
+
+    .form-error {
+      background: #FBEAE9;
+      color: var(--danger);
+      border: 1px solid #F0C4C2;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: .86rem
+    }
+
+    .success {
+      text-align: center;
+      padding: 14px 4px
+    }
+
+    .success-ic {
+      display: grid;
+      place-items: center;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--green)
+    }
+
+    .success-ic .ic {
+      width: 32px;
+      height: 32px
+    }
+
+    .success h3 {
+      color: var(--green2)
+    }
+
+    .success .btn {
+      margin-top: 10px
+    }
+
+    .dt-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      background: var(--mint)
+    }
+
+    .shop-products {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      display: grid;
+      gap: 8px
+    }
+
+    .shop-products li {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: .9rem
+    }
+
+    /* ── 15 · FLOATING HELP BUTTON + GLASS PANEL ── */
+    .help-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 150;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--grad);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 30px rgba(8, 115, 79, .4);
+      transition: transform .18s
+    }
+
+    .help-fab:hover {
+      transform: scale(1.07)
+    }
+
+    .help-fab .ic {
+      width: 26px;
+      height: 26px
+    }
+
+    .help-fab::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid rgba(10, 138, 95, .5);
+      animation: pulse 2.2s infinite
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(.9);
+        opacity: .9
+      }
+
+      70% {
+        transform: scale(1.25);
+        opacity: 0
+      }
+
+      100% {
+        opacity: 0
+      }
+    }
+
+    .help-panel {
+      position: fixed;
+      right: 18px;
+      bottom: 88px;
+      z-index: 150;
+      width: min(330px, calc(100vw - 36px));
+      background: rgba(255, 255, 255, .88);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid var(--glass-brd);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 18px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity .2s, transform .2s
+    }
+
+    .help-panel.open {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto
+    }
+
+    .help-panel h3 {
+      color: var(--green2);
+      font-size: 1rem;
+      margin: 0 0 4px
+    }
+
+    .help-panel>p {
+      font-size: .82rem;
+      color: var(--muted);
+      margin: 0 0 12px
+    }
+
+    .help-panel .btn {
+      margin-bottom: 8px
+    }
+
+    .help-x {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--mint);
+      color: var(--green2);
+      cursor: pointer;
+      display: grid;
+      place-items: center
+    }
+
+    .help-x .ic {
+      width: 15px;
+      height: 15px
+    }
+
+    .help-row {
+      display: flex;
+      gap: 8px
+    }
+
+    .help-row .btn {
+      flex: 1
+    }
+
+    /* ── 16 · TOAST ── */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 92px;
+      transform: translate(-50%, 20px);
+      background: rgba(30, 38, 32, .92);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: .9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+      z-index: 400;
+      max-width: min(92vw, 480px);
+      text-align: center
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    /* ── 17 · RESPONSIVE ── */
+    @media (max-width:1020px) {
+
+      .help-grid,
+      .legal-grid {
+        grid-template-columns: 1fr
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media (max-width:900px) {
+      .main-nav {
+        display: none
+      }
+
+      .menu-btn {
+        display: inline-flex
+      }
+
+      .pkg-rail {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 14px;
+        padding: 14px 2px
+      }
+
+      .pkg {
+        flex: 0 0 min(320px, 86%);
+        scroll-snap-align: center
+      }
+
+      .pkg.popular {
+        transform: none
+      }
+
+      .pkg-ctl {
+        display: flex
+      }
+    }
+
+    @media (max-width:640px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 10px
+      }
+
+      .slot {
+        min-height: 150px;
+        padding: 30px 10px 14px
+      }
+
+      .slot h3 {
+        font-size: .88rem
+      }
+
+      .hero-cta .btn {
+        flex: 1 1 100%
+      }
+
+      .search {
+        flex-wrap: wrap;
+        border-radius: 20px;
+        padding: 10px
+      }
+
+      .search input {
+        flex: 1 1 60%
+      }
+
+      .search .btn {
+        flex: 1 1 100%;
+        border-radius: 12px
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr
+      }
+
+      .btn-row {
+        flex-direction: column
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: flex-start
+      }
+
+      .modal {
+        padding: 8px
+      }
+
+      .modal-dialog {
+        max-height: 94vh
+      }
+
+      .qr-box {
+        flex-direction: column;
+        text-align: center
+      }
+    }
+
+    /* ── 18 · REDUCED MOTION ── */
+    @media (prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ══════════ ICON LIBRARY — use anywhere: <svg class="ic"><use href="#i-name"/></svg> ══════════ -->
+  <svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="M21 21l-4.3-4.3" />
+    </symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24">
+      <path d="M3 4h2l2.3 12.1A2 2 0 0 0 9.3 18h8.9a2 2 0 0 0 2-1.6L21.5 8H6" />
+      <circle cx="9.5" cy="21" r="1.4" />
+      <circle cx="17.5" cy="21" r="1.4" />
+    </symbol>
+    <symbol id="i-left" viewBox="0 0 24 24">
+      <path d="M15 5l-7 7 7 7" />
+    </symbol>
+    <symbol id="i-right" viewBox="0 0 24 24">
+      <path d="M9 5l7 7-7 7" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M4 12l5 5L20 6" />
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+    </symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" />
+      <path d="M8.8 9c.4 3 3.2 5.8 6.2 6.2l1.2-1.6-2.1-1.2-.9.7c-.8-.5-1.6-1.3-2.1-2.1l.7-.9-1.2-2.1z" />
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M3 7l9 6 9-6" />
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M3 11l9-8 9 8M5 10v10h14V10" />
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4M6 10l6-6 6 6M4 20h16" />
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 3" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3l8 3v6c0 4.5-3.4 7.4-8 9-4.6-1.6-8-4.5-8-9V6z" />
+      <path d="M9 12l2 2 4-4" />
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M9 5v14M15 5v14" />
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8 5l11 7-11 7z" />
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z" />
+      <path d="M4 20c4-6 8-10 13-13" />
+    </symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24">
+      <rect x="7" y="7" width="10" height="10" rx="2" />
+      <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 2v3M19 19v3" />
+    </symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24">
+      <path d="M8 4l4 2 4-2 5 4-3 3-1-1v10H7V10L6 11 3 8z" />
+    </symbol>
+    <symbol id="i-sofa" viewBox="0 0 24 24">
+      <path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3" />
+      <path d="M3 13a2 2 0 0 1 4 0v1h10v-1a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2" />
+    </symbol>
+    <symbol id="i-hammer" viewBox="0 0 24 24">
+      <path d="M14 4l6 6-2 2-6-6zM12 6L3 15l2 2 9-9" />
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path
+        d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z" />
+    </symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24">
+      <path d="M4 12h16a8 8 0 0 1-16 0z" />
+      <path d="M8 12V8M12 12V6M16 12V9" />
+    </symbol>
+    <symbol id="i-car" viewBox="0 0 24 24">
+      <path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16M3 16h18v3h-2v-1H5v1H3z" />
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h14" />
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24">
+      <rect x="1" y="6" width="14" height="10" />
+      <path d="M15 10h4l3 3v3h-3" />
+      <circle cx="6.5" cy="18.5" r="1.8" />
+      <circle cx="17.5" cy="18.5" r="1.8" />
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
+    </symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24">
+      <path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z" />
+    </symbol>
+    <symbol id="i-store" viewBox="0 0 24 24">
+      <path d="M4 10v10h16V10M3 6l1-3h16l1 3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-6h4v6" />
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24">
+      <path d="M3 12l9-9h9v9l-9 9z" />
+      <circle cx="16.5" cy="7.5" r="1.5" />
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24">
+      <path d="M13 2L3 14h7l-1 8 10-12h-7z" />
+    </symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24">
+      <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M17 20h4M14 20v1" />
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path
+        d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z" />
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24">
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+      <rect x="3" y="14" width="4" height="6" rx="2" />
+      <rect x="17" y="14" width="4" height="6" rx="2" />
+      <path d="M20 20a4 4 0 0 1-4 3h-2" />
+    </symbol>
+  </svg>
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-in">
+      <a class="brand" href="https://vihigatimes.co.ke/">
+        <span class="brand-mark"><svg class="ic">
+            <use href="#i-cart" />
+          </svg></span>
+        <span class="brand-txt">Vihiga <b>Marketplace</b><small>by Vihiga Times</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#discover">Discover</a><a href="#advertise">Advertise</a><a href="#packages">Packages</a><a
+          href="#how">How it works</a><a href="#help">Help</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="headerSearchBtn" aria-label="Search the marketplace"><svg class="ic">
+            <use href="#i-search" />
+          </svg></button>
+        <button class="btn btn-primary btn-sm" data-book="cards">Book a card</button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu"
+          aria-label="Open menu"><svg class="ic">
+            <use href="#i-menu" />
+          </svg></button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+      <a href="#discover">Discover</a><a href="#advertise">Advertise</a><a href="#packages">Packages</a><a
+        href="#how">How it works</a><a href="#help">Help</a><a href="#legal">Terms &amp; Privacy</a>
+      <button class="btn btn-primary btn-block" data-book="cards">Book a card · KSh 10</button>
+      <button class="btn btn-soft btn-block" data-prompt><svg class="ic">
+          <use href="#i-bolt" />
+        </svg> Get M-PESA Prompt</button>
+      <button class="btn btn-soft btn-block" data-open-upload>Submit product details</button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ══════════ HERO (background image + glass) ══════════ -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow light">Buy &amp; Sell Locally</p>
+        <h1>Vihiga Marketplace</h1>
+        <p class="lead">Vihiga Times Marketplace connects local shoppers with individuals, shops and businesses
+          advertising their products across Vihiga. Browse categories, find what you need and contact sellers directly.
+        </p>
+        <ul class="trust" role="list">
+          <li><svg class="ic">
+              <use href="#i-pin" />
+            </svg> Local sellers</li>
+          <li><svg class="ic">
+              <use href="#i-wa" />
+            </svg> Direct WhatsApp contact</li>
+          <li><svg class="ic">
+              <use href="#i-clock" />
+            </svg> One-month listings</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-white" href="#discover">Browse marketplace</a>
+          <button class="btn btn-outline-light" data-book="cards">Book a card · KSh 10</button>
+          <button class="btn btn-outline-light" data-prompt><svg class="ic">
+              <use href="#i-bolt" />
+            </svg> Get M-PESA Prompt</button>
+          <button class="btn btn-outline-light" data-open-upload><svg class="ic">
+              <use href="#i-upload" />
+            </svg> Submit product</button>
+        </div>
+        <form class="search" id="searchForm" role="search" action="#discover">
+          <svg class="ic search-ic">
+            <use href="#i-search" />
+          </svg>
+          <label class="sr-only" for="searchInput">Search products, categories or sellers</label>
+          <input type="search" id="searchInput" placeholder="Search products, categories or sellers…"
+            autocomplete="off">
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search"><svg class="ic">
+              <use href="#i-x" />
+            </svg></button>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <p class="hint">Search matches category, product type and seller name. Product and seller searches activate as
+          real listings are added.</p>
+      </div>
+    </section>
+
+    <!-- ══════════ DISCOVER ══════════
+     ADD A REAL LISTING: copy the commented template below into the
+     right category, uncomment, fill in. Delete one .slot line. Done. -->
+    <section class="section" id="discover">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Discover</p>
+          <h2>Browse Advertising Spaces by Category</h2>
+          <p class="sub">These are promotional spaces reserved for future advertisers — not products for sale. Book a
+            space and your product appears here after approval.</p>
+        </div>
+        <div class="toolbar">
+          <button class="auto-btn" id="autoBtn" aria-pressed="true">
+            <svg class="ic" id="autoIcoPause">
+              <use href="#i-pause" />
+            </svg>
+            <svg class="ic" id="autoIcoPlay" hidden>
+              <use href="#i-play" />
+            </svg>
+            <span id="autoTxt">Auto-browse on</span>
+          </button>
+          <p class="count" id="gridCount" aria-live="polite">Showing <b id="countShown">20</b> of <b
+              id="countTotal">130</b> spaces in <b id="countCat">All Categories</b></p>
+        </div>
+        <div class="chips" id="catTabs" role="group" aria-label="Filter by category">
+          <button class="chip active" data-cat="all" aria-pressed="true"><svg class="ic">
+              <use href="#i-grid" />
+            </svg>All Categories</button>
+          <button class="chip" data-cat="agriculture" aria-pressed="false"><svg class="ic">
+              <use href="#i-leaf" />
+            </svg>Agriculture</button>
+          <button class="chip" data-cat="electronics" aria-pressed="false"><svg class="ic">
+              <use href="#i-cpu" />
+            </svg>Electronics</button>
+          <button class="chip" data-cat="fashion" aria-pressed="false"><svg class="ic">
+              <use href="#i-shirt" />
+            </svg>Fashion &amp; Boutiques</button>
+          <button class="chip" data-cat="furniture" aria-pressed="false"><svg class="ic">
+              <use href="#i-sofa" />
+            </svg>Furniture</button>
+          <button class="chip" data-cat="construction" aria-pressed="false"><svg class="ic">
+              <use href="#i-hammer" />
+            </svg>Construction</button>
+          <button class="chip" data-cat="beauty" aria-pressed="false"><svg class="ic">
+              <use href="#i-sparkle" />
+            </svg>Beauty</button>
+          <button class="chip" data-cat="food" aria-pressed="false"><svg class="ic">
+              <use href="#i-bowl" />
+            </svg>Food</button>
+          <button class="chip" data-cat="automotive" aria-pressed="false"><svg class="ic">
+              <use href="#i-car" />
+            </svg>Automotive</button>
+          <button class="chip" data-cat="education" aria-pressed="false"><svg class="ic">
+              <use href="#i-book" />
+            </svg>Education</button>
+          <button class="chip" data-cat="transport" aria-pressed="false"><svg class="ic">
+              <use href="#i-truck" />
+            </svg>Transport</button>
+          <button class="chip" data-cat="other-businesses" aria-pressed="false"><svg class="ic">
+              <use href="#i-tag" />
+            </svg>Other Businesses</button>
+          <button class="chip" data-cat="services" aria-pressed="false"><svg class="ic">
+              <use href="#i-wrench" />
+            </svg>Services</button>
+          <button class="chip" data-cat="shops" aria-pressed="false"><svg class="ic">
+              <use href="#i-store" />
+            </svg>Shops</button>
+        </div>
+
+        <div class="grid" id="marketGrid">
+          <!-- ★ REAL LISTING TEMPLATE — copy, uncomment, fill in ★
+      <article class="card" data-category="agriculture" data-space="AG-01" data-title="Fresh Kale (Sukuma Wiki)" data-seller="Green Farm Mbale" data-keywords="sukuma kale vegetables" data-desc="Freshly harvested kale, available daily. Bulk orders welcome.">
+        <div class="card-media"><img src="https://ik.imagekit.io/vihigatimes/marketplace/kale.jpg?tr=w-600" width="600" height="450" alt="Fresh kale bunches" loading="lazy"><span class="card-badge">Agriculture</span></div>
+        <div class="card-body"><h3>Fresh Kale (Sukuma Wiki)</h3><p class="card-price">KSh 20 / bunch</p><p class="card-meta"><svg class="ic"><use href="#i-pin"/></svg> Mbale · Green Farm Mbale</p>
+        <div class="card-actions"><a class="btn btn-wa btn-sm" href="https://wa.me/254700000000?text=Hello%2C%20I%20saw%20your%20kale%20on%20Vihiga%20Marketplace"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a><button class="btn btn-soft btn-sm" data-details>Details</button></div></div>
+      </article>
+      -->
+
+          <!-- ═══ AGRICULTURE · duplicate any line to add more spaces ═══ -->
+          <article class="slot" data-category="agriculture" data-space="AG-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="agriculture">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="agriculture" data-space="AG-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="agriculture">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="agriculture" data-space="AG-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="agriculture">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="agriculture" data-space="AG-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="agriculture">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="agriculture" data-space="AG-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="agriculture">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="agriculture" data-space="AG-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="agriculture">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="agriculture" data-space="AG-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="agriculture">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="agriculture" data-space="AG-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="agriculture">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="agriculture" data-space="AG-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="agriculture">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="agriculture" data-space="AG-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="agriculture">Book
+              · KSh 10/mo</button>
+          </article>
+          <!-- ═══ ELECTRONICS ═══ -->
+          <article class="slot" data-category="electronics" data-space="EL-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="electronics">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="electronics" data-space="EL-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="electronics">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="electronics" data-space="EL-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="electronics">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="electronics" data-space="EL-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="electronics">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="electronics" data-space="EL-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="electronics">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="electronics" data-space="EL-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="electronics">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="electronics" data-space="EL-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="electronics">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="electronics" data-space="EL-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="electronics">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="electronics" data-space="EL-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="electronics">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="electronics" data-space="EL-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="electronics">Book
+              · KSh 10/mo</button>
+          </article>
+          <!-- ═══ FASHION & BOUTIQUES ═══ -->
+          <article class="slot" data-category="fashion" data-space="FA-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="fashion">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="fashion" data-space="FA-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="fashion">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="fashion" data-space="FA-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="fashion">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="fashion" data-space="FA-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="fashion">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="fashion" data-space="FA-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="fashion">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="fashion" data-space="FA-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="fashion">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="fashion" data-space="FA-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="fashion">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="fashion" data-space="FA-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="fashion">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="fashion" data-space="FA-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="fashion">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="fashion" data-space="FA-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="fashion">Book ·
+              KSh 10/mo</button>
+          </article>
+          <!-- ═══ FURNITURE ═══ -->
+          <article class="slot" data-category="furniture" data-space="FU-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="furniture">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="furniture" data-space="FU-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="furniture">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="furniture" data-space="FU-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="furniture">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="furniture" data-space="FU-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="furniture">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="furniture" data-space="FU-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="furniture">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="furniture" data-space="FU-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="furniture">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="furniture" data-space="FU-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="furniture">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="furniture" data-space="FU-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="furniture">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="furniture" data-space="FU-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="furniture">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="furniture" data-space="FU-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="furniture">Book ·
+              KSh 10/mo</button>
+          </article>
+          <!-- ═══ CONSTRUCTION ═══ -->
+          <article class="slot" data-category="construction" data-space="CO-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="construction">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="construction" data-space="CO-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="construction">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="construction" data-space="CO-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="construction">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="construction" data-space="CO-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="construction">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="construction" data-space="CO-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="construction">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="construction" data-space="CO-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="construction">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="construction" data-space="CO-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="construction">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="construction" data-space="CO-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="construction">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="construction" data-space="CO-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="construction">Book
+              · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="construction" data-space="CO-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="construction">Book
+              · KSh 10/mo</button>
+          </article>
+          <!-- ═══ BEAUTY ═══ -->
+          <article class="slot" data-category="beauty" data-space="BE-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="beauty">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="beauty" data-space="BE-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="beauty">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="beauty" data-space="BE-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="beauty">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="beauty" data-space="BE-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="beauty">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="beauty" data-space="BE-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="beauty">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="beauty" data-space="BE-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="beauty">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="beauty" data-space="BE-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="beauty">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="beauty" data-space="BE-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="beauty">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="beauty" data-space="BE-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="beauty">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="beauty" data-space="BE-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="beauty">Book · KSh
+              10/mo</button>
+          </article>
+          <!-- ═══ FOOD ═══ -->
+          <article class="slot" data-category="food" data-space="FD-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="food">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="food" data-space="FD-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="food">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="food" data-space="FD-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="food">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="food" data-space="FD-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="food">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="food" data-space="FD-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="food">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="food" data-space="FD-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="food">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="food" data-space="FD-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="food">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="food" data-space="FD-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="food">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="food" data-space="FD-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="food">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="food" data-space="FD-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="food">Book · KSh
+              10/mo</button>
+          </article>
+          <!-- ═══ AUTOMOTIVE ═══ -->
+          <article class="slot" data-category="automotive" data-space="AU-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="automotive">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="automotive" data-space="AU-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="automotive">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="automotive" data-space="AU-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="automotive">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="automotive" data-space="AU-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="automotive">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="automotive" data-space="AU-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="automotive">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="automotive" data-space="AU-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="automotive">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="automotive" data-space="AU-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="automotive">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="automotive" data-space="AU-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="automotive">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="automotive" data-space="AU-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="automotive">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="automotive" data-space="AU-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="automotive">Book ·
+              KSh 10/mo</button>
+          </article>
+          <!-- ═══ EDUCATION ═══ -->
+          <article class="slot" data-category="education" data-space="ED-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="education">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="education" data-space="ED-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="education">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="education" data-space="ED-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="education">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="education" data-space="ED-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="education">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="education" data-space="ED-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="education">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="education" data-space="ED-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="education">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="education" data-space="ED-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="education">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="education" data-space="ED-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="education">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="education" data-space="ED-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="education">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="education" data-space="ED-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="education">Book ·
+              KSh 10/mo</button>
+          </article>
+          <!-- ═══ TRANSPORT ═══ -->
+          <article class="slot" data-category="transport" data-space="TR-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="transport">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="transport" data-space="TR-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="transport">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="transport" data-space="TR-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="transport">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="transport" data-space="TR-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="transport">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="transport" data-space="TR-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="transport">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="transport" data-space="TR-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="transport">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="transport" data-space="TR-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="transport">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="transport" data-space="TR-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="transport">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="transport" data-space="TR-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="transport">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="transport" data-space="TR-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="transport">Book ·
+              KSh 10/mo</button>
+          </article>
+          <!-- ═══ OTHER BUSINESSES ═══ -->
+          <article class="slot" data-category="other-businesses" data-space="OB-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards"
+              data-book-cat="other-businesses">Book · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="other-businesses" data-space="OB-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards"
+              data-book-cat="other-businesses">Book · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="other-businesses" data-space="OB-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards"
+              data-book-cat="other-businesses">Book · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="other-businesses" data-space="OB-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards"
+              data-book-cat="other-businesses">Book · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="other-businesses" data-space="OB-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards"
+              data-book-cat="other-businesses">Book · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="other-businesses" data-space="OB-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards"
+              data-book-cat="other-businesses">Book · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="other-businesses" data-space="OB-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards"
+              data-book-cat="other-businesses">Book · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="other-businesses" data-space="OB-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards"
+              data-book-cat="other-businesses">Book · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="other-businesses" data-space="OB-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards"
+              data-book-cat="other-businesses">Book · KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="other-businesses" data-space="OB-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards"
+              data-book-cat="other-businesses">Book · KSh 10/mo</button>
+          </article>
+          <!-- ═══ SERVICES ═══ -->
+          <article class="slot" data-category="services" data-space="SV-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="services">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="services" data-space="SV-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="services">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="services" data-space="SV-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="services">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="services" data-space="SV-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="services">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="services" data-space="SV-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="services">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="services" data-space="SV-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="services">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="services" data-space="SV-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="services">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="services" data-space="SV-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="services">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="services" data-space="SV-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="services">Book ·
+              KSh 10/mo</button>
+          </article>
+          <article class="slot" data-category="services" data-space="SV-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="services">Book ·
+              KSh 10/mo</button>
+          </article>
+          <!-- ═══ SHOPS ═══ -->
+          <article class="slot" data-category="shops" data-space="SH-01">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="shops">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="shops" data-space="SH-02">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="shops">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="shops" data-space="SH-03">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="shops">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="shops" data-space="SH-04">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="shops">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="shops" data-space="SH-05">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="shops">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="shops" data-space="SH-06">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="shops">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="shops" data-space="SH-07">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="shops">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="shops" data-space="SH-08">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="shops">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="shops" data-space="SH-09">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="shops">Book · KSh
+              10/mo</button>
+          </article>
+          <article class="slot" data-category="shops" data-space="SH-10">
+            <h3>Your product could be here</h3><button type="button" data-book="cards" data-book-cat="shops">Book · KSh
+              10/mo</button>
+          </article>
+        </div>
+
+        <div class="no-results" id="noResults" hidden>
+          <svg class="ic big">
+            <use href="#i-search" />
+          </svg>
+          <h3>No matching spaces found</h3>
+          <p id="nrSearch" hidden>No spaces match “<b id="nrQuery"></b>”. Try another word, or clear the search to
+            browse again.</p>
+          <p id="nrCat" hidden>No spaces in this category yet.</p>
+          <button class="btn btn-soft" id="clearSearchBtn">Clear search</button>
+        </div>
+        <div class="grid-nav">
+          <button class="btn btn-outline" id="viewMore">View more spaces</button>
+          <button class="btn btn-ghost" id="viewLess" hidden>View less</button>
+        </div>
+        <p class="disclaimer"><svg class="ic">
+            <use href="#i-shield" />
+          </svg> Vihiga Times Marketplace connects buyers and sellers. We do not sell products, receive buyer payments
+          or handle deliveries. All negotiations, payments, collections and delivery arrangements are handled directly
+          between buyers and sellers. Always verify products and sellers before making payment. <a href="#legal">Read
+            full terms below ↓</a></p>
+      </div>
+    </section>
+
+    <!-- ══════════ ADVERTISE CAROUSEL · 15 slides ══════════ -->
+    <section class="section alt" id="advertise">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Advertise With Us</p>
+          <h2>15 Advertising Opportunities. One Local Marketplace.</h2>
+          <p class="sub">Each advertising card showcases one product or service for one month at KSh 10. Book a card and
+            your listing appears in front of local customers after approval.</p>
+        </div>
+        <div class="rail-wrap">
+          <div class="rail" id="adRail" tabindex="0" aria-label="Advertising opportunities, swipe or use arrows">
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-cart" />
+                </svg></span>
+              <p class="kicker">Sell Locally</p>
+              <h3>Your Next Customer Could Be Here</h3>
+              <p>Advertise locally and grow your business.</p><button class="btn btn-primary btn-sm"
+                data-book="cards">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-leaf" />
+                </svg></span>
+              <p class="kicker">Agriculture</p>
+              <h3>Sell Your Farm Products Online</h3>
+              <p>Showcase your harvest, seeds and farm produce.</p><button class="btn btn-primary btn-sm"
+                data-book="cards" data-book-cat="agriculture">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-cpu" />
+                </svg></span>
+              <p class="kicker">Electronics</p>
+              <h3>Your Electronics Could Be Here!</h3>
+              <p>Advertise phones, laptops and accessories.</p><button class="btn btn-primary btn-sm" data-book="cards"
+                data-book-cat="electronics">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-shirt" />
+                </svg></span>
+              <p class="kicker">Fashion &amp; Boutiques</p>
+              <h3>Put Your Fashion Business Online</h3>
+              <p>Showcase clothes, shoes and accessories.</p><button class="btn btn-primary btn-sm" data-book="cards"
+                data-book-cat="fashion">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-sofa" />
+                </svg></span>
+              <p class="kicker">Furniture</p>
+              <h3>Let Customers Discover Your Furniture</h3>
+              <p>Advertise chairs, tables, beds and more.</p><button class="btn btn-primary btn-sm" data-book="cards"
+                data-book-cat="furniture">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-hammer" />
+                </svg></span>
+              <p class="kicker">Construction</p>
+              <h3>Advertise Your Building Materials</h3>
+              <p>Showcase building materials, hardware and tools.</p><button class="btn btn-primary btn-sm"
+                data-book="cards" data-book-cat="construction">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-sparkle" />
+                </svg></span>
+              <p class="kicker">Beauty</p>
+              <h3>Grow Your Beauty Business</h3>
+              <p>Promote beauty, cosmetics and skincare products.</p><button class="btn btn-primary btn-sm"
+                data-book="cards" data-book-cat="beauty">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-bowl" />
+                </svg></span>
+              <p class="kicker">Food</p>
+              <h3>Get Your Food Business Noticed</h3>
+              <p>Showcase food products, snacks and bakery items.</p><button class="btn btn-primary btn-sm"
+                data-book="cards" data-book-cat="food">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-car" />
+                </svg></span>
+              <p class="kicker">Automotive</p>
+              <h3>Put Your Automotive Products Online</h3>
+              <p>Advertise vehicle accessories and spare parts.</p><button class="btn btn-primary btn-sm"
+                data-book="cards" data-book-cat="automotive">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-book" />
+                </svg></span>
+              <p class="kicker">Education</p>
+              <h3>Promote Your Educational Services</h3>
+              <p>Advertise learning materials and services.</p><button class="btn btn-primary btn-sm" data-book="cards"
+                data-book-cat="education">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-truck" />
+                </svg></span>
+              <p class="kicker">Transport</p>
+              <h3>Get More Visibility for Your Transport Business</h3>
+              <p>Promote transport and logistics services.</p><button class="btn btn-primary btn-sm" data-book="cards"
+                data-book-cat="transport">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-tag" />
+                </svg></span>
+              <p class="kicker">Other Businesses</p>
+              <h3>Your Business Belongs Here</h3>
+              <p>Advertise unique products and services.</p><button class="btn btn-primary btn-sm" data-book="cards"
+                data-book-cat="other-businesses">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-wrench" />
+                </svg></span>
+              <p class="kicker">Services</p>
+              <h3>Turn Your Skills Into Opportunities</h3>
+              <p>Promote your skills and services online.</p><button class="btn btn-primary btn-sm" data-book="cards"
+                data-book-cat="services">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-store" />
+                </svg></span>
+              <p class="kicker">Shops</p>
+              <h3>Bring Your Shop Online Today</h3>
+              <p>Showcase your shop and its products.</p><button class="btn btn-primary btn-sm" data-book="cards"
+                data-book-cat="shops">Book a card</button>
+            </article>
+            <article class="slide"><span class="slide-ic"><svg class="ic">
+                  <use href="#i-pin" />
+                </svg></span>
+              <p class="kicker">Local Businesses</p>
+              <h3>Let Vihiga Discover Your Business</h3>
+              <p>Put your business in front of local customers.</p><button class="btn btn-primary btn-sm"
+                data-book="cards">Book a card</button>
+            </article>
+          </div>
+          <div class="rail-ctl">
+            <button class="icon-btn" id="adPrev" aria-label="Previous slide"><svg class="ic">
+                <use href="#i-left" />
+              </svg></button>
+            <p class="counter"><b id="adNow">1</b> / 15</p>
+            <button class="icon-btn" id="adNext" aria-label="Next slide"><svg class="ic">
+                <use href="#i-right" />
+              </svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PACKAGES · ★ prices: edit visible text AND data-price ★ ══════════ -->
+    <section class="section" id="packages">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Packages &amp; Pricing</p>
+          <h2>Choose Your Advertising Package</h2>
+          <p class="sub">All packages are valid for one month. KSh 10 per card, KSh 250 Mini Shop, KSh 500 General Shop.
+            Business directory listings are arranged with the team.</p>
+        </div>
+        <div class="rail pkg-rail" id="pkgRail">
+          <article class="pkg" data-pkg="cards" data-price="10" data-label="Individual Advertising Cards">
+            <h3>Individual Advertising Cards</h3>
+            <p class="price">KSh 10 <small>/ card / month</small></p>
+            <ul class="feat" role="list">
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>One card = one product or service listing</li>
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>Photos, price, location &amp; direct contacts</li>
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>Book 1, 5, 10, 20, 50 or any quantity</li>
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>Premium benefits from 11 cards: priority placement, featured exposure &amp; social media promotion
+              </li>
+            </ul>
+            <p class="ideal">Ideal for individual sellers and small stock.</p>
+            <button class="btn btn-outline btn-block" data-book="cards">Book cards</button>
+          </article>
+          <article class="pkg popular" data-pkg="mini" data-price="250" data-label="Mini Shop">
+            <p class="ribbon">Most Popular</p>
+            <h3>Mini Shop</h3>
+            <p class="price">KSh 250 <small>/ month</small></p>
+            <ul class="feat" role="list">
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>One main product category</li>
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>Unlimited listings within that category</li>
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>Shop profile, location &amp; contact details</li>
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>Multiple product images &amp; descriptions</li>
+            </ul>
+            <p class="ideal">Ideal for boutiques, agrovets and specialised shops.</p>
+            <button class="btn btn-primary btn-block" data-book="mini">Book Mini Shop</button>
+          </article>
+          <article class="pkg" data-pkg="general" data-price="500" data-label="General Shop">
+            <h3>General Shop</h3>
+            <p class="price">KSh 500 <small>/ month</small></p>
+            <ul class="feat" role="list">
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>Multiple product categories</li>
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>Unlimited product listings</li>
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>Complete shop profile &amp; business contacts</li>
+              <li><svg class="ic">
+                  <use href="#i-check" />
+                </svg>Additional promotional opportunities</li>
+            </ul>
+            <p class="ideal">Ideal for supermarkets, hardware and general retailers.</p>
+            <button class="btn btn-outline btn-block" data-book="general">Book General Shop</button>
+          </article>
+        </div>
+        <div class="rail-ctl pkg-ctl">
+          <button class="icon-btn" id="pkgPrev" aria-label="Previous package"><svg class="ic">
+              <use href="#i-left" />
+            </svg></button>
+          <p class="counter"><b id="pkgNow">1</b> / 3</p>
+          <button class="icon-btn" id="pkgNext" aria-label="Next package"><svg class="ic">
+              <use href="#i-right" />
+            </svg></button>
+        </div>
+        <!-- ★ "Get prompted to pay" — opens the prompt-request modal ★ -->
+        <div class="prompt-cta">
+          <button class="btn btn-primary" data-prompt><svg class="ic">
+              <use href="#i-bolt" />
+            </svg> Get M-PESA Prompt on My Phone</button>
+          <p class="muted small">Prefer not to dial? Request a prompt and our team will send it to your number.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ HOW IT WORKS ══════════ -->
+    <section class="section alt" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How It Works</p>
+          <h2>Book &amp; Pay in 5 Simple Steps</h2>
+          <p class="sub">The current step is highlighted automatically as you book. All payments are verified manually
+            by the Vihiga Times team.</p>
+        </div>
+        <ol class="steps" id="howSteps" role="list">
+          <li data-step="1"><b>1</b>
+            <div>
+              <h3>Choose Your Package</h3>
+              <p>Select the advertising package that suits your needs.</p>
+            </div>
+          </li>
+          <li data-step="2"><b>2</b>
+            <div>
+              <h3>Book Your Card</h3>
+              <p>Complete the booking form with your product or business information.</p>
+            </div>
+          </li>
+          <li data-step="3"><b>3</b>
+            <div>
+              <h3>Receive Payment Instructions</h3>
+              <p>Pay via M-PESA Pochi La Biashara or Buy Goods Till — or request a prompt.</p>
+            </div>
+          </li>
+          <li data-step="4"><b>4</b>
+            <div>
+              <h3>Confirm Your Payment</h3>
+              <p>Upload your payment screenshot through the booking confirmation form.</p>
+            </div>
+          </li>
+          <li data-step="5"><b>5</b>
+            <div>
+              <h3>Card Activation</h3>
+              <p>Your advertisement is reviewed and activated after verification.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ══════════ RENEWAL ══════════ -->
+    <section class="section" id="renew">
+      <div class="wrap renew-band">
+        <div class="section-head">
+          <p class="eyebrow gold">One-Month Listings</p>
+          <h2>Card Expiry &amp; Renewal</h2>
+          <p class="sub">Every advertising card and shop subscription stays active for <strong>one month</strong> from
+            activation. Renewal is manual — there are no automatic recurring charges.</p>
+        </div>
+        <ol class="mini-steps" role="list">
+          <li><b>1</b> Card Expiry — your one-month period ends.</li>
+          <li><b>2</b> Renewal Request — use the Renew button or contact us.</li>
+          <li><b>3</b> Payment — pay via Pochi or Buy Goods Till.</li>
+          <li><b>4</b> Confirmation — submit details and payment screenshot.</li>
+          <li><b>5</b> Renewal Activation — period extended after verification.</li>
+        </ol>
+        <div class="renew-cta">
+          <button class="btn btn-primary" data-renew="cards">Renew cards</button>
+          <button class="btn btn-outline" data-renew="mini">Renew Mini Shop</button>
+          <button class="btn btn-outline" data-renew="general">Renew General Shop</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ HELP & FAQ ══════════ -->
+    <section class="section alt" id="help">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Marketplace Support</p>
+          <h2>Need Help Advertising Your Business?</h2>
+          <p class="sub">Contact the Vihiga Times Marketplace team for assistance with bookings, payments, product
+            submissions and advertising.</p>
+        </div>
+        <!-- ★ BULK-UPLOAD NOTICE (also repeated inside the upload modal) ★ -->
+        <p class="notice"><svg class="ic">
+            <use href="#i-upload" />
+          </svg><span><b>Uploading many products?</b> Contact us directly via <a
+              href="https://wa.me/254769882553?text=Hello%2C%20I%20have%20many%20products%20to%20upload%20to%20Vihiga%20Marketplace.">WhatsApp</a>,
+            <a href="sms:+254769882553">SMS</a> or <a href="tel:+254769882553">call 0769 882 553</a>. Our forms limit
+            uploads to 5 photos / 8&nbsp;MB per submission for security, budget and compatibility reasons — the team
+            will handle bulk uploads for you.</span></p>
+        <div class="help-grid">
+          <div class="contacts">
+            <!-- ★ Admin WhatsApp number lives here — JS reads it from this link ★ -->
+            <a class="contact-card" id="waAdminLink"
+              href="https://wa.me/254769882553?text=Hello%20Vihiga%20Times%20Marketplace%2C%20I%20need%20help%20with%20advertising.">
+              <span class="contact-ic wa"><svg class="ic">
+                  <use href="#i-wa" />
+                </svg></span>
+              <span><b>WhatsApp the Marketplace Team</b><small>+254 769 882 553 — fastest for payment confirmations
+                  &amp; uploads</small></span>
+            </a>
+            <a class="contact-card" href="mailto:vihigamarketplaceteam@gmail.com">
+              <span class="contact-ic"><svg class="ic">
+                  <use href="#i-mail" />
+                </svg></span>
+              <span><b>Email the Marketplace Team</b><small>vihigamarketplaceteam@gmail.com</small></span>
+            </a>
+            <a class="contact-card" href="tel:+254769882553">
+              <span class="contact-ic"><svg class="ic">
+                  <use href="#i-phone" />
+                </svg></span>
+              <span><b>Call or SMS</b><small>0769 882 553</small></span>
+            </a>
+            <a class="contact-card" href="https://vihigatimes.co.ke/">
+              <span class="contact-ic"><svg class="ic">
+                  <use href="#i-home" />
+                </svg></span>
+              <span><b>Vihiga Times Home</b><small>News, businesses and community</small></span>
+            </a>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>How long does my advertising card stay active?</summary>
+              <p>Every card and shop subscription is active for one month from activation. Renew before expiry to keep
+                your listing visible.</p>
+            </details>
+            <details>
+              <summary>How do I pay for advertising?</summary>
+              <p>Use M-PESA <b>Pochi La Biashara 0769882553</b> or <b>Buy Goods Till 4133994</b>, scan the QR code in
+                the booking form, open the M-PESA app directly, or request a payment prompt. Then upload your payment
+                screenshot to confirm.</p>
+            </details>
+            <details>
+              <summary>When does my listing go live?</summary>
+              <p>After our team manually verifies your payment and reviews your submission. Nothing is published
+                automatically.</p>
+            </details>
+            <details>
+              <summary>Can I edit information I already submitted?</summary>
+              <p>Yes. Email vihigamarketplaceteam@gmail.com with your booking reference and the correction, and the team
+                will update it.</p>
+            </details>
+            <details>
+              <summary>Does Vihiga Times handle buyer payments or delivery?</summary>
+              <p>No. We connect buyers and sellers. All negotiations, payments, collections and delivery are handled
+                directly between buyers and sellers.</p>
+            </details>
+            <details>
+              <summary>What if I paid the wrong amount or my confirmation is stuck?</summary>
+              <p>WhatsApp us on 0769 882 553 with your payment screenshot and booking reference — payment confirmations
+                and product uploads are fastest resolved on WhatsApp.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ LEGAL · DISCLAIMER, PRIVACY & TERMS (just before footer) ══════════ -->
+    <section class="section" id="legal">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow light">The Fine Print, Made Clear</p>
+          <h2>Disclaimer, Privacy &amp; Terms</h2>
+          <p class="sub">Please read these before booking, paying or submitting products on Vihiga Marketplace.</p>
+        </div>
+        <div class="legal-grid">
+          <article class="legal-card" id="disclaimer">
+            <h3><svg class="ic">
+                <use href="#i-shield" />
+              </svg> Disclaimer</h3>
+            <p>Vihiga Marketplace is an <b>advertising platform</b> operated by Vihiga Times. We connect buyers and
+              sellers; we are <b>not a party to any transaction</b>.</p>
+            <ul>
+              <li>We do not sell products, receive buyer payments, hold stock or handle deliveries.</li>
+              <li>All negotiations, payments, collections and delivery arrangements are strictly between buyer and
+                seller.</li>
+              <li>Always verify the product and the seller before making any payment. Meet in safe places and inspect
+                goods.</li>
+              <li>Advertising fees (KSh 10/card, KSh 250 Mini Shop, KSh 500 General Shop) pay for <b>placement only</b>
+                — not for the goods advertised.</li>
+              <li>Listings are published only after manual review and payment verification. We may decline or remove
+                misleading, prohibited or harmful listings.</li>
+            </ul>
+          </article>
+          <article class="legal-card" id="privacy">
+            <h3><svg class="ic">
+                <use href="#i-shield" />
+              </svg> Privacy</h3>
+            <p>When you book, upload products, renew or request a payment prompt, you share your name, phone, email
+              (optional), M-PESA code, payment screenshot and product photos.</p>
+            <ul>
+              <li>These details are sent by email to <b>vihigamarketplaceteam@gmail.com</b> via FormSubmit and used only
+                to process and manage your listing.</li>
+              <li>Photos are compressed in your browser before upload. We limit forms to 5 photos / 8&nbsp;MB per
+                submission for security, budget and compatibility.</li>
+              <li>We do not run advertising trackers on this page and we do not sell your data.</li>
+              <li>To correct or delete your information, email us with your booking reference, or WhatsApp 0769 882 553.
+              </li>
+            </ul>
+          </article>
+          <article class="legal-card" id="terms">
+            <h3><svg class="ic">
+                <use href="#i-shield" />
+              </svg> Terms of Use</h3>
+            <ul>
+              <li><b>Listings run for one month</b> from activation. Renewal is manual — no automatic recurring charges.
+              </li>
+              <li><b>Payment methods:</b> M-PESA Pochi La Biashara <b>0769882553</b> and Buy Goods Till <b>4133994</b>
+                only. Pay the exact amount shown and keep your confirmation message.</li>
+              <li>Activation happens after our team manually verifies your payment screenshot and M-PESA code. Nothing
+                is automatic.</li>
+              <li>Sellers are responsible for the accuracy, quality and legality of their listings and for delivering
+                what they advertise.</li>
+              <li>Premium benefits (priority placement, featured exposure, social promotion) apply from 11 cards.</li>
+              <li>Bulk product uploads must be arranged with the team via WhatsApp, SMS or call on 0769 882 553.</li>
+              <li>Business directory listings/advertisements are arranged directly with the team.</li>
+              <li>Questions or disputes: <a
+                  href="mailto:vihigamarketplaceteam@gmail.com">vihigamarketplaceteam@gmail.com</a> · <a
+                  href="https://wa.me/254769882553">WhatsApp 0769 882 553</a>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">Vihiga <b>Marketplace</b></p>
+        <p class="muted light">Your local marketplace for discovering products, services and businesses around Vihiga
+          and beyond.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h4>Explore</h4><a href="#discover">Discover</a><a href="#advertise">Advertise</a><a
+          href="#packages">Packages</a><a href="#how">How it works</a><a href="#help">Help</a>
+      </nav>
+      <div>
+        <h4>Contact</h4><a href="mailto:vihigamarketplaceteam@gmail.com">vihigamarketplaceteam@gmail.com</a><a
+          href="https://wa.me/254769882553">WhatsApp +254 769 882 553</a><a href="tel:+254769882553">Call / SMS 0769 882
+          553</a><a href="https://vihigatimes.co.ke/">vihigatimes.co.ke</a>
+      </div>
+    </div>
+    <div class="wrap footer-legal">
+      <p>© 2026 Vihiga Times. All rights reserved.</p>
+      <p><a href="#disclaimer">Disclaimer</a> · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a
+          href="#main">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">JavaScript is off — browsing works, but to book or pay please WhatsApp <a
+        href="https://wa.me/254769882553">+254 769 882 553</a>.</p>
+  </noscript>
+
+  <!-- ══════════ FLOATING HELP BUTTON + GLASS PANEL ══════════ -->
+  <button class="help-fab" id="helpFab" aria-expanded="false" aria-controls="helpPanel" aria-label="Get help">
+    <svg class="ic">
+      <use href="#i-headset" />
+    </svg>
+  </button>
+  <div class="help-panel" id="helpPanel" role="region" aria-label="Help menu">
+    <button class="help-x" id="helpClose" aria-label="Close help"><svg class="ic">
+        <use href="#i-x" />
+      </svg></button>
+    <h3>Need a hand? 👋</h3>
+    <p>Bookings, product uploads, renewals or payment problems — <b>WhatsApp is fastest</b>, especially for payment
+      confirmations &amp; uploads.</p>
+    <a class="btn btn-wa btn-block"
+      href="https://wa.me/254769882553?text=Hello%20Vihiga%20Times%2C%20I%20need%20help%20with%20my%20booking%2Fpayment%20confirmation%2Fproduct%20upload."><svg
+        class="ic">
+        <use href="#i-wa" />
+      </svg> WhatsApp us now</a>
+    <div class="help-row">
+      <a class="btn btn-soft btn-sm" href="tel:+254769882553"><svg class="ic">
+          <use href="#i-phone" />
+        </svg> Call</a>
+      <a class="btn btn-soft btn-sm" href="sms:+254769882553"><svg class="ic">
+          <use href="#i-chat" />
+        </svg> SMS</a>
+    </div>
+    <button class="btn btn-outline btn-block btn-sm" data-book="cards">Book a card</button>
+    <button class="btn btn-outline btn-block btn-sm" data-open-upload>Upload product</button>
+    <button class="btn btn-outline btn-block btn-sm" data-renew="cards">Renew listing</button>
+    <button class="btn btn-primary btn-block btn-sm" data-prompt><svg class="ic">
+        <use href="#i-bolt" />
+      </svg> Get M-PESA Prompt</button>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+     BOOKING MODAL · 3 steps + success.
+     Forms POST natively (multipart + attachments) into hidden
+     iframe #formSink → no CORS issues, page never reloads.
+     First-ever send to a NEW email needs FormSubmit's one-time
+     activation click (this address is already active).
+════════════════════════════════════════════════════════════ -->
+  <div class="modal" id="bookingModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bkTitle">
+      <header class="modal-head">
+        <h2 id="bkTitle">Book advertising</h2><button class="icon-btn" data-close aria-label="Close"><svg class="ic">
+            <use href="#i-x" />
+          </svg></button>
+      </header>
+      <div class="modal-body">
+        <p class="bk-progress"><b data-p="1" class="active">1 · Details</b><b data-p="2">2 · Payment</b><b data-p="3">3
+            · Confirm</b></p>
+        <form id="bkForm" action="https://formsubmit.co/vihigamarketplaceteam@gmail.com" method="POST"
+          enctype="multipart/form-data" target="formSink">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_subject" id="hSubject" value="New Marketplace Booking">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="reference" id="hRef">
+          <input type="hidden" name="quantity" id="hQty">
+          <input type="hidden" name="amount_ksh" id="hAmount">
+          <input type="hidden" name="payment_method" id="hMethod">
+          <input type="hidden" name="space_code" id="hSpace">
+
+          <!-- STEP 1 -->
+          <section id="bkS1">
+            <p class="bk-space" id="bkSpaceRow" hidden>Booking space: <b id="bkSpace"></b></p>
+            <fieldset class="pkg-pick">
+              <legend>Package</legend>
+              <label><input type="radio" name="package" value="cards" data-price="10"
+                  data-label="Individual Advertising Cards" checked><span>Cards · KSh 10 each</span></label>
+              <label><input type="radio" name="package" value="mini" data-price="250" data-label="Mini Shop"><span>Mini
+                  Shop · KSh 250</span></label>
+              <label><input type="radio" name="package" value="general" data-price="500"
+                  data-label="General Shop"><span>General Shop · KSh 500</span></label>
+            </fieldset>
+            <div id="bkQtyBlock">
+              <p class="lbl">Number of cards</p>
+              <div class="qty-chips" id="bkQtyChips">
+                <button type="button" class="qchip active" data-qty="1">1</button>
+                <button type="button" class="qchip" data-qty="5">5</button>
+                <button type="button" class="qchip" data-qty="10">10</button>
+                <button type="button" class="qchip" data-qty="20">20</button>
+                <button type="button" class="qchip" data-qty="50">50</button>
+              </div>
+              <div class="field"><label for="bkQtyCustom">Or type a quantity</label><input type="number"
+                  id="bkQtyCustom" min="1" max="500" inputmode="numeric" placeholder="e.g. 7"></div>
+              <aside class="premium" id="bkPremium" hidden>⭐ <b>Premium unlocked!</b> From 11 cards you get priority
+                placement, featured exposure &amp; social media promotion.</aside>
+            </div>
+            <div class="field"><label for="bkCat">Category</label>
+              <select id="bkCat" name="category" required>
+                <option value="">Choose a category…</option>
+                <option value="agriculture">Agriculture</option>
+                <option value="electronics">Electronics</option>
+                <option value="fashion">Fashion &amp; Boutiques</option>
+                <option value="furniture">Furniture</option>
+                <option value="construction">Construction</option>
+                <option value="beauty">Beauty</option>
+                <option value="food">Food</option>
+                <option value="automotive">Automotive</option>
+                <option value="education">Education</option>
+                <option value="transport">Transport</option>
+                <option value="other-businesses">Other Businesses</option>
+                <option value="services">Services</option>
+                <option value="shops">Shops</option>
+              </select>
+            </div>
+            <div class="field"><label for="bkName">Full name</label><input id="bkName" name="full_name"
+                autocomplete="name" required></div>
+            <div class="field"><label for="bkPhone">Phone (M-PESA / WhatsApp)</label><input id="bkPhone" name="phone"
+                type="tel" placeholder="07XX XXX XXX" autocomplete="tel" required></div>
+            <div class="field"><label for="bkEmail">Email (optional)</label><input id="bkEmail" name="email"
+                type="email" autocomplete="email"></div>
+            <p class="summary">Total: <b id="sumQty">1</b> × <b id="sumUnit">KSh 10</b> = <b class="total"
+                id="sumTotal">KSh 10</b></p>
+            <button type="button" class="btn btn-primary btn-block" id="bkToPay">Continue to payment →</button>
+          </section>
+
+          <!-- STEP 2 · PAYMENT — ★ numbers, QR & app link all live HERE ★ -->
+          <section id="bkS2" hidden>
+            <p class="amount-due">Amount to pay <b id="bkAmount">KSh 10</b> <button type="button" class="copy-btn"
+                data-copy="#bkAmount" data-digits aria-label="Copy amount"><svg class="ic">
+                  <use href="#i-copy" />
+                </svg></button></p>
+            <div class="pay-tabs" id="payTabs" role="group" aria-label="Payment method">
+              <button type="button" data-method="pochi" class="active">Pochi La Biashara</button>
+              <button type="button" data-method="till">Buy Goods Till</button>
+            </div>
+            <div class="pay-panel" id="payPochi">
+              <p class="pay-row">Pochi number: <b id="pochiNum">0769 882 553</b> <button type="button" class="copy-btn"
+                  data-copy="#pochiNum" data-digits aria-label="Copy pochi number"><svg class="ic">
+                    <use href="#i-copy" />
+                  </svg></button></p>
+              <p class="pay-how">M-PESA → Send Money → Pochi La Biashara → enter the number above → amount → confirm.
+              </p>
+            </div>
+            <div class="pay-panel" id="payTill" hidden>
+              <p class="pay-row">Till number: <b id="tillNum">4133994</b> <button type="button" class="copy-btn"
+                  data-copy="#tillNum" data-digits aria-label="Copy till number"><svg class="ic">
+                    <use href="#i-copy" />
+                  </svg></button></p>
+              <p class="pay-how">M-PESA → Lipa na M-PESA → Buy Goods and Services → Till 4133994 → amount → confirm.</p>
+            </div>
+
+            <!-- ★ SCAN TO PAY: replace the .qr-frame contents with your QR image, e.g.
+               <img src="https://ik.imagekit.io/vihigatimes/marketplace/mpesa-qr.png" alt="M-PESA payment QR code"> ★ -->
+            <figure class="qr-box">
+              <span class="qr-frame" id="qrFrame"><svg class="ic">
+                  <use href="#i-qr" />
+                </svg></span>
+              <figcaption><b>Scan to pay with M-PESA</b><small>Our official payment QR code will appear here soon. Until
+                  then, use the number above or the buttons below.</small></figcaption>
+            </figure>
+
+            <div class="pay-actions">
+              <!-- ★ Opens the M-PESA app directly (your Safaricom link) ★ -->
+              <a class="btn btn-primary btn-block" href="https://saf.cx/kWQpy" target="_blank" rel="noopener"><svg
+                  class="ic">
+                  <use href="#i-phone" />
+                </svg> Open M-PESA App to Pay</a>
+              <button type="button" class="btn btn-outline btn-block" data-prompt><svg class="ic">
+                  <use href="#i-bolt" />
+                </svg> Prefer a prompt? Get prompted to pay</button>
+            </div>
+
+            <ol class="pay-steps">
+              <li>Pay the exact amount using Pochi, Till, QR or the M-PESA app.</li>
+              <li>Keep the M-PESA confirmation message.</li>
+              <li>Enter its code and upload a screenshot on the next step.</li>
+            </ol>
+            <p class="ref-box">Your booking reference: <b id="bkRef">—</b> <button type="button" class="copy-btn"
+                data-copy="#bkRef" aria-label="Copy reference"><svg class="ic">
+                  <use href="#i-copy" />
+                </svg></button></p>
+            <div class="btn-row"><button type="button" class="btn btn-ghost" id="bkBack1">← Back</button><button
+                type="button" class="btn btn-primary" id="bkToConfirm">I have paid →</button></div>
+          </section>
+
+          <!-- STEP 3 -->
+          <section id="bkS3" hidden>
+            <p class="summary small-sum"><b id="cfPkg">Cards</b> · <b id="cfQty">1</b> · <b id="cfAmount">KSh 10</b> ·
+              <b id="cfMethod">Pochi La Biashara</b></p>
+            <div class="field"><label for="bkCode">M-PESA confirmation code (10 characters)</label><input id="bkCode"
+                name="mpesa_code" maxlength="10" placeholder="e.g. SAK31H9XYZ" required></div>
+            <div class="field"><label for="bkShot">Payment screenshot</label><input id="bkShot"
+                name="payment_screenshot" type="file" accept="image/*" required><img id="bkShotPreview"
+                class="shot-preview" alt="Payment screenshot preview" hidden><small id="bkShotName"
+                class="muted"></small></div>
+            <div class="field"><label for="bkProducts">Product(s) for your card(s) — one per line</label><textarea
+                id="bkProducts" name="products" rows="3" placeholder="e.g. Fresh kale — KSh 20/bunch"></textarea></div>
+            <p class="form-error" id="bkError" hidden>Something went wrong sending your booking. Please try again, or
+              WhatsApp your payment screenshot + reference to 0769 882 553.</p>
+            <div class="btn-row"><button type="button" class="btn btn-ghost" id="bkBack2">← Back</button><button
+                type="submit" class="btn btn-primary" id="bkSubmit" data-loading-text="Sending…"><span
+                  class="btn-label">Submit booking</span></button></div>
+          </section>
+        </form>
+        <section class="success" id="bkSuccess" hidden>
+          <span class="success-ic"><svg class="ic">
+              <use href="#i-check" />
+            </svg></span>
+          <h3>Booking received!</h3>
+          <p>Reference: <b id="okRef"></b></p>
+          <p class="muted">Our team will verify your payment and activate your listing. You can also send your
+            confirmation directly on WhatsApp.</p>
+          <a class="btn btn-wa btn-block" id="okWa" href="https://wa.me/254769882553"><svg class="ic">
+              <use href="#i-wa" />
+            </svg> Confirm on WhatsApp</a>
+          <button class="btn btn-ghost btn-block" data-close>Done</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ M-PESA PROMPT REQUEST MODAL ══════════ -->
+  <div class="modal" id="promptModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <header class="modal-head">
+        <h2 id="pmTitle">Get M-PESA Prompt</h2><button class="icon-btn" data-close aria-label="Close"><svg class="ic">
+            <use href="#i-x" />
+          </svg></button>
+      </header>
+      <div class="modal-body">
+        <p class="muted small">Enter your details and our team will send an M-PESA payment prompt to your phone. Keep
+          your phone nearby and enter your PIN when prompted.</p>
+        <form id="pmForm" action="https://formsubmit.co/vihigamarketplaceteam@gmail.com" method="POST"
+          target="formSink">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_subject" value="M-PESA Prompt Request — Vihiga Marketplace">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+          <div class="field"><label for="pmName">Full names</label><input id="pmName" name="full_names"
+              autocomplete="name" required></div>
+          <div class="field"><label for="pmPhone">Number to be prompted</label><input id="pmPhone"
+              name="phone_to_prompt" type="tel" placeholder="07XX XXX XXX" autocomplete="tel" required></div>
+          <div class="field"><label for="pmPkg">Package</label>
+            <select id="pmPkg" name="package" required>
+              <option value="">Choose a package…</option>
+              <option value="Individual Card">Individual Card — KSh 10</option>
+              <option value="Mini Shop">Mini Shop — KSh 250</option>
+              <option value="General Shop">General Shop — KSh 500</option>
+              <option value="Business Directory Listing / Advertisement">Business Directory Listing / Advertisement
+              </option>
+            </select>
+          </div>
+          <p class="form-error" id="pmError" hidden>Could not send your request. Please try again or WhatsApp 0769 882
+            553.</p>
+          <button type="submit" class="btn btn-primary btn-block" id="pmSubmit" data-loading-text="Sending…"><span
+              class="btn-label">Request prompt</span></button>
+        </form>
+        <section class="success" id="pmSuccess" hidden>
+          <span class="success-ic"><svg class="ic">
+              <use href="#i-check" />
+            </svg></span>
+          <h3>Request sent successfully!</h3>
+          <p>Our team will send the M-PESA prompt to <b id="pmOkPhone"></b> shortly.</p>
+          <p class="muted">Keep your phone unlocked and enter your PIN when prompted. After paying, share your
+            confirmation on WhatsApp for fast activation.</p>
+          <a class="btn btn-wa btn-block" id="pmWa" href="https://wa.me/254769882553"><svg class="ic">
+              <use href="#i-wa" />
+            </svg> Notify us on WhatsApp</a>
+          <button class="btn btn-ghost btn-block" data-close>Done</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ PRODUCT UPLOAD MODAL ══════════ -->
+  <div class="modal" id="uploadModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="upTitle">
+      <header class="modal-head">
+        <h2 id="upTitle">Submit product details</h2><button class="icon-btn" data-close aria-label="Close"><svg
+            class="ic">
+            <use href="#i-x" />
+          </svg></button>
+      </header>
+      <div class="modal-body">
+        <!-- ★ BULK-UPLOAD NOTICE ★ -->
+        <p class="notice"><svg class="ic">
+            <use href="#i-upload" />
+          </svg><span><b>Many products?</b> This form accepts up to <b>5 photos / 8&nbsp;MB</b> (security, budget &amp;
+            compatibility limits). For bulk uploads contact us directly: <a
+              href="https://wa.me/254769882553?text=Hello%2C%20I%20have%20many%20products%20to%20upload.">WhatsApp</a> ·
+            <a href="sms:+254769882553">SMS</a> · <a href="tel:+254769882553">Call 0769 882 553</a>.</span></p>
+        <p class="muted small">For approved bookings: send your product info and photos. Photos are auto-compressed on
+          your device before sending.</p>
+        <form id="upForm" action="https://formsubmit.co/vihigamarketplaceteam@gmail.com" method="POST"
+          enctype="multipart/form-data" target="formSink">
+          <input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_subject" value="Product Submission — Vihiga Marketplace">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+          <div class="field"><label for="upRef">Booking reference</label><input id="upRef" name="booking_reference"
+              placeholder="VT-XXXXX-XXX" required></div>
+          <div class="field"><label for="upPkg">Package type</label><select id="upPkg" name="package_type">
+              <option value="cards">Individual card</option>
+              <option value="mini">Mini Shop</option>
+              <option value="general">General Shop</option>
+            </select></div>
+          <div class="field"><label for="upCat">Category</label><select id="upCat" name="category" required>
+              <option value="">Choose…</option>
+              <option value="agriculture">Agriculture</option>
+              <option value="electronics">Electronics</option>
+              <option value="fashion">Fashion &amp; Boutiques</option>
+              <option value="furniture">Furniture</option>
+              <option value="construction">Construction</option>
+              <option value="beauty">Beauty</option>
+              <option value="food">Food</option>
+              <option value="automotive">Automotive</option>
+              <option value="education">Education</option>
+              <option value="transport">Transport</option>
+              <option value="other-businesses">Other Businesses</option>
+              <option value="services">Services</option>
+              <option value="shops">Shops</option>
+            </select></div>
+          <div class="field"><label for="upTitle">Product title</label><input id="upTitle" name="product_title"
+              required></div>
+          <div class="field"><label for="upPrice">Price (e.g. "KSh 20 / bunch")</label><input id="upPrice" name="price"
+              required></div>
+          <div class="field"><label for="upLocation">Location / town</label><input id="upLocation" name="location"
+              placeholder="e.g. Mbale, Vihiga" required></div>
+          <div class="field"><label for="upDesc">Short description</label><textarea id="upDesc" name="description"
+              rows="3"></textarea></div>
+          <div class="field"><label for="upSeller">Seller / business name</label><input id="upSeller" name="seller_name"
+              required></div>
+          <div class="field"><label for="upPhone">WhatsApp phone</label><input id="upPhone" name="phone" type="tel"
+              placeholder="07XX XXX XXX" required></div>
+          <div class="field"><label for="upPhotos">Photos (up to 5)</label><input id="upPhotos" name="photos"
+              type="file" accept="image/*" multiple></div>
+          <div class="thumbs" id="photoGrid"></div>
+          <p class="form-error" id="photoErr" hidden>Too many photos or files too large. Maximum 5 photos, 8 MB total
+            after compression. For bulk uploads, WhatsApp 0769 882 553.</p>
+          <p class="summary"><b id="upPhotoCount">0</b> photo(s) · <b id="upSize">0 MB</b></p>
+          <p class="form-error" id="upError" hidden>Could not send. Please try again or WhatsApp your details to 0769
+            882 553.</p>
+          <button type="submit" class="btn btn-primary btn-block" id="upSubmit" data-loading-text="Sending…"><span
+              class="btn-label">Submit product</span></button>
+        </form>
+        <section class="success" id="upSuccess" hidden>
+          <span class="success-ic"><svg class="ic">
+              <use href="#i-check" />
+            </svg></span>
+          <h3>Product received!</h3>
+          <p class="muted">The team will review your photos and details, then publish your listing after verification.
+          </p>
+          <button class="btn btn-ghost btn-block" data-close>Done</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ RENEWAL MODAL ══════════ -->
+  <div class="modal" id="renewModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="rnTitle">
+      <header class="modal-head">
+        <h2 id="rnTitle">Renew advertising</h2><button class="icon-btn" data-close aria-label="Close"><svg class="ic">
+            <use href="#i-x" />
+          </svg></button>
+      </header>
+      <div class="modal-body">
+        <p class="muted small">Pay via Pochi La Biashara <b>0769882553</b> or Buy Goods Till <b>4133994</b>, then submit
+          this form.</p>
+        <form id="rnForm" action="https://formsubmit.co/vihigamarketplaceteam@gmail.com" method="POST"
+          enctype="multipart/form-data" target="formSink">
+          <input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_subject" value="Renewal — Vihiga Marketplace">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="renewal_reference" id="rnRefHidden">
+          <div class="field"><label for="rnPkg">Package to renew</label><select id="rnPkg" name="package">
+              <option value="cards" data-price="10">Individual cards · KSh 10 each</option>
+              <option value="mini" data-price="250">Mini Shop · KSh 250</option>
+              <option value="general" data-price="500">General Shop · KSh 500</option>
+            </select></div>
+          <div class="field" id="rnQtyRow"><label for="rnQty">Number of cards</label><input id="rnQty" name="quantity"
+              type="number" min="1" max="500" value="1"></div>
+          <div class="field"><label for="rnOldRef">Previous booking reference or space code</label><input id="rnOldRef"
+              name="previous_reference" placeholder="VT-XXXXX-XXX or AG-01" required></div>
+          <div class="field"><label for="rnName">Full name</label><input id="rnName" name="full_name" required></div>
+          <div class="field"><label for="rnPhone">Phone</label><input id="rnPhone" name="phone" type="tel" required>
+          </div>
+          <div class="field"><label for="rnCode">M-PESA confirmation code</label><input id="rnCode" name="mpesa_code"
+              maxlength="10" required></div>
+          <div class="field"><label for="rnShot">Payment screenshot</label><input id="rnShot" name="payment_screenshot"
+              type="file" accept="image/*" required><img id="rnShotPreview" class="shot-preview"
+              alt="Payment screenshot preview" hidden></div>
+          <p class="summary">Renewal total: <b class="total" id="rnTotal">KSh 10</b></p>
+          <p class="form-error" id="rnError" hidden>Could not send your renewal. Please try again or WhatsApp 0769 882
+            553.</p>
+          <button type="submit" class="btn btn-primary btn-block" id="rnSubmit" data-loading-text="Sending…"><span
+              class="btn-label">Submit renewal</span></button>
+        </form>
+        <section class="success" id="rnSuccess" hidden>
+          <span class="success-ic"><svg class="ic">
+              <use href="#i-check" />
+            </svg></span>
+          <h3>Renewal received!</h3>
+          <p>Reference: <b id="rnRef"></b></p>
+          <p class="muted">Your advertising period will be extended after manual verification.</p>
+          <button class="btn btn-ghost btn-block" data-close>Done</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ PRODUCT DETAILS MODAL ══════════ -->
+  <div class="modal" id="detailsModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="dtTitle">
+      <header class="modal-head"><span class="card-badge" id="dtBadge"></span><button class="icon-btn" data-close
+          aria-label="Close"><svg class="ic">
+            <use href="#i-x" />
+          </svg></button></header>
+      <div class="modal-body">
+        <img id="dtImg" class="dt-img" alt="" width="600" height="450">
+        <h2 id="dtTitle"></h2>
+        <p class="card-price" id="dtPrice"></p>
+        <p class="card-meta" id="dtMeta"></p>
+        <p id="dtDesc"></p>
+        <a class="btn btn-wa btn-block" id="dtWa" href="#"><svg class="ic">
+            <use href="#i-wa" />
+          </svg> WhatsApp seller</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ SHOP MODAL ══════════ -->
+  <div class="modal" id="shopModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="spName">
+      <header class="modal-head">
+        <h2 id="spName"></h2><button class="icon-btn" data-close aria-label="Close"><svg class="ic">
+            <use href="#i-x" />
+          </svg></button>
+      </header>
+      <div class="modal-body">
+        <p class="card-meta"><b id="spCat"></b> · <span id="spLoc"></span></p>
+        <p id="spDesc"></p>
+        <ul class="shop-products" id="spProducts" role="list"></ul>
+        <a class="btn btn-wa btn-block" id="spWa" href="#"><svg class="ic">
+            <use href="#i-wa" />
+          </svg> WhatsApp shop</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared hidden target for ALL form posts + toast -->
+  <iframe name="formSink" id="formSink" hidden title="Form submission target"></iframe>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ═══════════════════════════════════════════════════════════════
+       VIHIGA MARKETPLACE — EMBEDDED JS (functionality only)
+       All copy, prices, numbers & links live in the HTML above.
+       1 Helpers · 2 Toast/copy · 3 Modals · 4 Header · 5 Marketplace ·
+       6 Carousels · 7 Steps · 8 Form engine · 9 Booking · 10 Prompt ·
+       11 Upload · 12 Renewal · 13 Details/Shop · 14 Help FAB · 15 Init
+    ═══════════════════════════════════════════════════════════════ */
+    (function () {
+      'use strict';
+
+      /* ── 1 · HELPERS ── */
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+      var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var BEHAVIOR = REDUCED ? 'auto' : 'smooth';
+      var BATCH = 20, ROTATE_MS = 10000, AD_MS = 5000;
+      var MAX_PHOTOS = 5, MAX_RAW_MB = 10, MAX_TOTAL_MB = 8, IMG_DIM = 1280, IMG_Q = 0.82;
+
+      function money(n) { return 'KSh ' + Number(n).toLocaleString('en-KE'); }
+      function digits(v) { return String(v || '').replace(/\D/g, ''); }
+      function validPhone(v) { return /^(?:\+?254|0)(?:7|1)\d{8}$/.test(String(v || '').replace(/[\s-]/g, '')); }
+      function validCode(v) { return /^[A-Za-z0-9]{10}$/.test(String(v || '').trim()); }
+      function validEmail(v) { return v === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+      function mark(input, bad) { var f = input.closest('.field'); if (f) f.classList.toggle('invalid', bad); return !bad; }
+      function makeRef() {
+        var t = Date.now().toString(36).toUpperCase().slice(-5);
+        var r = Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3);
+        while (r.length < 3) r += 'X';
+        return 'VT-' + t + '-' + r;
+      }
+      // Admin WhatsApp read from the HTML link (single source of truth)
+      var ADMIN_WA = (($('#waAdminLink').href.match(/wa\.me\/(\d+)/) || [])[1]) || '254769882553';
+      function waLink(msg) { return 'https://wa.me/' + ADMIN_WA + '?text=' + encodeURIComponent(msg); }
+
+      /* ── 2 · TOAST & COPY ── */
+      var toastTimer;
+      function toast(msg) {
+        var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+        clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2800);
+      }
+      function copyText(value) {
+        if (!value) { toast('Nothing to copy yet.'); return; }
+        function ok() { toast('Copied: ' + value); }
+        function fallback() {
+          var ta = document.createElement('textarea'); ta.value = value;
+          ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); ok(); } catch (e) { toast('Copy manually: ' + value); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard) navigator.clipboard.writeText(value).then(ok, fallback); else fallback();
+      }
+
+      /* ── 3 · MODAL MANAGER ── */
+      var modalStack = [];
+      function openModal(id) {
+        var root = document.getElementById(id); if (!root) return;
+        if (modalStack.some(function (m) { return m.root === root; })) return;
+        modalStack.push({ root: root, lastFocus: document.activeElement });
+        root.style.zIndex = 200 + modalStack.length * 2;
+        root.hidden = false; document.body.classList.add('no-scroll');
+        requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('open'); }); });
+        var body = $('.modal-body', root); if (body) body.scrollTop = 0;
+        setTimeout(function () { var x = $('[data-close].icon-btn', root); if (x) x.focus(); }, 60);
+      }
+      function closeModal(root) {
+        var idx = modalStack.findIndex(function (m) { return m.root === root; });
+        if (idx === -1) return;
+        var entry = modalStack.splice(idx, 1)[0];
+        root.classList.remove('open');
+        setTimeout(function () { root.hidden = true; }, REDUCED ? 0 : 220);
+        if (!modalStack.length) document.body.classList.remove('no-scroll');
+        if (entry.lastFocus && entry.lastFocus.focus) entry.lastFocus.focus();
+        if (root.id === 'bookingModal' && bk.done) resetBooking();
+        if (root.id === 'promptModal' && pm.done) resetPrompt();
+        if (root.id === 'uploadModal' && up.done) resetUpload();
+        if (root.id === 'renewModal' && rn.done) resetRenew();
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (modalStack.length) { e.preventDefault(); closeModal(modalStack[modalStack.length - 1].root); return; }
+          if ($('#helpPanel').classList.contains('open')) closeHelp();
+          return;
+        }
+        if (e.key === 'Tab' && modalStack.length) {
+          var top = modalStack[modalStack.length - 1].root;
+          var f = $$('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])', top)
+            .filter(function (el) { return el.offsetParent !== null && !el.classList.contains('hp'); });
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+
+      /* Global click delegation — every action button in the HTML */
+      document.addEventListener('click', function (e) {
+        var el;
+        if ((el = e.target.closest('[data-close]'))) { var r = el.closest('.modal'); if (r) closeModal(r); return; }
+        if ((el = e.target.closest('[data-book]'))) {
+          var host = el.closest('.modal'); if (host) closeModal(host);
+          var slot = el.closest('.slot');
+          openBooking({
+            pkg: el.getAttribute('data-book'),
+            cat: el.getAttribute('data-book-cat') || (slot ? slot.getAttribute('data-category') : ''),
+            space: slot ? slot.getAttribute('data-space') : ''
+          });
+          closeMenu(); closeHelp(); return;
+        }
+        if ((el = e.target.closest('[data-prompt]'))) { openPrompt(); closeMenu(); closeHelp(); return; }
+        if ((el = e.target.closest('[data-open-upload]'))) { openModal('uploadModal'); closeMenu(); closeHelp(); return; }
+        if ((el = e.target.closest('[data-renew]'))) { openRenew(el.getAttribute('data-renew')); closeMenu(); closeHelp(); return; }
+        if ((el = e.target.closest('[data-copy]'))) {
+          var target = $(el.getAttribute('data-copy'));
+          var v = target ? target.textContent.trim() : '';
+          copyText(el.hasAttribute('data-digits') ? digits(v) : v); return;
+        }
+        if ((el = e.target.closest('[data-details]'))) { openDetails(el.closest('.card')); return; }
+        if ((el = e.target.closest('[data-shop]'))) { openShop(el.closest('.card')); return; }
+      });
+
+      /* ── 4 · HEADER ── */
+      var menuBtn = $('#menuBtn'), mobileMenu = $('#mobileMenu');
+      function closeMenu() { mobileMenu.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+      menuBtn.addEventListener('click', function () {
+        var open = mobileMenu.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', function (e) {
+        if (mobileMenu.classList.contains('open') && !e.target.closest('#mobileMenu') && !e.target.closest('#menuBtn')) closeMenu();
+      });
+      mobileMenu.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
+      addEventListener('scroll', function () { $('#siteHeader').classList.toggle('scrolled', scrollY > 8); }, { passive: true });
+      $('#headerSearchBtn').addEventListener('click', function () {
+        $('#searchInput').scrollIntoView({ behavior: BEHAVIOR, block: 'center' });
+        setTimeout(function () { $('#searchInput').focus(); }, REDUCED ? 0 : 350);
+      });
+
+      /* ── 5 · MARKETPLACE — cards authored in HTML; JS only shows/hides ── */
+      var chips = $$('#catTabs [data-cat]');
+      var CATS = chips.map(function (c) { return c.getAttribute('data-cat'); });
+      var LABEL = {}; chips.forEach(function (c) { LABEL[c.getAttribute('data-cat')] = c.textContent.trim(); });
+      var cards = $$('#marketGrid > article');
+      var byCat = {}, allOrder = [];
+      cards.forEach(function (c) {
+        var k = c.getAttribute('data-category');
+        (byCat[k] = byCat[k] || []).push(c);
+        c._hay = [k, LABEL[k] || '', c.getAttribute('data-space') || '', c.getAttribute('data-title') || '',
+          c.getAttribute('data-seller') || '', c.getAttribute('data-keywords') || '', c.textContent].join(' ').toLowerCase();
+      });
+      // Round-robin CSS order → "All Categories" mixes every category; DOM stays editable
+      (function () {
+        var lists = CATS.slice(1).map(function (k) { return byCat[k] || []; });
+        var max = Math.max.apply(null, lists.map(function (l) { return l.length; }));
+        var n = 0;
+        for (var i = 0; i < max; i++) lists.forEach(function (l) { if (l[i]) { l[i].style.order = n++; allOrder.push(l[i]); } });
+      })();
+      var promo = { cat: 'all', q: '', shown: BATCH, savedScroll: null };
+      function currentList() {
+        var base = promo.cat === 'all' ? allOrder : (byCat[promo.cat] || []);
+        return promo.q ? base.filter(function (c) { return c._hay.indexOf(promo.q) !== -1; }) : base;
+      }
+      function render() {
+        var list = currentList(), visible = list.slice(0, promo.shown);
+        cards.forEach(function (c) { c.hidden = visible.indexOf(c) === -1; });
+        $('#countShown').textContent = visible.length;
+        $('#countTotal').textContent = list.length;
+        $('#countCat').textContent = LABEL[promo.cat];
+        $('#viewMore').hidden = promo.shown >= list.length;
+        $('#viewLess').hidden = promo.shown <= BATCH;
+        $('#noResults').hidden = list.length !== 0;
+        $('#nrSearch').hidden = !promo.q; $('#nrCat').hidden = !!promo.q;
+        $('#nrQuery').textContent = $('#searchInput').value.trim();
+        $('#clearSearchBtn').hidden = !promo.q;
+      }
+      function setCat(cat) {
+        if (CATS.indexOf(cat) === -1) cat = 'all';
+        promo.cat = cat; promo.shown = BATCH; promo.savedScroll = null;
+        chips.forEach(function (b) {
+          var on = b.getAttribute('data-cat') === cat;
+          b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on));
+        });
+        render();
+      }
+      function keepChipVisible(cat) {
+        var strip = $('#catTabs'), chip = strip.querySelector('[data-cat="' + cat + '"]');
+        if (chip) strip.scrollTo({ left: Math.max(0, chip.offsetLeft - (strip.clientWidth - chip.offsetWidth) / 2), behavior: BEHAVIOR });
+      }
+      $('#catTabs').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-cat]');
+        if (b) { setCat(b.getAttribute('data-cat')); keepChipVisible(promo.cat); bump(); }
+      });
+      $('#viewMore').addEventListener('click', function () {
+        if (promo.savedScroll === null) promo.savedScroll = scrollY;
+        promo.shown += BATCH; render();
+      });
+      $('#viewLess').addEventListener('click', function () {
+        promo.shown = BATCH; render();
+        if (promo.savedScroll !== null) { scrollTo({ top: promo.savedScroll }); promo.savedScroll = null; }
+      });
+      var searchInput = $('#searchInput'), searchTimer;
+      function applySearch() { promo.q = searchInput.value.trim().toLowerCase(); promo.shown = BATCH; render(); }
+      $('#searchForm').addEventListener('submit', function (e) {
+        e.preventDefault(); applySearch(); bump();
+        $('#discover').scrollIntoView({ behavior: BEHAVIOR });
+      });
+      searchInput.addEventListener('input', function () {
+        $('#searchClear').classList.toggle('show', !!searchInput.value); bump();
+        clearTimeout(searchTimer); searchTimer = setTimeout(applySearch, 250);
+      });
+      function clearSearch() { searchInput.value = ''; $('#searchClear').classList.remove('show'); applySearch(); bump(); }
+      $('#searchClear').addEventListener('click', function () { clearSearch(); searchInput.focus(); });
+      $('#clearSearchBtn').addEventListener('click', clearSearch);
+
+      // Auto-browse toggle + idle rotation
+      var autoOn = !REDUCED, lastInteract = Date.now(), discoverInView = true;
+      function bump() { lastInteract = Date.now(); }
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) {
+        $('#catTabs').addEventListener(ev, bump, { passive: true });
+      });
+      addEventListener('scroll', bump, { passive: true });
+      if ('IntersectionObserver' in window)
+        new IntersectionObserver(function (en) { discoverInView = en[0].isIntersecting; }, { threshold: 0.1 }).observe($('#discover'));
+      $('#autoBtn').addEventListener('click', function () {
+        autoOn = !autoOn;
+        this.setAttribute('aria-pressed', String(autoOn));
+        $('#autoIcoPause').hidden = !autoOn; $('#autoIcoPlay').hidden = autoOn;
+        $('#autoTxt').textContent = autoOn ? 'Auto-browse on' : 'Auto-browse off';
+        bump();
+      });
+      setInterval(function () {
+        if (!autoOn || REDUCED || document.hidden || modalStack.length || promo.q || !discoverInView) return;
+        if (Date.now() - lastInteract < ROTATE_MS) return;
+        var next = CATS[(CATS.indexOf(promo.cat) + 1) % CATS.length];
+        setCat(next); keepChipVisible(next); lastInteract = Date.now();
+      }, 1000);
+
+      /* ── 6 · CAROUSELS (scroll-snap, no clones) ── */
+      function initRail(railId, prevId, nextId, nowId, autoplayMs) {
+        var rail = $(railId), slides = $$(':scope > article', rail);
+        if (slides.length < 2) return;
+        var hover = false, inView = true, step = 0;
+        function measure() {
+          var gap = parseFloat(getComputedStyle(rail).columnGap || getComputedStyle(rail).gap) || 16;
+          step = slides[0].offsetWidth + gap;
+        }
+        function index() { return Math.min(slides.length - 1, Math.round(rail.scrollLeft / step)); }
+        function go(i) { rail.scrollTo({ left: ((i + slides.length) % slides.length) * step, behavior: BEHAVIOR }); }
+        measure(); addEventListener('resize', measure);
+        rail.addEventListener('scroll', function () { $(nowId).textContent = index() + 1; }, { passive: true });
+        $(prevId).addEventListener('click', function () { go(index() - 1); bump(); });
+        $(nextId).addEventListener('click', function () { go(index() + 1); bump(); });
+        rail.addEventListener('pointerenter', function () { hover = true; });
+        rail.addEventListener('pointerleave', function () { hover = false; });
+        rail.addEventListener('touchstart', bump, { passive: true });
+        if ('IntersectionObserver' in window)
+          new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }, { threshold: 0.2 }).observe(rail);
+        if (autoplayMs) setInterval(function () {
+          if (!autoOn || REDUCED || hover || !inView || document.hidden || modalStack.length) return;
+          if (Date.now() - lastInteract < autoplayMs) return;
+          go(index() + 1); lastInteract = Date.now();
+        }, 1000);
+      }
+
+      /* ── 7 · HOW-IT-WORKS highlight ── */
+      function setHow(step) {
+        $$('#howSteps li').forEach(function (li) {
+          var n = +li.getAttribute('data-step');
+          li.classList.toggle('done', n < step);
+          li.classList.toggle('active', n === step);
+        });
+      }
+
+      /* ── 8 · FORM ENGINE — native multipart POST into hidden iframe.
+         Photos compressed on-device, swapped into inputs via DataTransfer. ── */
+      var pending = null;
+      $('#formSink').addEventListener('load', function () {
+        if (!pending) return;
+        var p = pending; pending = null; clearTimeout(p.timer); p.onOk();
+      });
+      function sendForm(form, btn, onOk, onErr) {
+        var label = $('.btn-label', btn), original = label.textContent;
+        btn.classList.add('loading'); btn.disabled = true;
+        label.textContent = btn.getAttribute('data-loading-text') || 'Sending…';
+        function restore() { btn.classList.remove('loading'); btn.disabled = false; label.textContent = original; }
+        pending = {
+          onOk: function () { restore(); onOk(); },
+          onErr: function () { restore(); onErr(); },
+          timer: setTimeout(function () { if (pending) { pending = null; restore(); onErr(); } }, 25000)
+        };
+        form.submit();
+      }
+      function compressImage(file) {
+        return new Promise(function (resolve, reject) {
+          var url = URL.createObjectURL(file), img = new Image();
+          img.onload = function () {
+            var s = Math.min(1, IMG_DIM / Math.max(img.width, img.height));
+            var c = document.createElement('canvas');
+            c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            URL.revokeObjectURL(url);
+            c.toBlob(function (b) {
+              b ? resolve(new File([b], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }))
+                : reject(new Error('compress'));
+            }, 'image/jpeg', IMG_Q);
+          };
+          img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('read')); };
+          img.src = url;
+        });
+      }
+      function swapFiles(input, files) {
+        try { var dt = new DataTransfer(); files.forEach(function (f) { dt.items.add(f); }); input.files = dt.files; }
+        catch (e) { /* older browser submits raw files */ }
+      }
+      function previewShot(input, img, nameEl) {
+        var f = input.files[0]; if (!f) return;
+        compressImage(f).then(function (cf) {
+          swapFiles(input, [cf]);
+          img.src = URL.createObjectURL(cf); img.hidden = false;
+          if (nameEl) nameEl.textContent = cf.name + ' · ' + (cf.size / 1024 / 1024).toFixed(2) + ' MB';
+        }).catch(function () { toast('Could not read that image — try another.'); });
+      }
+
+      /* ── 9 · BOOKING ── */
+      var bk = { ref: '', method: 'pochi', done: false };
+      function bkRadio() { return $('#bkForm input[name="package"]:checked'); }
+      function bkQty() {
+        if (bkRadio().value !== 'cards') return 1;
+        var custom = parseInt($('#bkQtyCustom').value, 10);
+        if (custom > 0) return Math.min(custom, 500);
+        var active = $('#bkQtyChips .qchip.active');
+        return active ? +active.getAttribute('data-qty') : 1;
+      }
+      function bkAmount() { return bkQty() * (+bkRadio().getAttribute('data-price')); }
+      function syncBooking() {
+        var isCards = bkRadio().value === 'cards', q = bkQty(), amt = bkAmount();
+        $('#bkQtyBlock').hidden = !isCards;
+        $('#bkPremium').hidden = !(isCards && q >= 11);
+        $('#sumQty').textContent = isCards ? q : '1 month';
+        $('#sumUnit').textContent = money(+bkRadio().getAttribute('data-price'));
+        $('#sumTotal').textContent = money(amt);
+        $('#bkAmount').textContent = money(amt);
+        $('#cfPkg').textContent = bkRadio().getAttribute('data-label');
+        $('#cfQty').textContent = isCards ? q + ' card(s)' : '1 month';
+        $('#cfAmount').textContent = money(amt);
+      }
+      function showBkStep(n) {
+        [1, 2, 3].forEach(function (i) { $('#bkS' + i).hidden = i !== n; });
+        $$('.bk-progress b').forEach(function (b) {
+          var p = +b.getAttribute('data-p');
+          b.classList.toggle('active', p === n); b.classList.toggle('done', p < n);
+        });
+        setHow(n + 1);
+        $('.modal-body', $('#bookingModal')).scrollTop = 0;
+      }
+      function setMethod(m) {
+        bk.method = m;
+        $$('#payTabs button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-method') === m); });
+        $('#payPochi').hidden = m !== 'pochi'; $('#payTill').hidden = m !== 'till';
+        $('#cfMethod').textContent = m === 'pochi' ? 'Pochi La Biashara' : 'Buy Goods Till';
+      }
+      function openBooking(opts) {
+        if (bk.done) resetBooking();
+        var radio = $('#bkForm input[name="package"][value="' + (opts.pkg || 'cards') + '"]');
+        if (radio) radio.checked = true;
+        if (opts.cat) $('#bkCat').value = opts.cat;
+        $('#bkSpaceRow').hidden = !opts.space;
+        $('#bkSpace').textContent = opts.space ? opts.space + ' · ' + (LABEL[opts.cat] || '') : '';
+        $('#hSpace').value = opts.space || '';
+        syncBooking(); showBkStep(1); setHow(2);
+        openModal('bookingModal');
+      }
+      function resetBooking() {
+        $('#bkForm').reset(); $('#bkForm').hidden = false; $('#bkSuccess').hidden = true;
+        $('#bkShotPreview').hidden = true; $('#bkShotName').textContent = '';
+        $('#bkError').hidden = true; bk.ref = ''; bk.done = false;
+        $$('#bkQtyChips .qchip').forEach(function (c, i) { c.classList.toggle('active', i === 0); });
+        syncBooking(); showBkStep(1);
+      }
+      $$('#bkForm input[name="package"]').forEach(function (r) { r.addEventListener('change', syncBooking); });
+      $('#bkQtyChips').addEventListener('click', function (e) {
+        var c = e.target.closest('.qchip'); if (!c) return;
+        $$('.qchip', this).forEach(function (x) { x.classList.remove('active'); });
+        c.classList.add('active'); $('#bkQtyCustom').value = ''; syncBooking();
+      });
+      $('#bkQtyCustom').addEventListener('input', function () {
+        $$('#bkQtyChips .qchip').forEach(function (x) { x.classList.remove('active'); });
+        syncBooking();
+      });
+      $('#bkToPay').addEventListener('click', function () {
+        var ok = true;
+        ok = mark($('#bkCat'), !$('#bkCat').value) && ok;
+        ok = mark($('#bkName'), $('#bkName').value.trim().length < 2) && ok;
+        ok = mark($('#bkPhone'), !validPhone($('#bkPhone').value)) && ok;
+        ok = mark($('#bkEmail'), !validEmail($('#bkEmail').value.trim())) && ok;
+        if (!ok) { toast('Please fix the highlighted fields.'); return; }
+        if (!bk.ref) bk.ref = makeRef();
+        $('#bkRef').textContent = bk.ref;
+        syncBooking(); showBkStep(2);
+      });
+      $('#payTabs').addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-method]');
+        if (b) setMethod(b.getAttribute('data-method'));
+      });
+      $('#bkBack1').addEventListener('click', function () { showBkStep(1); });
+      $('#bkToConfirm').addEventListener('click', function () { syncBooking(); showBkStep(3); });
+      $('#bkBack2').addEventListener('click', function () { showBkStep(2); });
+      $('#bkShot').addEventListener('change', function () { previewShot(this, $('#bkShotPreview'), $('#bkShotName')); });
+      $('#bkForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = true;
+        ok = mark($('#bkCode'), !validCode($('#bkCode').value)) && ok;
+        ok = mark($('#bkShot'), !$('#bkShot').files.length) && ok;
+        if (!ok) { toast('Enter the 10-character M-PESA code and attach your screenshot.'); return; }
+        $('#hRef').value = bk.ref;
+        $('#hQty').value = bkQty();
+        $('#hAmount').value = bkAmount();
+        $('#hMethod').value = bk.method;
+        $('#hSubject').value = 'Booking ' + bk.ref + ' — ' + bkRadio().getAttribute('data-label');
+        sendForm(this, $('#bkSubmit'), function () {
+          bk.done = true;
+          $('#bkForm').hidden = true; $('#bkSuccess').hidden = false;
+          $('#okRef').textContent = bk.ref;
+          $('#okWa').href = waLink('Hello Vihiga Times, I have paid ' + money(bkAmount()) + ' for ' +
+            bkRadio().getAttribute('data-label') + ' (' + bkQty() + '). Ref: ' + bk.ref + '. M-PESA: ' + $('#bkCode').value.trim().toUpperCase());
+          setHow(5); toast('Booking sent! Reference ' + bk.ref);
+        }, function () { $('#bkError').hidden = false; });
+      });
+
+      /* ── 10 · M-PESA PROMPT REQUEST ── */
+      var pm = { done: false };
+      function openPrompt() { if (pm.done) resetPrompt(); openModal('promptModal'); }
+      function resetPrompt() {
+        pm.done = false; $('#pmForm').reset(); $('#pmForm').hidden = false;
+        $('#pmSuccess').hidden = true; $('#pmError').hidden = true;
+      }
+      $('#pmForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = true;
+        ok = mark($('#pmName'), $('#pmName').value.trim().length < 2) && ok;
+        ok = mark($('#pmPhone'), !validPhone($('#pmPhone').value)) && ok;
+        ok = mark($('#pmPkg'), !$('#pmPkg').value) && ok;
+        if (!ok) { toast('Please fill your name, a valid phone number and choose a package.'); return; }
+        var pkg = $('#pmPkg').value, phone = $('#pmPhone').value.trim(), name = $('#pmName').value.trim();
+        sendForm(this, $('#pmSubmit'), function () {
+          pm.done = true;
+          $('#pmForm').hidden = true; $('#pmSuccess').hidden = false;
+          $('#pmOkPhone').textContent = phone;
+          $('#pmWa').href = waLink('Hello Vihiga Times, I requested an M-PESA prompt. Name: ' + name + '. Phone: ' + phone + '. Package: ' + pkg + '.');
+          toast('Prompt request sent!');
+        }, function () { $('#pmError').hidden = false; });
+      });
+
+      /* ── 11 · PRODUCT UPLOAD ── */
+      var up = { photos: [], done: false };
+      function renderThumbs() {
+        var grid = $('#photoGrid'); grid.innerHTML = '';
+        up.photos.forEach(function (p, i) {
+          var d = document.createElement('div'); d.className = 'thumb';
+          var img = document.createElement('img'); img.src = p.url; img.alt = 'Product photo ' + (i + 1);
+          var x = document.createElement('button'); x.type = 'button'; x.textContent = '✕';
+          x.setAttribute('aria-label', 'Remove photo ' + (i + 1));
+          x.addEventListener('click', function () { URL.revokeObjectURL(p.url); up.photos.splice(i, 1); renderThumbs(); });
+          d.appendChild(img); d.appendChild(x); grid.appendChild(d);
+        });
+        var total = up.photos.reduce(function (s, p) { return s + p.file.size; }, 0);
+        $('#upPhotoCount').textContent = up.photos.length;
+        $('#upSize').textContent = (total / 1024 / 1024).toFixed(2) + ' MB';
+        $('#photoErr').hidden = !(up.photos.length > MAX_PHOTOS || total > MAX_TOTAL_MB * 1024 * 1024);
+      }
+      $('#upPhotos').addEventListener('change', function () {
+        Array.prototype.slice.call(this.files).forEach(function (f) {
+          if (up.photos.length >= MAX_PHOTOS) { $('#photoErr').hidden = false; return; }
+          if (f.size > MAX_RAW_MB * 1024 * 1024) { toast('Skipped a file over 10 MB.'); return; }
+          compressImage(f).then(function (cf) {
+            up.photos.push({ file: cf, url: URL.createObjectURL(cf) }); renderThumbs();
+          }).catch(function () { toast('Could not read one image.'); });
+        });
+        this.value = '';
+      });
+      function resetUpload() {
+        up.photos.forEach(function (p) { URL.revokeObjectURL(p.url); });
+        up.photos = []; up.done = false;
+        $('#upForm').reset(); $('#upForm').hidden = false; $('#upSuccess').hidden = true;
+        $('#upError').hidden = true; renderThumbs();
+      }
+      $('#upForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = true;
+        ['#upRef', '#upCat', '#upTitle', '#upPrice', '#upLocation', '#upSeller'].forEach(function (s) {
+          ok = mark($(s), !$(s).value.trim()) && ok;
+        });
+        ok = mark($('#upPhone'), !validPhone($('#upPhone').value)) && ok;
+        if (!up.photos.length) { $('#photoErr').hidden = false; ok = false; }
+        if (!$('#photoErr').hidden) ok = false;
+        if (!ok) { toast('Complete the highlighted fields and add at least one photo.'); return; }
+        swapFiles($('#upPhotos'), up.photos.map(function (p) { return p.file; }));
+        sendForm(this, $('#upSubmit'), function () {
+          up.done = true; $('#upForm').hidden = true; $('#upSuccess').hidden = false;
+          toast('Product details sent for review!');
+        }, function () { $('#upError').hidden = false; });
+      });
+
+      /* ── 12 · RENEWAL ── */
+      var rn = { done: false };
+      function rnTotal() {
+        var opt = $('#rnPkg').selectedOptions[0];
+        var price = +opt.getAttribute('data-price');
+        var q = $('#rnPkg').value === 'cards' ? Math.max(1, Math.min(500, parseInt($('#rnQty').value, 10) || 1)) : 1;
+        $('#rnQtyRow').hidden = $('#rnPkg').value !== 'cards';
+        $('#rnTotal').textContent = money(price * q);
+      }
+      function openRenew(pkg) { if (rn.done) resetRenew(); $('#rnPkg').value = pkg || 'cards'; rnTotal(); openModal('renewModal'); }
+      function resetRenew() {
+        rn.done = false; $('#rnForm').reset(); $('#rnForm').hidden = false;
+        $('#rnSuccess').hidden = true; $('#rnError').hidden = true;
+        $('#rnShotPreview').hidden = true; rnTotal();
+      }
+      $('#rnPkg').addEventListener('change', rnTotal);
+      $('#rnQty').addEventListener('input', rnTotal);
+      $('#rnShot').addEventListener('change', function () { previewShot(this, $('#rnShotPreview')); });
+      $('#rnForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = true;
+        ok = mark($('#rnOldRef'), !$('#rnOldRef').value.trim()) && ok;
+        ok = mark($('#rnName'), $('#rnName').value.trim().length < 2) && ok;
+        ok = mark($('#rnPhone'), !validPhone($('#rnPhone').value)) && ok;
+        ok = mark($('#rnCode'), !validCode($('#rnCode').value)) && ok;
+        ok = mark($('#rnShot'), !$('#rnShot').files.length) && ok;
+        if (!ok) { toast('Please fix the highlighted fields.'); return; }
+        var ref = makeRef();
+        $('#rnRefHidden').value = ref;
+        sendForm(this, $('#rnSubmit'), function () {
+          rn.done = true; $('#rnForm').hidden = true; $('#rnSuccess').hidden = false;
+          $('#rnRef').textContent = ref; toast('Renewal sent! Reference ' + ref);
+        }, function () { $('#rnError').hidden = false; });
+      });
+
+      /* ── 13 · DETAILS & SHOP — populated FROM the card's HTML ── */
+      function openDetails(card) {
+        if (!card) return;
+        var img = $('img', card);
+        $('#dtImg').src = img ? img.src : ''; $('#dtImg').alt = img ? img.alt : '';
+        $('#dtBadge').textContent = LABEL[card.getAttribute('data-category')] || '';
+        $('#dtTitle').textContent = card.getAttribute('data-title') || $('h3', card).textContent;
+        $('#dtPrice').textContent = ($('.card-price', card) || {}).textContent || '';
+        $('#dtMeta').textContent = card.getAttribute('data-seller') || '';
+        $('#dtDesc').textContent = card.getAttribute('data-desc') || '';
+        var wa = $('.btn-wa', card); $('#dtWa').href = wa ? wa.href : waLink('Hello, I saw your listing on Vihiga Marketplace.');
+        openModal('detailsModal');
+      }
+      function openShop(card) {
+        if (!card) return;
+        $('#spName').textContent = card.getAttribute('data-seller') || '';
+        $('#spCat').textContent = LABEL[card.getAttribute('data-category')] || '';
+        $('#spLoc').textContent = card.getAttribute('data-location') || '';
+        $('#spDesc').textContent = card.getAttribute('data-desc') || '';
+        var list = $('#spProducts'); list.innerHTML = '';
+        $$('.shop-products li', card).forEach(function (li) { list.appendChild(li.cloneNode(true)); });
+        var wa = $('.btn-wa', card); $('#spWa').href = wa ? wa.href : waLink('Hello, I found your shop on Vihiga Marketplace.');
+        openModal('shopModal');
+      }
+
+      /* ── 14 · FLOATING HELP ── */
+      var helpFab = $('#helpFab'), helpPanel = $('#helpPanel');
+      function closeHelp() { helpPanel.classList.remove('open'); helpFab.setAttribute('aria-expanded', 'false'); }
+      helpFab.addEventListener('click', function () {
+        var open = helpPanel.classList.toggle('open');
+        helpFab.setAttribute('aria-expanded', String(open));
+      });
+      $('#helpClose').addEventListener('click', closeHelp);
+      document.addEventListener('click', function (e) {
+        if (helpPanel.classList.contains('open') && !e.target.closest('#helpPanel') && !e.target.closest('#helpFab')) closeHelp();
+      });
+      helpPanel.addEventListener('click', function (e) { if (e.target.closest('a')) closeHelp(); });
+
+      /* ── 15 · INIT ── */
+      setMethod('pochi');
+      render();
+      setHow(1);
+      syncBooking();
+      rnTotal();
+      initRail('#adRail', '#adPrev', '#adNext', '#adNow', AD_MS);
+      initRail('#pkgRail', '#pkgPrev', '#pkgNext', '#pkgNow', 0); // pricing: manual only
+    })();
+  </script>
+</body>
+
+</html>
