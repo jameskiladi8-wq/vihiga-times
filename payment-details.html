@@ -5,58 +5,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Official Vihiga Times Payment Centre: M-Pesa Till & Pochi la Biashara payments, bookings, payment confirmation, pricing, refunds and payment safety.">
+        content="Official Vihiga Times Payment Centre: M-Pesa Till & Pochi payments, 2027 advertising packages, marketplace bookings, payment confirmation, pricing, refunds and safety.">
     <meta name="theme-color" content="#102B24">
     <meta name="color-scheme" content="light">
     <title>Payment Centre — Vihiga Times</title>
 
     <!--
   ============================================================================
-  VIHIGA TIMES · OFFICIAL PAYMENT CENTRE  (v2 · fully responsive)
+  VIHIGA TIMES · OFFICIAL PAYMENT CENTRE  (v3)
   Single file: HTML + embedded CSS + embedded JS. No frameworks.
   Save as: payments/index.html
 
-  WHAT CHANGED IN v2
-  · No page overflow: fluid grids, clamp() type, minmax(0,1fr) everywhere.
-  · Payment methods / services / refunds become swipeable carousels on small
-    screens: PEEKING next card, edge fades, arrow buttons, dots and gentle
-    auto-scroll (pauses on any interaction; pause button included).
-  · New "Bookings & applications" hub: a grid of cards, each opening its own
-    form in a modal dialog, routed to the correct official inbox.
-  · Live payment details: Pochi la Biashara 0769882553 · Till 4133994.
-    Paybill shows "Not yet configured".
-  · WhatsApp floating button on ALL screens (opens the user's WhatsApp).
+  LIVE DATA IMPORTED (Dec 2026) from vihigatimes.co.ke
+  · Marketplace: Advertising card KSh 10/card/month · Mini shop KSh 100/month
+    (6 products) · General shop KSh 250/month (20 products). One-month
+    listings; live within hours after verification; 11+ cards unlock premium
+    placement & social promotion; renewal reminder 3 days before expiry
+    (reply RENEW, pay same amount); not live in 24h = fix or full refund;
+    refund requests within 48h; fees non-refundable once live.
+  · Advertising (2027 flat-rate rate card, 30 days): Starter KES 1,500 ·
+    Business KES 3,500 · Premium KES 7,500 · Platinum KES 15,000 · Custom
+    quoted. Paid links KES 1,500/link (rel="sponsored"). 17 individual
+    services. PAY ONLY AFTER REVIEW & APPROVAL. No guaranteed results.
+  · Contacts: WhatsApp / call / SMS 0769882553 · Till 4133994 ·
+    Pochi la Biashara 0769882553 · Paybill not yet configured.
 
-  HOW TO EDIT — search the word  UPDATE:
-  · Colours/sizes: ":root" tokens in the styles.
-  · Payment numbers: the .pay-number spans in section 01 (copy buttons read
-    whatever is displayed, so each number is edited in ONE place).
-  · WhatsApp / call number + emails + routing: CONFIG in the bottom script.
-  · Forms (fields, subjects, routing): FORMS config in the bottom script.
-  · Page links: search  UPDATE (links).
+  v3 CHANGES
+  · Modals are full-screen sheets: 100vw wide, 95vh tall, with a TICK close
+    button in a sticky header (always visible while scrolling the form).
+  · Payment card order: Till first, Pochi second, Paybill last. Horizontal
+    auto-scroll retained (pause button included).
+  · New 2027 Packages section with real prices; pricing table now OPENS THE
+    MATCHING FORM (with the package pre-selected) instead of external links.
+  · Bookings hub: 12 image cards + confirmation card. Background images are
+    embedded directly in the HTML as ultra-light SVG data URIs (~1KB each,
+    zero downloads). Every img has loading="lazy" decoding="async".
+    UPDATE: to use real photos, replace an img's src with your photo URL
+    (e.g. https://vihigatimes.co.ke/images/your-photo.webp) — lazy loading
+    and the dark overlay already handle the rest.
+  · 13 dialog forms incl. product upload (needs M-Pesa code), renewals
+    (routed), paid links, landing pages, artwork/design, collaborations.
 
-  FORMSUBMIT ROUTING (official inboxes)
-  · Marketplace product submissions, product cards, mini/general shops,
-    marketplace payment confirmations  -> vihigamarketplaceteam@gmail.com
-  · Advertising bookings, banner/ad-space inquiries, sponsored articles &
-    interviews, collaborations, their payment confirmations
-                                       -> advertisingteamvihigatimes@gmail.com
+  HOW TO EDIT — search  UPDATE:
+  · Colours/sizes: ":root" tokens. · Numbers: .pay-number spans (section 01).
+  · Contacts/emails/routing: CONFIG. · Forms/fields/prices: FORMS + the
+    packages/pricing HTML. · Card photos: the fc-bg img src values.
 
   GO-LIVE CHECKLIST
-  1. Confirm the recipient names shown by M-Pesa match the names on the cards.
-  2. Activate FormSubmit for BOTH inboxes: submit one test of each form;
-     click the activation email each inbox receives; then retest.
-  3. Replace placeholder page links (search UPDATE (links)).
-  4. Optional: create a thank-you page and uncomment "_next" in the dialog.
-  5. When Paybill is ready, follow the comment on the Paybill card.
-  6. Review refund policy + service terms (drafts) before launch.
-  7. NEVER collect M-Pesa PINs or OTPs. Verification stays manual.
+  1. Confirm M-Pesa recipient names match what the phone displays.
+  2. Activate FormSubmit for BOTH inboxes (one test per form type; click the
+     activation email in each inbox; retest).
+  3. Optional: uncomment "_next" in the dialog for a thank-you redirect.
+  4. When Paybill is ready, follow the comment on the Paybill card.
+  5. NEVER collect M-Pesa PINs or OTPs. Verification stays manual.
   ============================================================================
 -->
 
     <style>
         /* ==========================================================================
-   1) DESIGN TOKENS — UPDATE: retheme the whole page here.
+   1) DESIGN TOKENS — UPDATE: retheme here.
    ========================================================================== */
         :root {
             --forest: #102B24;
@@ -82,9 +89,7 @@
             --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
         }
 
-        /* ==========================================================================
-   2) BASE — fluid and overflow-proof. clamp() keeps type readable at 320px.
-   ========================================================================== */
+        /* 2) BASE — fluid, overflow-proof, clamp() type */
         *,
         *::before,
         *::after {
@@ -104,7 +109,6 @@
             overflow: hidden
         }
 
-        /* scroll lock while dialog is open */
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             font-size: clamp(13px, .3vw + 12.5px, 14px);
@@ -243,9 +247,23 @@
             width: 100%
         }
 
-        /* ==========================================================================
-   3) HEADER — sticky. UPDATE (links): nav destinations.
-   ========================================================================== */
+        /* Text-style button used inside the pricing table (opens forms, no links) */
+        .link-btn {
+            background: none;
+            border: 0;
+            padding: 0;
+            color: var(--green-dark);
+            font-weight: 700;
+            font-size: 12.5px;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+        .link-btn:hover {
+            text-decoration: underline
+        }
+
+        /* 3) HEADER */
         .site-header {
             position: sticky;
             top: 0;
@@ -370,9 +388,7 @@
             background: rgba(255, 255, 255, .06)
         }
 
-        /* ==========================================================================
-   4) HERO
-   ========================================================================== */
+        /* 4) HERO */
         .hero {
             position: relative;
             background: linear-gradient(135deg, var(--forest), var(--forest-2));
@@ -464,10 +480,7 @@
             color: var(--green-soft)
         }
 
-        /* ==========================================================================
-   5) STICKY QUICK NAV — scrollable chips; the scroll-spy auto-centres the
-   active chip as you read (auto-scroll navigation).
-   ========================================================================== */
+        /* 5) STICKY QUICK NAV (scroll-spy auto-centres the active chip) */
         .quicknav {
             position: sticky;
             top: var(--header-h);
@@ -511,9 +524,7 @@
             color: #fff
         }
 
-        /* ==========================================================================
-   6) SECTION SCAFFOLD — full-width professional grids, no wasted space
-   ========================================================================== */
+        /* 6) SECTION SCAFFOLD */
         main {
             padding: clamp(20px, 3vw, 28px) 0 40px
         }
@@ -581,10 +592,8 @@
             box-shadow: var(--shadow)
         }
 
-        /* ==========================================================================
-   7) CAROUSELS — mobile: swipe + snap + PEEK of the next card + edge fades
-      + arrows + dots (+ optional auto-scroll). ≥900px: clean grids.
-   ========================================================================== */
+        /* 7) CAROUSELS — mobile swipe + snap + PEEK + fades + arrows + dots (+auto).
+   ≥900px: grids. Payment carousel auto-scrolls; pause button provided. */
         .car-head {
             display: flex;
             align-items: flex-end;
@@ -656,7 +665,6 @@
             display: none
         }
 
-        /* PEEK: each card leaves ~52px of the next card visible at the right edge */
         .car-track>* {
             flex: 0 0 calc(100% - 52px);
             max-width: 330px;
@@ -687,7 +695,6 @@
             width: 18px
         }
 
-        /* Edge fades hint that more content exists (shared with tables) */
         .fade-x {
             position: relative
         }
@@ -768,9 +775,7 @@
             }
         }
 
-        /* ==========================================================================
-   8) PAYMENT CARDS — UPDATE numbers here (copy buttons follow automatically)
-   ========================================================================== */
+        /* 8) PAYMENT CARDS — order: Till, Pochi, Paybill. UPDATE numbers here. */
         .pay-card {
             background: var(--card);
             border: 1px solid var(--line);
@@ -986,7 +991,6 @@
             margin-top: 2px
         }
 
-        /* After-payment disclaimer: transaction code + WhatsApp/call + screenshot */
         .after-pay {
             display: flex;
             gap: 10px;
@@ -1013,7 +1017,6 @@
             margin-top: 10px
         }
 
-        /* "Already paid?" strip */
         .cta-strip {
             display: flex;
             align-items: center;
@@ -1039,10 +1042,9 @@
             color: var(--muted)
         }
 
-        /* ==========================================================================
-   9) SERVICE CARDS
-   ========================================================================== */
-        .svc-card {
+        /* 9) SERVICE + PACKAGE CARDS */
+        .svc-card,
+        .pkg-card {
             background: var(--card);
             border: 1px solid var(--line);
             border-radius: var(--radius);
@@ -1054,7 +1056,8 @@
             transition: transform .15s, border-color .15s
         }
 
-        .svc-card:hover {
+        .svc-card:hover,
+        .pkg-card:hover {
             transform: translateY(-2px);
             border-color: rgba(22, 131, 77, .4)
         }
@@ -1070,13 +1073,15 @@
             justify-content: center
         }
 
-        .svc-card h3 {
+        .svc-card h3,
+        .pkg-card h3 {
             font-size: 15px;
             font-weight: 800;
             color: var(--forest)
         }
 
-        .svc-card>p {
+        .svc-card>p,
+        .pkg-card>p {
             font-size: 12.5px;
             color: var(--muted)
         }
@@ -1103,14 +1108,109 @@
             background: var(--green)
         }
 
-        .svc-card .btn {
+        .svc-card .btn,
+        .pkg-card .btn {
             margin-top: auto
         }
 
-        /* ==========================================================================
-   10) BOOKINGS HUB — grid of cards; each opens its own dialog form.
-   2 columns on the smallest screens, 3 on desktop. Compact = no waste.
-   ========================================================================== */
+        .pkg-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px
+        }
+
+        .pkg-badge {
+            font-size: 9.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--amber-tint);
+            color: var(--amber-ink);
+            white-space: nowrap
+        }
+
+        .pkg-badge.best {
+            background: var(--green-tint);
+            color: var(--green-dark)
+        }
+
+        .pkg-price {
+            font-family: var(--mono);
+            font-size: clamp(18px, 3vw, 22px);
+            font-weight: 700;
+            color: var(--forest)
+        }
+
+        .pkg-price small {
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--muted)
+        }
+
+        .pkg-note {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 12px
+        }
+
+        .sizes {
+            margin-top: 12px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: var(--shadow)
+        }
+
+        .sizes summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 11px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--green-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .sizes summary::-webkit-details-marker {
+            display: none
+        }
+
+        .sizes summary::after {
+            content: "▾";
+            transition: transform .15s
+        }
+
+        .sizes[open] summary::after {
+            transform: rotate(180deg)
+        }
+
+        .sizes ul {
+            list-style: none;
+            padding: 0 14px 12px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 5px;
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        @media (min-width:640px) {
+            .sizes ul {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        .sizes strong {
+            color: var(--ink)
+        }
+
+        /* 10) BOOKINGS HUB — image-background cards (imgs embedded in HTML, lazy) */
         .forms-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1126,9 +1226,10 @@
 
         .form-card {
             position: relative;
+            overflow: hidden;
             text-align: left;
-            background: var(--card);
-            border: 1px solid var(--line);
+            background: var(--forest);
+            border: 1px solid rgba(255, 255, 255, .08);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
             padding: 13px;
@@ -1136,13 +1237,37 @@
             flex-direction: column;
             gap: 6px;
             cursor: pointer;
-            transition: transform .15s, border-color .15s;
-            min-width: 0
+            transition: transform .15s, box-shadow .15s;
+            min-width: 0;
+            min-height: 128px;
+            color: #fff
         }
 
         .form-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(22, 131, 77, .45)
+            box-shadow: 0 8px 22px rgba(16, 43, 36, .28)
+        }
+
+        .fc-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0
+        }
+
+        .form-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(16, 43, 36, .18), rgba(16, 43, 36, .6));
+            z-index: 0
+        }
+
+        .form-card>*:not(.fc-bg) {
+            position: relative;
+            z-index: 1
         }
 
         .fc-top {
@@ -1153,19 +1278,20 @@
         }
 
         .fc-icon {
-            width: 32px;
-            height: 32px;
+            width: 30px;
+            height: 30px;
             border-radius: 9px;
-            background: var(--green-tint);
-            color: var(--green-dark);
+            background: rgba(231, 243, 236, .16);
+            color: var(--green-soft);
             display: flex;
             align-items: center;
-            justify-content: center
+            justify-content: center;
+            border: 1px solid rgba(143, 216, 176, .3)
         }
 
         .fc-icon .icon {
-            width: 16px;
-            height: 16px
+            width: 15px;
+            height: 15px
         }
 
         .fc-team {
@@ -1180,26 +1306,26 @@
 
         .fc-team.mp {
             color: var(--green-dark);
-            background: var(--green-tint)
+            background: rgba(231, 243, 236, .92)
         }
 
         .fc-team.ad {
             color: var(--forest);
-            background: #E8EEEC
+            background: rgba(252, 244, 228, .92)
         }
 
         .fc-title {
             display: block;
             font-size: clamp(12.5px, 1.8vw, 13.5px);
             font-weight: 800;
-            color: var(--forest);
+            color: #fff;
             line-height: 1.3
         }
 
         .fc-desc {
             display: block;
             font-size: 11.5px;
-            color: var(--muted);
+            color: rgba(255, 255, 255, .82);
             line-height: 1.4
         }
 
@@ -1210,7 +1336,7 @@
             gap: 5px;
             font-size: 12px;
             font-weight: 700;
-            color: var(--green-dark)
+            color: var(--green-soft)
         }
 
         .fc-cta .icon {
@@ -1219,13 +1345,40 @@
         }
 
         .form-card.accent {
+            grid-column: 1/-1;
             background: linear-gradient(135deg, var(--green-tint), #F2FAF5);
-            border-color: rgba(22, 131, 77, .35)
+            border-color: rgba(22, 131, 77, .35);
+            color: var(--ink);
+            flex-direction: row;
+            align-items: center;
+            flex-wrap: wrap;
+            min-height: 0
         }
 
-        /* ==========================================================================
-   11) STEPS — compact grid cards (3-up desktop, 2-up tablet, list mobile)
-   ========================================================================== */
+        .form-card.accent::after {
+            display: none
+        }
+
+        .form-card.accent .fc-icon {
+            background: var(--green-tint);
+            color: var(--green-dark);
+            border-color: rgba(22, 131, 77, .3)
+        }
+
+        .form-card.accent .fc-title {
+            color: var(--forest)
+        }
+
+        .form-card.accent .fc-desc {
+            color: var(--muted)
+        }
+
+        .form-card.accent .fc-cta {
+            color: var(--green-dark);
+            margin: 0 0 0 auto
+        }
+
+        /* 11) STEPS */
         .steps-grid {
             list-style: none;
             display: grid;
@@ -1286,9 +1439,16 @@
             color: var(--muted)
         }
 
-        /* ==========================================================================
-   12) CONFIRM PANEL — buttons open the routed dialog / WhatsApp / call
-   ========================================================================== */
+        .flow-note {
+            font-size: 12px;
+            color: var(--amber-ink);
+            background: var(--amber-tint);
+            border-radius: var(--radius-sm);
+            padding: 8px 10px;
+            margin-top: 12px
+        }
+
+        /* 12) CONFIRM PANEL */
         .confirm-panel {
             padding: clamp(14px, 2.5vw, 20px)
         }
@@ -1315,9 +1475,7 @@
             color: var(--green)
         }
 
-        /* ==========================================================================
-   13) TABLES — contained horizontal scroll + arrows + fades when needed
-   ========================================================================== */
+        /* 13) TABLES — contained scroll + arrows + fades */
         .table-tools {
             display: none;
             align-items: center;
@@ -1355,7 +1513,6 @@
             min-width: 520px
         }
 
-        /* scrolls INSIDE the wrapper only */
         th {
             font-size: 11px;
             text-transform: uppercase;
@@ -1387,14 +1544,13 @@
             font-weight: 600
         }
 
-        td a {
-            font-weight: 700;
-            text-decoration: none;
-            white-space: nowrap
-        }
-
-        td a:hover {
-            text-decoration: underline
+        tr.group td {
+            background: var(--green-tint);
+            color: var(--green-dark);
+            font-weight: 800;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .8px
         }
 
         .table-note {
@@ -1403,9 +1559,7 @@
             margin-top: 10px
         }
 
-        /* ==========================================================================
-   14) REFUNDS / SAFETY / FAQ / SUPPORT
-   ========================================================================== */
+        /* 14) REFUNDS / SAFETY / FAQ / SUPPORT */
         .refund-card {
             background: var(--card);
             border: 1px solid var(--line);
@@ -1664,15 +1818,20 @@
         }
 
         /* ==========================================================================
-   15) DIALOG FORMS — one reusable modal; fields built from FORMS config
+   15) DIALOG — FULL-SCREEN SHEET: 100vw × 95vh, bottom-anchored.
+   The TICK close button sits in the sticky header, so it stays visible
+   while the user scrolls the form. Esc / backdrop click also close.
    ========================================================================== */
         dialog.form-dialog {
             border: 0;
-            border-radius: 16px;
             padding: 0;
-            width: min(560px, calc(100vw - 20px));
-            max-height: min(88vh, 760px);
-            box-shadow: 0 24px 64px rgba(16, 43, 36, .4);
+            width: 100vw;
+            height: 95vh;
+            max-width: 100vw;
+            max-height: 95vh;
+            margin: auto auto 0;
+            border-radius: 18px 18px 0 0;
+            box-shadow: 0 -12px 48px rgba(16, 43, 36, .4);
             background: var(--card);
             color: var(--ink);
             overflow-y: auto
@@ -1685,7 +1844,7 @@
         .dlg-head {
             position: sticky;
             top: 0;
-            z-index: 2;
+            z-index: 3;
             background: var(--forest);
             color: #fff;
             padding: 13px 16px;
@@ -1708,26 +1867,40 @@
             overflow-wrap: anywhere
         }
 
+        /* TICK close button — always visible (sticky header) */
         .dlg-close {
             flex: 0 0 auto;
-            width: 32px;
-            height: 32px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, .3);
-            background: none;
+            border: 0;
+            background: var(--green);
             color: #fff;
             cursor: pointer;
             display: flex;
             align-items: center;
-            justify-content: center
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .25)
         }
 
         .dlg-close:hover {
-            background: rgba(255, 255, 255, .12)
+            background: var(--green-dark)
+        }
+
+        .dlg-close .icon {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2.5
+        }
+
+        .dlg-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            width: 100%
         }
 
         .dlg-body {
-            padding: 16px
+            padding: 16px 16px 28px
         }
 
         .dlg-intro {
@@ -1846,11 +2019,7 @@
             overflow: hidden
         }
 
-        /* honeypot */
-
-        /* ==========================================================================
-   16) FOOTER + FLOATING BUTTONS + TOAST
-   ========================================================================== */
+        /* 16) FOOTER + FABs + TOAST */
         .site-footer {
             background: var(--forest);
             color: #fff;
@@ -1953,7 +2122,6 @@
             color: #fff
         }
 
-        /* WhatsApp: ALL screens */
         .fab-wa:hover {
             background: #178F49
         }
@@ -2004,7 +2172,7 @@
             transform: none
         }
 
-        /* 17) Small-screen refinements + reduced motion */
+        /* 17) Small screens + reduced motion */
         @media (max-width:860px) {
             :root {
                 --header-h: 54px
@@ -2027,8 +2195,6 @@
             .site-footer {
                 padding-bottom: 88px
             }
-
-            /* keep FABs off footer content */
         }
 
         @media (prefers-reduced-motion:reduce) {
@@ -2048,8 +2214,7 @@
 
 <body>
 
-    <!-- SVG ICON SPRITE: all icons live here once; reuse with <use href="#i-check">.
-     UPDATE: to swap an icon, replace the paths inside its symbol block. -->
+    <!-- SVG ICON SPRITE (shared icons; reuse with <use href="#i-check">) -->
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
         <symbol id="i-check" viewBox="0 0 24 24">
             <path d="M20 6L9 17l-5-5" />
@@ -2149,22 +2314,47 @@
         <symbol id="i-play" viewBox="0 0 24 24">
             <path d="M8 5v14l11-7z" />
         </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24">
+            <path d="M12 16V4" />
+            <path d="M6 10l6-6 6 6" />
+            <path d="M4 20h16" />
+        </symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+        </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </symbol>
+        <symbol id="i-image" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+        </symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24">
+            <path d="M23 4v6h-6" />
+            <path d="M1 20v-6h6" />
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10" />
+            <path d="M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+        </symbol>
     </svg>
 
     <a class="skip-link" href="#pay">Skip to payment methods</a>
 
-    <!-- ================= HEADER =================
-     UPDATE (links): point Home / Marketplace / Advertise to real pages. -->
+    <!-- ================= HEADER (real site links) ================= -->
     <header class="site-header">
         <div class="container header-inner">
-            <a class="brand" href="/">
+            <a class="brand" href="https://vihigatimes.co.ke/">
                 <span class="brand-word">VIHIGA <span>TIMES</span></span>
                 <span class="brand-tag">Payment Centre</span>
             </a>
             <nav class="nav-desktop" aria-label="Site">
-                <a href="/">Home</a>
-                <a href="/marketplace/">Marketplace</a>
-                <a href="/advertise/">Advertise</a>
+                <a href="https://vihigatimes.co.ke/">Home</a>
+                <a href="https://vihigatimes.co.ke/vihiga-market-place/index.html">Marketplace</a>
+                <a href="https://vihigatimes.co.ke/advertise.html">Advertise</a>
                 <button class="btn btn-primary btn-sm" type="button" data-form="confirmation">Confirm payment</button>
             </nav>
             <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu"
@@ -2178,9 +2368,9 @@
             </button>
         </div>
         <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
-            <a href="/">Home</a>
-            <a href="/marketplace/">Marketplace</a>
-            <a href="/advertise/">Advertise</a>
+            <a href="https://vihigatimes.co.ke/">Home</a>
+            <a href="https://vihigatimes.co.ke/vihiga-market-place/index.html">Marketplace</a>
+            <a href="https://vihigatimes.co.ke/advertise.html">Advertise</a>
             <a href="#confirm">Confirm a payment</a>
         </nav>
     </header>
@@ -2190,8 +2380,8 @@
         <div class="container">
             <p class="hero-eyebrow">Vihiga Times · Official Payment Centre</p>
             <h1>Payments made simple.</h1>
-            <p class="hero-sub">Your central guide to payments, purchases, advertising and business services on Vihiga
-                Times — where to pay, what you can buy, how to confirm, and how you are protected.</p>
+            <p class="hero-sub">Book marketplace listings from KSh 10, run 30-day advertising campaigns from KES 1,500,
+                pay via M-Pesa, and confirm with your transaction code — all in one place.</p>
             <div class="hero-chips">
                 <span class="chip"><svg class="icon">
                         <use href="#i-check" />
@@ -2218,6 +2408,7 @@
         <div class="container quicknav-inner" id="quicknavInner">
             <a class="qchip" href="#pay">Pay us</a>
             <a class="qchip" href="#services">Services</a>
+            <a class="qchip" href="#packages">Packages</a>
             <a class="qchip" href="#book">Book</a>
             <a class="qchip" href="#steps">Steps</a>
             <a class="qchip" href="#confirm">Confirm</a>
@@ -2232,7 +2423,7 @@
     <main class="container" id="main">
 
         <!-- ============ 01 · PAY US ============
-       Carousel on mobile (peek + arrows + dots + auto-scroll), 3-grid ≥900px.
+       ORDER: Till first, Pochi second, Paybill last. Auto-scroll retained.
        UPDATE: numbers live in the .pay-number spans; copy buttons follow. -->
         <section id="pay" data-carousel data-cols="3" data-autoplay="true">
             <p class="sec-kicker">01 · Pay us</p>
@@ -2267,42 +2458,7 @@
             <div class="car-shell fade-x">
                 <div class="car-track" tabindex="0" aria-label="Payment methods, swipe or use arrows">
 
-                    <!-- CARD 1: POCHI LA BIASHARA (also the WhatsApp / call line) -->
-                    <article class="pay-card" data-channel="pochi">
-                        <div class="pay-top">
-                            <span class="pay-type">Pochi</span>
-                            <span class="status-pill on">Active</span>
-                        </div>
-                        <h3 class="pay-name">M-Pesa Pochi la Biashara</h3>
-                        <p class="pay-label">Business phone number</p>
-                        <div class="pay-row">
-                            <span class="pay-number">0769 882 553</span>
-                            <!-- UPDATE: Pochi number (copy strips spaces) -->
-                            <button type="button" class="copy-btn" data-copy-label="Pochi number"
-                                aria-label="Copy Pochi la Biashara number">
-                                <svg class="icon">
-                                    <use href="#i-copy" />
-                                </svg><span class="copy-label">Copy</span>
-                            </button>
-                        </div>
-                        <!-- UPDATE: recipient must match EXACTLY what M-Pesa displays -->
-                        <p class="pay-meta">Recipient: <strong>Vihiga Times</strong></p>
-                        <details class="pay-how">
-                            <summary>How to pay</summary>
-                            <ol>
-                                <li>Open M-Pesa on your phone.</li>
-                                <li>Select <strong>Lipa na M-Pesa</strong>, then <strong>Pochi la Biashara</strong>.
-                                </li>
-                                <li>Enter the business number shown above.</li>
-                                <li>Enter the agreed amount, then your M-Pesa PIN, and confirm.</li>
-                                <li>Keep the confirmation SMS.</li>
-                            </ol>
-                            <p class="pay-note">You can also use Send Money to this number. Any charge is shown on your
-                                phone before you confirm.</p>
-                        </details>
-                    </article>
-
-                    <!-- CARD 2: BUY GOODS TILL -->
+                    <!-- CARD 1: BUY GOODS TILL (first, as requested) -->
                     <article class="pay-card" data-channel="till">
                         <div class="pay-top">
                             <span class="pay-type">Till</span>
@@ -2336,13 +2492,46 @@
                         </details>
                     </article>
 
-                    <!-- CARD 3: PAYBILL — NOT YET CONFIGURED
-             TO ACTIVATE LATER: remove "is-inactive" from the article, change
-             the pill to class="status-pill on" with text "Active", replace the
-             .pay-number.pending span with a normal .pay-number span holding
-             the real business number, remove "disabled" from the copy button,
-             and swap the note below for a details block like the other cards
-             (Lipa na M-Pesa > Pay Bill > business number > account number). -->
+                    <!-- CARD 2: POCHI LA BIASHARA (also the WhatsApp / call line) -->
+                    <article class="pay-card" data-channel="pochi">
+                        <div class="pay-top">
+                            <span class="pay-type">Pochi</span>
+                            <span class="status-pill on">Active</span>
+                        </div>
+                        <h3 class="pay-name">M-Pesa Pochi la Biashara</h3>
+                        <p class="pay-label">Business phone number</p>
+                        <div class="pay-row">
+                            <span class="pay-number">0769 882 553</span> <!-- UPDATE: Pochi number -->
+                            <button type="button" class="copy-btn" data-copy-label="Pochi number"
+                                aria-label="Copy Pochi la Biashara number">
+                                <svg class="icon">
+                                    <use href="#i-copy" />
+                                </svg><span class="copy-label">Copy</span>
+                            </button>
+                        </div>
+                        <p class="pay-meta">Recipient: <strong>Vihiga Times</strong></p>
+                        <!-- UPDATE: exact registered name -->
+                        <details class="pay-how">
+                            <summary>How to pay</summary>
+                            <ol>
+                                <li>Open M-Pesa on your phone.</li>
+                                <li>Select <strong>Lipa na M-Pesa</strong>, then <strong>Pochi la Biashara</strong>.
+                                </li>
+                                <li>Enter the business number shown above.</li>
+                                <li>Enter the agreed amount, then your M-Pesa PIN, and confirm.</li>
+                                <li>Keep the confirmation SMS.</li>
+                            </ol>
+                            <p class="pay-note">You can also use Send Money to this number. Any charge is shown before
+                                you confirm.</p>
+                        </details>
+                    </article>
+
+                    <!-- CARD 3: PAYBILL — NOT YET CONFIGURED (last)
+             TO ACTIVATE LATER: remove "is-inactive", set the pill to
+             class="status-pill on" text "Active", replace the pending span
+             with a normal .pay-number holding the business number, remove
+             "disabled" from the copy button, and add a pay-how details block
+             (Lipa na M-Pesa > Pay Bill > business no > account no > amount). -->
                     <article class="pay-card is-inactive" data-channel="paybill">
                         <div class="pay-top">
                             <span class="pay-type">Paybill</span>
@@ -2365,24 +2554,24 @@
 
                 </div>
             </div>
-            <div class="car-dots" aria-hidden="false"></div>
+            <div class="car-dots"></div>
 
             <p class="pay-verify"><svg class="icon">
                     <use href="#i-shield" />
-                </svg> Always confirm the recipient name on your phone matches the names above before completing
-                payment. Charges follow Safaricom's current M-Pesa tariff.</p>
+                </svg> Always confirm the recipient name on your phone matches the names above. Charges follow
+                Safaricom's current M-Pesa tariff.</p>
 
-            <!-- AFTER-PAYMENT DISCLAIMER (transaction code + WhatsApp/call + screenshot) -->
+            <!-- AFTER-PAYMENT DISCLAIMER -->
             <div class="after-pay">
                 <svg class="icon">
                     <use href="#i-alert" />
                 </svg>
                 <div>
                     <strong>After paying:</strong> send your confirmation using the <strong>transaction code from your
-                        M-Pesa message</strong> — via the Payment Confirmation form or WhatsApp. If possible, you can
-                    also contact us directly on WhatsApp or call <strong>0769882553</strong>, and even send a screenshot
-                    of the M-Pesa message. A screenshot alone is not proof of payment; we verify using the transaction
-                    code.
+                        M-Pesa message</strong> — via the Payment Confirmation form or WhatsApp. If possible, contact us
+                    directly on WhatsApp or call <strong>0769882553</strong>, and even send a screenshot of the M-Pesa
+                    message. A screenshot alone is not proof of payment; we verify using the transaction code.
+                    <strong>Advertising customers:</strong> pay only after your advert is reviewed and approved.
                     <div class="ap-actions">
                         <button type="button" class="btn btn-primary btn-sm" data-form="confirmation">Confirm with
                             transaction code</button>
@@ -2409,8 +2598,7 @@
                 </svg></button>
         </div>
 
-        <!-- ============ 02 · SERVICES ============
-       Carousel on mobile, 2x2 / 4-grid on desktop. Buttons open forms. -->
+        <!-- ============ 02 · SERVICES ============ -->
         <section id="services" data-carousel data-cols="4">
             <p class="sec-kicker">02 · Purchases</p>
             <div class="car-head">
@@ -2426,11 +2614,10 @@
                         </svg></button>
                 </div>
             </div>
-            <p class="sec-sub">Each card opens the matching booking form. More forms are in the Bookings hub below.</p>
-
+            <p class="sec-sub">Each card opens the matching booking form. All 13 forms are in the Bookings hub below.
+            </p>
             <div class="car-shell fade-x">
                 <div class="car-track" tabindex="0" aria-label="Service categories, swipe or use arrows">
-
                     <article class="svc-card">
                         <div class="svc-icon"><svg class="icon">
                                 <use href="#i-bag" />
@@ -2438,63 +2625,60 @@
                         <h3>Marketplace</h3>
                         <p>Shops, products and listing services.</p>
                         <ul class="svc-list">
-                            <li>Individual product cards</li>
-                            <li>Mini &amp; general shop listings</li>
-                            <li>Sponsored products &amp; promotion</li>
-                            <li>Business &amp; service directory</li>
+                            <li>Advertising cards · KSh 10/month</li>
+                            <li>Mini shops (6 products) · KSh 100</li>
+                            <li>General shops (20 products) · KSh 250</li>
+                            <li>Product upload after payment</li>
                         </ul>
-                        <button type="button" class="btn btn-outline btn-sm" data-form="product">Submit a product <svg
+                        <button type="button" class="btn btn-outline btn-sm" data-form="card">Book a card <svg
                                 class="icon">
                                 <use href="#i-arrow" />
                             </svg></button>
                     </article>
-
                     <article class="svc-card">
                         <div class="svc-icon"><svg class="icon">
                                 <use href="#i-ads" />
                             </svg></div>
                         <h3>Advertising</h3>
-                        <p>Banners, ad spaces and promotions.</p>
+                        <p>2027 flat-rate packages, 30 days.</p>
                         <ul class="svc-list">
-                            <li>Homepage banner advertising</li>
-                            <li>Website &amp; category ad spaces</li>
-                            <li>Sponsored banners &amp; promotions</li>
-                            <li>Special advertising campaigns</li>
+                            <li>Starter · KES 1,500</li>
+                            <li>Business · KES 3,500</li>
+                            <li>Premium · KES 7,500</li>
+                            <li>Platinum · KES 15,000</li>
                         </ul>
-                        <button type="button" class="btn btn-outline btn-sm" data-form="advertising">Book advertising
-                            <svg class="icon">
+                        <button type="button" class="btn btn-outline btn-sm" data-form="package">Book a package <svg
+                                class="icon">
                                 <use href="#i-arrow" />
                             </svg></button>
                     </article>
-
                     <article class="svc-card">
                         <div class="svc-icon"><svg class="icon">
                                 <use href="#i-media" />
                             </svg></div>
                         <h3>Media &amp; publishing</h3>
-                        <p>Sponsored content and editorial services.</p>
+                        <p>Sponsored content, clearly labelled.</p>
                         <ul class="svc-list">
                             <li>Sponsored articles &amp; features</li>
-                            <li>Promotional articles &amp; interviews</li>
-                            <li>Event coverage and promotions</li>
-                            <li>Editorial collaborations</li>
+                            <li>Article writing &amp; interviews</li>
+                            <li>Paid links · KES 1,500/link</li>
+                            <li>Event &amp; job promotion</li>
                         </ul>
                         <button type="button" class="btn btn-outline btn-sm" data-form="sponsored">Request content <svg
                                 class="icon">
                                 <use href="#i-arrow" />
                             </svg></button>
                     </article>
-
                     <article class="svc-card">
                         <div class="svc-icon"><svg class="icon">
                                 <use href="#i-partners" />
                             </svg></div>
                         <h3>Partnerships</h3>
-                        <p>Collaborations and sponsored projects.</p>
+                        <p>Collaborations and sponsorships.</p>
                         <ul class="svc-list">
-                            <li>Business &amp; campaign partnerships</li>
-                            <li>Promotional collaborations</li>
-                            <li>Sponsored projects</li>
+                            <li>Campaign &amp; event sponsorships</li>
+                            <li>Dedicated landing pages</li>
+                            <li>Sponsored category pages</li>
                             <li>Negotiated arrangements</li>
                         </ul>
                         <button type="button" class="btn btn-outline btn-sm" data-form="collab">Propose a partnership
@@ -2502,110 +2686,296 @@
                                 <use href="#i-arrow" />
                             </svg></button>
                     </article>
-
                 </div>
             </div>
             <div class="car-dots"></div>
         </section>
 
-        <!-- ============ 03 · BOOK · Bookings & applications hub ============
-       Every card opens its own dialog form (FORMS config in the script).
-       Routing: mp = Marketplace inbox · ad = Advertising inbox.
-       UPDATE: add a card here + a matching entry in FORMS to add a form. -->
+        <!-- ============ 03 · PACKAGES (imported 2027 rate card) ============
+       UPDATE: prices/features here AND in FORMS.package options + pricing table. -->
+        <section id="packages" data-carousel data-cols="4">
+            <p class="sec-kicker">03 · 2027 rate card</p>
+            <div class="car-head">
+                <div class="sec-head">
+                    <h2>Advertising packages</h2><span class="pill-verified"><svg class="icon">
+                            <use href="#i-check" />
+                        </svg> Flat rate · 30 days</span>
+                </div>
+                <div class="car-nav">
+                    <button type="button" class="car-btn car-prev" aria-label="Previous package"><svg class="icon">
+                            <use href="#i-left" />
+                        </svg></button>
+                    <button type="button" class="car-btn car-next" aria-label="Next package"><svg class="icon">
+                            <use href="#i-right" />
+                        </svg></button>
+                </div>
+            </div>
+            <p class="sec-sub">One fixed fee for 30 consecutive days from activation — no pay-per-click, no hidden
+                charges. You pay only after review &amp; approval. Placements subject to availability.</p>
+            <div class="car-shell fade-x">
+                <div class="car-track" tabindex="0" aria-label="Advertising packages, swipe or use arrows">
+                    <article class="pkg-card">
+                        <div class="pkg-top">
+                            <h3>Starter</h3>
+                        </div>
+                        <p class="pkg-price">KES 1,500 <small>/ 30 days</small></p>
+                        <p>For vendors, startups, churches, schools and small budgets.</p>
+                        <ul class="svc-list">
+                            <li>One banner advertisement</li>
+                            <li>Rotation on selected article &amp; category pages</li>
+                            <li>Mobile-optimised display</li>
+                            <li>WhatsApp support &amp; renewal reminder</li>
+                        </ul>
+                        <button type="button" class="btn btn-outline btn-sm" data-form="package"
+                            data-preset="Starter — KES 1,500 / 30 days">Book Starter</button>
+                    </article>
+                    <article class="pkg-card">
+                        <div class="pkg-top">
+                            <h3>Business</h3><span class="pkg-badge">Most popular</span>
+                        </div>
+                        <p class="pkg-price">KES 3,500 <small>/ 30 days</small></p>
+                        <p>Consistent monthly visibility for growing businesses.</p>
+                        <ul class="svc-list">
+                            <li>Homepage banner slot</li>
+                            <li>Article-page banner placements</li>
+                            <li>Priority rotation over Starter ads</li>
+                            <li>Artwork review before publication</li>
+                        </ul>
+                        <button type="button" class="btn btn-primary btn-sm" data-form="package"
+                            data-preset="Business — KES 3,500 / 30 days">Book Business</button>
+                    </article>
+                    <article class="pkg-card">
+                        <div class="pkg-top">
+                            <h3>Premium</h3><span class="pkg-badge best">Best value</span>
+                        </div>
+                        <p class="pkg-price">KES 7,500 <small>/ 30 days</small></p>
+                        <p>Premium homepage exposure for established brands.</p>
+                        <ul class="svc-list">
+                            <li>Homepage hero banner rotation</li>
+                            <li>Banner between homepage sections</li>
+                            <li>Article + category page placements</li>
+                            <li>Featured promotional card</li>
+                            <li>Campaign report where tracking available</li>
+                        </ul>
+                        <button type="button" class="btn btn-outline btn-sm" data-form="package"
+                            data-preset="Premium — KES 7,500 / 30 days">Book Premium</button>
+                    </article>
+                    <article class="pkg-card">
+                        <div class="pkg-top">
+                            <h3>Platinum</h3>
+                        </div>
+                        <p class="pkg-price">KES 15,000 <small>/ 30 days</small></p>
+                        <p>Maximum reach across the whole platform.</p>
+                        <ul class="svc-list">
+                            <li>Top homepage hero priority</li>
+                            <li>Site-wide placements incl. footer</li>
+                            <li>Featured business spotlight</li>
+                            <li>Dedicated support</li>
+                            <li>Performance summary where available</li>
+                        </ul>
+                        <button type="button" class="btn btn-outline btn-sm" data-form="package"
+                            data-preset="Platinum — KES 15,000 / 30 days">Book Platinum</button>
+                    </article>
+                </div>
+            </div>
+            <div class="car-dots"></div>
+            <p class="pkg-note">Need landing pages, sponsorships or multi-placement bundles? <button type="button"
+                    class="link-btn" data-form="individual"
+                    data-preset="Campaign sponsorships — custom quotation">Request a custom quote →</button></p>
+
+            <details class="sizes">
+                <summary>Recommended banner sizes (artwork guide)</summary>
+                <ul>
+                    <li><strong>Leaderboard</strong> 728 × 90 px · top of page</li>
+                    <li><strong>Medium rectangle</strong> 300 × 250 px · articles &amp; sidebars</li>
+                    <li><strong>Large rectangle</strong> 336 × 280 px · content area</li>
+                    <li><strong>Wide skyscraper</strong> 160 × 600 px · desktop sidebar</li>
+                    <li><strong>Mobile banner</strong> 320 × 100 px · compact mobile</li>
+                    <li><strong>Hero banner</strong> 1200 × 600 px · homepage slider</li>
+                    <li><strong>Homepage horizontal</strong> 1200 × 300 px · between sections</li>
+                    <li>JPG, PNG or WebP · large files via WhatsApp 0769882553</li>
+                </ul>
+            </details>
+            <p class="pkg-note">Flat rate means the agreed fee covers the agreed placement and period, regardless of
+                clicks. <strong>Advertising does not guarantee sales or customers.</strong></p>
+        </section>
+
+        <!-- ============ 04 · BOOK · Bookings & applications hub ============
+       Background images are embedded in the HTML (SVG data URIs, ~1KB each).
+       UPDATE: swap any fc-bg src with a real photo URL; keep loading="lazy".
+       Routing: mp = Marketplace inbox · ad = Advertising inbox. -->
         <section id="book">
-            <p class="sec-kicker">03 · Bookings &amp; applications</p>
+            <p class="sec-kicker">04 · Bookings &amp; applications</p>
             <div class="sec-head">
                 <h2>Choose the form you need</h2>
             </div>
-            <p class="sec-sub">Tap a card to open its form. It is sent directly to the right Vihiga Times team.</p>
+            <p class="sec-sub">Tap a card to open its full-screen form. It is sent directly to the right Vihiga Times
+                team.</p>
 
             <div class="forms-grid">
-                <button type="button" class="form-card" data-form="product">
-                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
-                                <use href="#i-bag" />
-                            </svg></span><span class="fc-team mp">Marketplace</span></span>
-                    <span class="fc-title">Product submission</span>
-                    <span class="fc-desc">List a product for review.</span>
-                    <span class="fc-cta">Open form <svg class="icon">
-                            <use href="#i-arrow" />
-                        </svg></span>
-                </button>
-                <button type="button" class="form-card" data-form="productcard">
+                <button type="button" class="form-card" data-form="card">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23102B24%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%231E4034%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Cpath%20d=%22M20.59%2013.41l-7.17%207.17a2%202%200%200%201-2.83%200L2%2012V2h10l8.59%208.59a2%202%200%200%201%200%202.83z%22/%3E%3Cpath%20d=%22M7%207h.01%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
                     <span class="fc-top"><span class="fc-icon"><svg class="icon">
                                 <use href="#i-tag" />
                             </svg></span><span class="fc-team mp">Marketplace</span></span>
-                    <span class="fc-title">Product card booking</span>
-                    <span class="fc-desc">Book a 30-day product card.</span>
-                    <span class="fc-cta">Open form <svg class="icon">
+                    <span class="fc-title">Advertising card</span>
+                    <span class="fc-desc">KSh 10 / card / month · 1 product + photo</span>
+                    <span class="fc-cta">Book now <svg class="icon">
                             <use href="#i-arrow" />
                         </svg></span>
                 </button>
                 <button type="button" class="form-card" data-form="minishop">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23123528%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230F6B3E%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Cpath%20d=%22M3%209l9-7%209%207v11a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%22/%3E%3Cpath%20d=%22M9%2022V12h6v10%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
                     <span class="fc-top"><span class="fc-icon"><svg class="icon">
                                 <use href="#i-home" />
                             </svg></span><span class="fc-team mp">Marketplace</span></span>
-                    <span class="fc-title">Mini shop application</span>
-                    <span class="fc-desc">Apply for a mini shop listing.</span>
-                    <span class="fc-cta">Open form <svg class="icon">
+                    <span class="fc-title">Mini shop</span>
+                    <span class="fc-desc">KSh 100 / month · up to 6 products</span>
+                    <span class="fc-cta">Apply now <svg class="icon">
                             <use href="#i-arrow" />
                         </svg></span>
                 </button>
                 <button type="button" class="form-card" data-form="generalshop">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231B3A30%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2316834D%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Cpath%20d=%22M6%202L3%206v14a2%202%200%200%200%202%202h14a2%202%200%200%200%202-2V6l-3-4z%22/%3E%3Cpath%20d=%22M3%206h18%22/%3E%3Cpath%20d=%22M16%2010a4%204%200%200%201-8%200%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
                     <span class="fc-top"><span class="fc-icon"><svg class="icon">
-                                <use href="#i-home" />
+                                <use href="#i-bag" />
                             </svg></span><span class="fc-team mp">Marketplace</span></span>
-                    <span class="fc-title">General shop application</span>
-                    <span class="fc-desc">Apply for a full shop listing.</span>
-                    <span class="fc-cta">Open form <svg class="icon">
+                    <span class="fc-title">General shop</span>
+                    <span class="fc-desc">KSh 250 / month · 20 products, featured</span>
+                    <span class="fc-cta">Apply now <svg class="icon">
                             <use href="#i-arrow" />
                         </svg></span>
                 </button>
-                <button type="button" class="form-card" data-form="advertising">
+                <button type="button" class="form-card" data-form="upload">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23123528%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230F6B3E%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Cpath%20d=%22M12%2016V4%22/%3E%3Cpath%20d=%22M6%2010l6-6%206%206%22/%3E%3Cpath%20d=%22M4%2020h16%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-upload" />
+                            </svg></span><span class="fc-team mp">Marketplace</span></span>
+                    <span class="fc-title">Upload your product</span>
+                    <span class="fc-desc">After payment · M-Pesa code required</span>
+                    <span class="fc-cta">Upload details <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="package">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231B3A30%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2316834D%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Cpath%20d=%22M11%205L6%209H2v6h4l5%204V5z%22/%3E%3Cpath%20d=%22M15.54%208.46a5%205%200%200%201%200%207.07%22/%3E%3Cpath%20d=%22M19.07%204.93a10%2010%200%200%201%200%2014.14%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
                     <span class="fc-top"><span class="fc-icon"><svg class="icon">
                                 <use href="#i-ads" />
                             </svg></span><span class="fc-team ad">Advertising</span></span>
-                    <span class="fc-title">Advertising booking</span>
-                    <span class="fc-desc">Book a campaign or promotion.</span>
-                    <span class="fc-cta">Open form <svg class="icon">
+                    <span class="fc-title">2027 package booking</span>
+                    <span class="fc-desc">From KES 1,500 / 30 days · pay after approval</span>
+                    <span class="fc-cta">Book a package <svg class="icon">
                             <use href="#i-arrow" />
                         </svg></span>
                 </button>
-                <button type="button" class="form-card" data-form="banners">
+                <button type="button" class="form-card" data-form="individual">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23102B24%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%231E4034%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Crect%20x=%223%22%20y=%223%22%20width=%227%22%20height=%227%22/%3E%3Crect%20x=%2214%22%20y=%223%22%20width=%227%22%20height=%227%22/%3E%3Crect%20x=%2214%22%20y=%2214%22%20width=%227%22%20height=%227%22/%3E%3Crect%20x=%223%22%20y=%2214%22%20width=%227%22%20height=%227%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
                     <span class="fc-top"><span class="fc-icon"><svg class="icon">
-                                <use href="#i-monitor" />
+                                <use href="#i-grid" />
                             </svg></span><span class="fc-team ad">Advertising</span></span>
-                    <span class="fc-title">Banner &amp; ad-space inquiry</span>
-                    <span class="fc-desc">Ask about placements &amp; sizes.</span>
-                    <span class="fc-cta">Open form <svg class="icon">
+                    <span class="fc-title">Individual ad services</span>
+                    <span class="fc-desc">Events, jobs, directory, social, design &amp; more</span>
+                    <span class="fc-cta">Request a service <svg class="icon">
                             <use href="#i-arrow" />
                         </svg></span>
                 </button>
                 <button type="button" class="form-card" data-form="sponsored">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23123528%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230F6B3E%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Cpath%20d=%22M14%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V8z%22/%3E%3Cpath%20d=%22M14%202v6h6%22/%3E%3Cpath%20d=%22M16%2013H8%22/%3E%3Cpath%20d=%22M16%2017H8%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
                     <span class="fc-top"><span class="fc-icon"><svg class="icon">
                                 <use href="#i-media" />
                             </svg></span><span class="fc-team ad">Advertising</span></span>
                     <span class="fc-title">Sponsored article / interview</span>
-                    <span class="fc-desc">Request sponsored content.</span>
-                    <span class="fc-cta">Open form <svg class="icon">
+                    <span class="fc-desc">Labelled "Sponsored" · quoted per article</span>
+                    <span class="fc-cta">Request content <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="links">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23102B24%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%231E4034%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Cpath%20d=%22M10%2013a5%205%200%200%200%207.54.54l3-3a5%205%200%200%200-7.07-7.07l-1.72%201.71%22/%3E%3Cpath%20d=%22M14%2011a5%205%200%200%200-7.54-.54l-3%203a5%205%200%200%200%207.07%207.07l1.71-1.71%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-link" />
+                            </svg></span><span class="fc-team ad">Advertising</span></span>
+                    <span class="fc-title">Paid link insertion</span>
+                    <span class="fc-desc">KES 1,500 / link · always rel="sponsored"</span>
+                    <span class="fc-cta">Request a link <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="landing">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231B3A30%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2316834D%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Crect%20x=%222%22%20y=%223%22%20width=%2220%22%20height=%2214%22%20rx=%222%22/%3E%3Cpath%20d=%22M8%2021h8%22/%3E%3Cpath%20d=%22M12%2017v4%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-monitor" />
+                            </svg></span><span class="fc-team ad">Advertising</span></span>
+                    <span class="fc-title">Dedicated landing page</span>
+                    <span class="fc-desc">One goal, one page · custom quotation</span>
+                    <span class="fc-cta">Request a quote <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="artwork">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23123528%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230F6B3E%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Crect%20x=%223%22%20y=%223%22%20width=%2218%22%20height=%2218%22%20rx=%222%22/%3E%3Ccircle%20cx=%228.5%22%20cy=%228.5%22%20r=%221.5%22/%3E%3Cpath%20d=%22M21%2015l-5-5L5%2021%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-image" />
+                            </svg></span><span class="fc-team ad">Advertising</span></span>
+                    <span class="fc-title">Advert artwork / design</span>
+                    <span class="fc-desc">Send artwork or ask us to design it</span>
+                    <span class="fc-cta">Submit artwork <svg class="icon">
                             <use href="#i-arrow" />
                         </svg></span>
                 </button>
                 <button type="button" class="form-card" data-form="collab">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23102B24%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%231E4034%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Cpath%20d=%22M17%2021v-2a4%204%200%200%200-4-4H5a4%204%200%200%200-4%204v2%22/%3E%3Ccircle%20cx=%229%22%20cy=%227%22%20r=%224%22/%3E%3Cpath%20d=%22M23%2021v-2a4%204%200%200%200-3-3.87%22/%3E%3Cpath%20d=%22M16%203.13a4%204%200%200%201%200%207.75%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
                     <span class="fc-top"><span class="fc-icon"><svg class="icon">
                                 <use href="#i-partners" />
                             </svg></span><span class="fc-team ad">Advertising</span></span>
                     <span class="fc-title">Business collaboration</span>
-                    <span class="fc-desc">Propose a partnership.</span>
-                    <span class="fc-cta">Open form <svg class="icon">
+                    <span class="fc-desc">Partnerships, campaigns &amp; sponsorships</span>
+                    <span class="fc-cta">Propose now <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="renew">
+                    <img class="fc-bg"
+                        src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22260%22%20viewBox=%220%200%20400%20260%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231B3A30%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%2316834D%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22400%22%20height=%22260%22%20fill=%22url(%23g)%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2236%22%20r=%2292%22%20fill=%22%2316834D%22%20opacity=%220.25%22/%3E%3Ccircle%20cx=%2252%22%20cy=%22228%22%20r=%2258%22%20fill=%22%238FD8B0%22%20opacity=%220.08%22/%3E%3Cg%20transform=%22translate(140,62)%20scale(5)%22%20fill=%22none%22%20stroke=%22%238FD8B0%22%20stroke-width=%221.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20opacity=%220.55%22%3E%3Cpath%20d=%22M23%204v6h-6%22/%3E%3Cpath%20d=%22M1%2020v-6h6%22/%3E%3Cpath%20d=%22M3.51%209a9%209%200%200%201%2014.85-3.36L23%2010%22/%3E%3Cpath%20d=%22M1%2014l4.64%204.36A9%209%200%200%200%2020.49%2015%22/%3E%3C/g%3E%3C/svg%3E"
+                        alt="" loading="lazy" decoding="async" width="400" height="260">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-refresh" />
+                            </svg></span><span class="fc-team ad">Renewals</span></span>
+                    <span class="fc-title">Renew a listing / campaign</span>
+                    <span class="fc-desc">Marketplace: reply RENEW · Ads: booking ref</span>
+                    <span class="fc-cta">Renew now <svg class="icon">
                             <use href="#i-arrow" />
                         </svg></span>
                 </button>
                 <button type="button" class="form-card accent" data-form="confirmation">
-                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
-                                <use href="#i-shield" />
-                            </svg></span><span class="fc-team mp">Payments</span></span>
-                    <span class="fc-title">Payment confirmation</span>
-                    <span class="fc-desc">Send your M-Pesa transaction code.</span>
+                    <span class="fc-icon"><svg class="icon">
+                            <use href="#i-shield" />
+                        </svg></span>
+                    <span><span class="fc-title">Payment confirmation</span>
+                        <span class="fc-desc">Already paid? Send your M-Pesa transaction code — routed to the right
+                            team.</span></span>
                     <span class="fc-cta">Confirm payment <svg class="icon">
                             <use href="#i-arrow" />
                         </svg></span>
@@ -2621,9 +2991,9 @@
             </noscript>
         </section>
 
-        <!-- ============ 04 · STEPS ============ -->
+        <!-- ============ 05 · STEPS ============ -->
         <section id="steps">
-            <p class="sec-kicker">04 · Process</p>
+            <p class="sec-kicker">05 · Process</p>
             <div class="sec-head">
                 <h2>How payment works</h2>
             </div>
@@ -2632,19 +3002,19 @@
                 <li>
                     <div>
                         <h3>Choose a service</h3>
-                        <p>Pick the product, listing, ad space or media service you want.</p>
+                        <p>Pick a marketplace listing, 2027 package or individual service.</p>
                     </div>
                 </li>
                 <li>
                     <div>
                         <h3>Confirm the price</h3>
-                        <p>Use the published rate or request a quote before paying.</p>
+                        <p>Published rates above, or request a quote. Advertising is reviewed first.</p>
                     </div>
                 </li>
                 <li>
                     <div>
                         <h3>Make your payment</h3>
-                        <p>Pay via Till 4133994 or Pochi la Biashara 0769 882 553.</p>
+                        <p>Till 4133994 or Pochi la Biashara 0769 882 553. Ads: pay only after approval.</p>
                     </div>
                 </li>
                 <li>
@@ -2661,16 +3031,18 @@
                 </li>
                 <li>
                     <div>
-                        <h3>Wait for verification</h3>
-                        <p>We verify manually, activate your service and confirm with you.</p>
+                        <h3>Go live after verification</h3>
+                        <p>Marketplace listings go live within hours; campaigns activate with a booking reference.</p>
                     </div>
                 </li>
             </ol>
+            <p class="flow-note"><strong>Two flows:</strong> Marketplace — book, pay, then upload your product with the
+                M-Pesa code. Advertising — submit first, pay only after review &amp; approval, then confirm.</p>
         </section>
 
-        <!-- ============ 05 · CONFIRM ============ -->
+        <!-- ============ 06 · CONFIRM ============ -->
         <section id="confirm">
-            <p class="sec-kicker">05 · Confirmation</p>
+            <p class="sec-kicker">06 · Confirmation</p>
             <div class="sec-head">
                 <h2>Confirm your payment</h2>
             </div>
@@ -2684,7 +3056,6 @@
                     <a class="btn btn-outline" href="#" data-wa="confirm"><svg class="icon">
                             <use href="#i-chat" />
                         </svg> Confirm via WhatsApp</a>
-                    <!-- UPDATE: call number (also set in CONFIG for WhatsApp) -->
                     <a class="btn btn-outline" href="tel:+254769882553"><svg class="icon">
                             <use href="#i-phone" />
                         </svg> Call 0769882553</a>
@@ -2712,14 +3083,16 @@
             </div>
         </section>
 
-        <!-- ============ 06 · PRICING ============
-       UPDATE (links): booking destinations. Prices live on booking pages. -->
+        <!-- ============ 07 · PRICING ============
+       Book buttons OPEN THE MATCHING FORM (data-form + data-preset).
+       No external links here. UPDATE prices in FORMS + packages section too. -->
         <section id="pricing">
-            <p class="sec-kicker">06 · Pricing</p>
+            <p class="sec-kicker">07 · Pricing</p>
             <div class="sec-head">
                 <h2>Pricing &amp; service activation</h2>
             </div>
-            <p class="sec-sub">The current price always lives on the service's own booking page.</p>
+            <p class="sec-sub">Tap "Book" to open the right form with the service pre-selected. Everything runs for one
+                month / 30 days from activation.</p>
             <div class="table-block" data-tablescroll>
                 <div class="table-tools">
                     <span class="scroll-hint">Swipe or use arrows to see more →</span>
@@ -2738,64 +3111,109 @@
                             <thead>
                                 <tr>
                                     <th>Service</th>
-                                    <th>Pricing arrangement</th>
-                                    <th>Where to book</th>
+                                    <th>Price / arrangement</th>
+                                    <th>Book now</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>Individual product card</td>
-                                    <td>Published rate</td>
-                                    <td><a href="/marketplace/">Marketplace →</a></td>
+                                <tr class="group">
+                                    <td colspan="3">Marketplace · one-month listings</td>
                                 </tr>
                                 <tr>
-                                    <td>Mini shop</td>
-                                    <td>Published rate</td>
-                                    <td><a href="/marketplace/">Marketplace →</a></td>
+                                    <td>Advertising card</td>
+                                    <td>KSh 10 / card / month</td>
+                                    <td><button type="button" class="link-btn" data-form="card">Book →</button></td>
                                 </tr>
                                 <tr>
-                                    <td>General shop</td>
-                                    <td>Published rate</td>
-                                    <td><a href="/marketplace/">Marketplace →</a></td>
+                                    <td>Mini shop (6 products)</td>
+                                    <td>KSh 100 / month</td>
+                                    <td><button type="button" class="link-btn" data-form="minishop">Book →</button></td>
                                 </tr>
                                 <tr>
-                                    <td>Sponsored product</td>
-                                    <td>Published rate</td>
-                                    <td><a href="/marketplace/">Marketplace →</a></td>
+                                    <td>General shop (20 products)</td>
+                                    <td>KSh 250 / month</td>
+                                    <td><button type="button" class="link-btn" data-form="generalshop">Book →</button>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td>Website banner</td>
-                                    <td>Placement &amp; duration based</td>
-                                    <td><a href="/advertise/">Advertising →</a></td>
+                                    <td>Product upload</td>
+                                    <td>Included after booking</td>
+                                    <td><button type="button" class="link-btn" data-form="upload">Upload →</button></td>
                                 </tr>
                                 <tr>
-                                    <td>Advertising space</td>
-                                    <td>Selected placement based</td>
-                                    <td><a href="/advertise/">Advertising →</a></td>
+                                    <td>Marketplace renewal</td>
+                                    <td>Same amount · +1 month</td>
+                                    <td><button type="button" class="link-btn" data-form="renew"
+                                            data-preset="marketplace">Renew →</button></td>
+                                </tr>
+                                <tr class="group">
+                                    <td colspan="3">Advertising · 2027 flat-rate, 30 days</td>
+                                </tr>
+                                <tr>
+                                    <td>Starter package</td>
+                                    <td>KES 1,500 / 30 days</td>
+                                    <td><button type="button" class="link-btn" data-form="package"
+                                            data-preset="Starter — KES 1,500 / 30 days">Book →</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Business package</td>
+                                    <td>KES 3,500 / 30 days</td>
+                                    <td><button type="button" class="link-btn" data-form="package"
+                                            data-preset="Business — KES 3,500 / 30 days">Book →</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Premium package</td>
+                                    <td>KES 7,500 / 30 days</td>
+                                    <td><button type="button" class="link-btn" data-form="package"
+                                            data-preset="Premium — KES 7,500 / 30 days">Book →</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Platinum package</td>
+                                    <td>KES 15,000 / 30 days</td>
+                                    <td><button type="button" class="link-btn" data-form="package"
+                                            data-preset="Platinum — KES 15,000 / 30 days">Book →</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Paid link insertion</td>
+                                    <td>KES 1,500 / link</td>
+                                    <td><button type="button" class="link-btn" data-form="links">Book →</button></td>
                                 </tr>
                                 <tr>
                                     <td>Sponsored article</td>
-                                    <td>Quotation / agreed rate</td>
-                                    <td><a href="/media/">Media →</a></td>
+                                    <td>Quoted per article</td>
+                                    <td><button type="button" class="link-btn" data-form="sponsored">Request →</button>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td>Collaboration</td>
-                                    <td>Individually negotiated</td>
-                                    <td><a href="/partnerships/">Partnerships →</a></td>
+                                    <td>Individual services (events, jobs, directory…)</td>
+                                    <td>Quoted per service</td>
+                                    <td><button type="button" class="link-btn" data-form="individual">Request →</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Dedicated landing page</td>
+                                    <td>Custom quotation</td>
+                                    <td><button type="button" class="link-btn" data-form="landing">Quote →</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Custom &amp; campaigns</td>
+                                    <td>Quoted per campaign</td>
+                                    <td><button type="button" class="link-btn" data-form="individual"
+                                            data-preset="Campaign sponsorships — custom quotation">Quote →</button></td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
-            <p class="table-note">Marketplace listings run for 30 days unless stated otherwise, and can be renewed.
-                Services activate only after payment verification.</p>
+            <p class="table-note">Marketplace: pay at booking; live within hours after verification; 11+ cards unlock
+                premium placement &amp; social promotion. Advertising: pay only after approval; renew before expiry to
+                avoid gaps.</p>
         </section>
 
-        <!-- ============ 07 · REFUNDS ============
-       UPDATE: proposed draft policy — review before publishing. -->
+        <!-- ============ 08 · REFUNDS (real terms imported from the site) ============ -->
         <section id="refunds" data-carousel data-cols="3">
-            <p class="sec-kicker">07 · Refunds</p>
+            <p class="sec-kicker">08 · Refunds</p>
             <div class="car-head">
                 <div class="sec-head">
                     <h2>Refunds &amp; cancellations</h2>
@@ -2809,8 +3227,7 @@
                         </svg></button>
                 </div>
             </div>
-            <p class="sec-sub">What happens if you change your mind, a service cannot be delivered, or a payment was
-                incorrect.</p>
+            <p class="sec-sub">Terms as published on the Vihiga Times marketplace and advertising pages.</p>
             <div class="car-shell fade-x">
                 <div class="car-track" tabindex="0" aria-label="Refund policy cards, swipe or use arrows">
                     <div class="refund-card">
@@ -2818,16 +3235,18 @@
                         <ul class="tick-list">
                             <li><svg class="icon ok">
                                     <use href="#i-check" />
-                                </svg> Duplicate payments may qualify after verification.</li>
+                                </svg> Marketplace: not live within 24 hours of confirmed payment? We fix it or refund
+                                in full.</li>
                             <li><svg class="icon ok">
                                     <use href="#i-check" />
-                                </svg> Services Vihiga Times cannot deliver may qualify.</li>
+                                </svg> Marketplace refund requests: within 48 hours of payment.</li>
                             <li><svg class="icon ok">
                                     <use href="#i-check" />
-                                </svg> Incorrect payments are reviewed individually.</li>
+                                </svg> Duplicate or incorrect payments reviewed with transaction evidence.</li>
                             <li><svg class="icon ok">
                                     <use href="#i-check" />
-                                </svg> Every request must include transaction evidence.</li>
+                                </svg> Advertising: cancel before activation — contact us with your booking reference.
+                            </li>
                         </ul>
                     </div>
                     <div class="refund-card">
@@ -2835,16 +3254,16 @@
                         <ul class="tick-list">
                             <li><svg class="icon no">
                                     <use href="#i-x" />
+                                </svg> Marketplace fees are monthly and non-refundable once a listing is live.</li>
+                            <li><svg class="icon no">
+                                    <use href="#i-x" />
+                                </svg> Active advertising campaigns run for the agreed period.</li>
+                            <li><svg class="icon no">
+                                    <use href="#i-x" />
                                 </svg> A service has already been delivered.</li>
                             <li><svg class="icon no">
                                     <use href="#i-x" />
-                                </svg> An ad is published or its campaign has commenced.</li>
-                            <li><svg class="icon no">
-                                    <use href="#i-x" />
-                                </svg> A listing or promotion is active for the agreed period.</li>
-                            <li><svg class="icon no">
-                                    <use href="#i-x" />
-                                </svg> Change of mind after work started, per agreed terms.</li>
+                                </svg> Change of mind after work has started, per agreed terms.</li>
                         </ul>
                     </div>
                     <div class="refund-card">
@@ -2860,13 +3279,13 @@
                 </div>
             </div>
             <div class="car-dots"></div>
-            <p class="refund-note">Refund requests must include transaction evidence. Approval is never automatic —
-                every request is verified against our records.</p>
+            <p class="refund-note">Advertising is pay-after-approval, so you never pay before your advert is accepted.
+                Include your transaction code with every refund request.</p>
         </section>
 
-        <!-- ============ 08 · SAFETY + TERMS ============ -->
+        <!-- ============ 09 · SAFETY + TERMS ============ -->
         <section id="safety">
-            <p class="sec-kicker">08 · Policies</p>
+            <p class="sec-kicker">09 · Policies</p>
             <div class="sec-head">
                 <h2>Payment safety &amp; service terms</h2>
             </div>
@@ -2892,10 +3311,16 @@
                     </svg> Screenshots help, but the transaction code is what we verify.</p>
                 <p class="rule"><svg class="icon">
                         <use href="#i-check" />
+                    </svg> Advertising: pay only after your advert is reviewed and approved.</p>
+                <p class="rule"><svg class="icon">
+                        <use href="#i-check" />
                     </svg> Payment does not guarantee approval of policy-violating content.</p>
                 <p class="rule"><svg class="icon">
                         <use href="#i-check" />
-                    </svg> Advertisements and sponsored content are subject to approval.</p>
+                    </svg> Paid content is always labelled "Sponsored" — never disguised as news.</p>
+                <p class="rule"><svg class="icon">
+                        <use href="#i-check" />
+                    </svg> Large artwork files go through WhatsApp 0769882553 (JPG/PNG/WebP).</p>
             </div>
             <div class="table-block" data-tablescroll>
                 <div class="table-tools">
@@ -2920,28 +3345,37 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>Product cards</td>
-                                    <td>30-day listing period, content requirements and expiry apply.</td>
+                                    <td>Advertising card</td>
+                                    <td>1 product, 1 photo + description, WhatsApp button, category placement; 1 month.
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td>Mini shops</td>
-                                    <td>Shop details, listing duration and renewal terms apply.</td>
+                                    <td>Mini shop</td>
+                                    <td>Up to 6 products, shop header + business name, shared WhatsApp button; 1 month.
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <td>General shops</td>
-                                    <td>Business verification and listing conditions apply.</td>
+                                    <td>General shop</td>
+                                    <td>Up to 20 products, featured placement, priority support, renewal reminder; 1
+                                        month.</td>
                                 </tr>
                                 <tr>
-                                    <td>Banners</td>
-                                    <td>Placement, dimensions and campaign duration agreed before payment.</td>
+                                    <td>2027 packages</td>
+                                    <td>Flat fee, 30 consecutive days; review before payment; inventory availability
+                                        applies.</td>
                                 </tr>
                                 <tr>
                                     <td>Sponsored articles</td>
-                                    <td>Editorial review applies; content is labelled as sponsored.</td>
+                                    <td>Editorial review; labelled "Sponsored"; publication is not automatic.</td>
+                                </tr>
+                                <tr>
+                                    <td>Paid links</td>
+                                    <td>KES 1,500/link; rel="sponsored"; destination, anchor &amp; target article
+                                        verified.</td>
                                 </tr>
                                 <tr>
                                     <td>Collaborations</td>
-                                    <td>Written agreement with agreed deliverables is required.</td>
+                                    <td>Written agreement with agreed deliverables.</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -2952,15 +3386,16 @@
                 <svg class="icon">
                     <use href="#i-alert" />
                 </svg>
-                <span><strong>Important:</strong> paying does not guarantee publication. Content that violates Vihiga
-                    Times publishing policies will not be published, even if paid for.</span>
+                <span><strong>Important:</strong> paying does not guarantee publication, and advertising does not
+                    guarantee sales, customers or enquiries. Vihiga Times only hosts marketplace advertising spaces —
+                    buyers and sellers agree payment and delivery directly, so always inspect goods before paying a
+                    seller.</span>
             </div>
         </section>
 
-        <!-- ============ 09 · FAQ ============
-       UPDATE: copy a details block to add a question. -->
+        <!-- ============ 10 · FAQ ============ -->
         <section id="faq">
-            <p class="sec-kicker">09 · FAQ</p>
+            <p class="sec-kicker">10 · FAQ</p>
             <div class="sec-head">
                 <h2>Frequently asked questions</h2>
             </div>
@@ -2971,21 +3406,33 @@
                         553</strong>. Paybill is not yet configured — only channels marked "Active" are supported.</p>
             </details>
             <details class="faq-item">
+                <summary>How much do marketplace listings cost?</summary>
+                <p class="faq-a">Advertising cards are <strong>KSh 10 per card per month</strong>, mini shops (up to 6
+                    products) <strong>KSh 100/month</strong>, and general shops (up to 20 products, featured)
+                    <strong>KSh 250/month</strong>. All listings run for one month.</p>
+            </details>
+            <details class="faq-item">
+                <summary>How much does advertising cost?</summary>
+                <p class="faq-a">2027 flat-rate packages, each 30 days: Starter <strong>KES 1,500</strong>, Business
+                    <strong>KES 3,500</strong>, Premium <strong>KES 7,500</strong>, Platinum <strong>KES
+                        15,000</strong>. Individual services are quoted separately; paid links are KES 1,500 per link.
+                </p>
+            </details>
+            <details class="faq-item">
+                <summary>Do I pay before my advert is approved?</summary>
+                <p class="faq-a">No. For advertising, submit first — we review, confirm availability, then share payment
+                    instructions. Marketplace listings are booked and paid, then go live after manual verification.</p>
+            </details>
+            <details class="faq-item">
                 <summary>Can I pay using someone else's M-Pesa account?</summary>
                 <p class="faq-a">Yes. Confirm using the number the money was actually sent from, and mention the
-                    sender's name in "Additional information" so we can match it.</p>
+                    sender's name in "Additional information".</p>
             </details>
             <details class="faq-item">
-                <summary>How long does payment verification take?</summary>
-                <!-- UPDATE: adjust to your real verification timeframe -->
-                <p class="faq-a">Most confirmations are verified within a few business hours, and always within 24
-                    hours. For faster help, WhatsApp or call 0769882553 after paying.</p>
-            </details>
-            <details class="faq-item">
-                <summary>What happens if I pay but my listing does not appear?</summary>
-                <p class="faq-a">Check that you sent your transaction code and that the verification window has passed.
-                    If it still has not appeared, contact us with the code. Do not pay again — we trace the original
-                    payment.</p>
+                <summary>How long does verification take?</summary>
+                <p class="faq-a">Marketplace listings go live within hours of confirmed payment (same day). If a listing
+                    is not live within 24 hours, we fix it or refund in full. For faster help, WhatsApp or call
+                    0769882553.</p>
             </details>
             <details class="faq-item">
                 <summary>Can I send a screenshot instead of the code?</summary>
@@ -2993,53 +3440,58 @@
                     the M-Pesa message is required — a screenshot alone is not proof of payment.</p>
             </details>
             <details class="faq-item">
+                <summary>How do I renew a listing or campaign?</summary>
+                <p class="faq-a">Marketplace: we send a WhatsApp reminder 3 days before expiry — reply
+                    <strong>RENEW</strong> and pay the same amount. Advertising: use the renewal form with your booking
+                    reference; we confirm availability and send payment instructions.</p>
+            </details>
+            <details class="faq-item">
+                <summary>What do I get with 11 or more advertising cards?</summary>
+                <p class="faq-a">Orders of 11+ individual cards qualify for premium benefits: priority placement,
+                    featured product exposure, promotional advertising opportunities and social media promotion through
+                    Vihiga Times pages.</p>
+            </details>
+            <details class="faq-item">
+                <summary>How do I upload my product after paying?</summary>
+                <p class="faq-a">Use the "Upload your product" form: seller details, product title, price, description
+                    and your M-Pesa transaction code. Send photos via WhatsApp 0769882553 if the files are heavy. We
+                    review and publish.</p>
+            </details>
+            <details class="faq-item">
                 <summary>Can I request a refund?</summary>
-                <p class="faq-a">In some cases, yes — e.g. duplicate payments or services we cannot deliver. Delivered
-                    services and running campaigns are non-refundable. See the Refunds section.</p>
+                <p class="faq-a">Marketplace refund requests are made within 48 hours of payment; fees are
+                    non-refundable once a listing is live. Advertising can be cancelled before activation. See the
+                    Refunds section.</p>
             </details>
             <details class="faq-item">
-                <summary>Can I renew an expired product card?</summary>
-                <p class="faq-a">Yes. Book a renewal, pay for the new 30-day period, then confirm with your transaction
-                    code. Renewals activate after verification.</p>
-            </details>
-            <details class="faq-item">
-                <summary>Can I pay for multiple advertising spaces at once?</summary>
-                <p class="faq-a">Yes. Agree the total with the advertising team, make one payment, then list every space
-                    and duration in "Additional information" when confirming.</p>
-            </details>
-            <details class="faq-item">
-                <summary>Do sponsored articles require approval?</summary>
-                <p class="faq-a">Yes. All sponsored content passes editorial review and is labelled as sponsored.
-                    Payment does not guarantee publication.</p>
-            </details>
-            <details class="faq-item">
-                <summary>Can I negotiate advertising packages?</summary>
-                <p class="faq-a">Yes. Bundles, longer campaigns and partnerships are individually negotiated — use the
-                    collaboration or advertising form, or WhatsApp us.</p>
+                <summary>Does advertising guarantee sales or customers?</summary>
+                <p class="faq-a">No. Vihiga Times sells visibility at a flat rate — results depend on your offer,
+                    pricing and presentation. All paid content is labelled "Sponsored" and passes editorial review.</p>
             </details>
         </section>
 
-        <!-- ============ 10 · SUPPORT ============
-       UPDATE: hours + website link. WhatsApp built from CONFIG. -->
+        <!-- ============ 11 · SUPPORT ============ -->
         <section id="help">
-            <p class="sec-kicker">10 · Support</p>
+            <p class="sec-kicker">11 · Support</p>
             <div class="sec-head">
                 <h2>Contact &amp; payment support</h2>
             </div>
-            <p class="sec-sub">Questions about a payment, booking or refund? Reach us directly.</p>
+            <p class="sec-sub">Questions about a payment, booking or refund? Reach us directly — call, SMS or WhatsApp.
+            </p>
             <div class="support-grid">
                 <div class="support-card">
                     <h3><svg class="icon">
                             <use href="#i-chat" />
                         </svg> WhatsApp</h3>
-                    <p>Fastest for payments and confirmations. Send your code — and a screenshot if possible.</p>
+                    <p>Fastest for payments, confirmations and artwork. Send your code — and a screenshot if possible.
+                    </p>
                     <a class="btn btn-primary btn-sm" href="#" data-wa="support">Chat · 0769882553</a>
                 </div>
                 <div class="support-card">
                     <h3><svg class="icon">
                             <use href="#i-phone" />
-                        </svg> Call us</h3>
-                    <p>Prefer talking? Call the same official line after paying.</p>
+                        </svg> Call / SMS</h3>
+                    <p>Prefer talking or texting? Use the same official line after paying.</p>
                     <a class="btn btn-outline btn-sm" href="tel:+254769882553">Call 0769882553</a>
                 </div>
                 <div class="support-card">
@@ -3050,12 +3502,17 @@
                             <use href="#i-mail" />
                         </svg><span><a
                                 href="mailto:vihigamarketplaceteam@gmail.com">vihigamarketplaceteam@gmail.com</a><small>Marketplace
-                                payments &amp; listings</small></span></p>
+                                bookings &amp; payments</small></span></p>
                     <p class="support-line"><svg class="icon">
                             <use href="#i-mail" />
                         </svg><span><a
                                 href="mailto:advertisingteamvihigatimes@gmail.com">advertisingteamvihigatimes@gmail.com</a><small>Advertising,
                                 media &amp; partnerships</small></span></p>
+                    <p class="support-line"><svg class="icon">
+                            <use href="#i-mail" />
+                        </svg><span><a
+                                href="mailto:marketplace@vihigatimes.co.ke">marketplace@vihigatimes.co.ke</a><small>Marketplace
+                                desk</small></span></p>
                 </div>
                 <div class="support-card">
                     <h3><svg class="icon">
@@ -3063,11 +3520,10 @@
                         </svg> Website &amp; hours</h3>
                     <p class="support-line"><svg class="icon">
                             <use href="#i-globe" />
-                        </svg><a href="/">Vihiga Times main website</a></p>
-                    <!-- UPDATE: real business hours -->
+                        </svg><a href="https://vihigatimes.co.ke/">vihigatimes.co.ke</a></p>
                     <p class="support-line"><svg class="icon">
                             <use href="#i-clock" />
-                        </svg><span>Mon–Sat · 8:00–18:00 EAT</span></p>
+                        </svg><span>Working hours · 8:00–18:00 EAT</span></p>
                 </div>
             </div>
             <a class="btn btn-amber" href="#" data-wa="report"><svg class="icon">
@@ -3088,10 +3544,10 @@
                 <div>
                     <h4>Explore</h4>
                     <ul class="footer-links">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/marketplace/">Marketplace</a></li>
-                        <li><a href="/advertise/">Advertise</a></li>
-                        <li><a href="/terms/">Terms &amp; policies</a></li>
+                        <li><a href="https://vihigatimes.co.ke/">Home</a></li>
+                        <li><a href="https://vihigatimes.co.ke/vihiga-market-place/index.html">Marketplace</a></li>
+                        <li><a href="https://vihigatimes.co.ke/advertise.html">Advertise</a></li>
+                        <li><a href="#refunds">Refund policy</a></li>
                     </ul>
                 </div>
                 <div>
@@ -3107,7 +3563,7 @@
         </div>
     </footer>
 
-    <!-- Floating buttons: WhatsApp (ALL screens, opens user's WhatsApp) + top -->
+    <!-- Floating buttons: WhatsApp (ALL screens) + back to top -->
     <a class="fab fab-wa" href="#" data-wa="support" aria-label="Chat on WhatsApp: 0769882553"
         title="WhatsApp 0769882553">
         <svg class="icon">
@@ -3122,48 +3578,55 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- ================= REUSABLE FORM DIALOG =================
-     Fields are generated from FORMS (script). One dialog serves all cards.
-     UPDATE: optional "_next" thank-you redirect below (uncomment + set URL). -->
+    <!-- ================= FULL-SCREEN FORM SHEET =================
+     100vw × 95vh. TICK close button in the sticky header stays visible
+     while scrolling. Fields are generated from FORMS (script).
+     UPDATE: optional "_next" thank-you redirect below. -->
     <dialog class="form-dialog" id="formDialog" aria-labelledby="dlgTitle">
         <div class="dlg-head">
-            <div>
-                <h3 id="dlgTitle">Form</h3>
-                <p class="dlg-team" id="dlgTeam"></p>
+            <div class="dlg-inner" style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+                <div>
+                    <h3 id="dlgTitle">Form</h3>
+                    <p class="dlg-team" id="dlgTeam"></p>
+                </div>
+                <button type="button" class="dlg-close" id="dlgClose" aria-label="Close form" title="Done — close">
+                    <svg class="icon">
+                        <use href="#i-check" />
+                    </svg>
+                </button>
             </div>
-            <button type="button" class="dlg-close" id="dlgClose" aria-label="Close form"><svg class="icon">
-                    <use href="#i-x" />
-                </svg></button>
         </div>
         <div class="dlg-body">
-            <p class="dlg-intro" id="dlgIntro"></p>
-            <form id="dlgForm" action="https://formsubmit.co/vihigamarketplaceteam@gmail.com" method="POST">
-                <input type="hidden" name="_subject" id="dlgSubject" value="[Vihiga Times] New request">
-                <input type="hidden" name="_template" value="table">
-                <input type="hidden" name="_captcha" value="false"> <!-- UPDATE: "true" enables captcha -->
-                <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <!-- <input type="hidden" name="_next" value="https://your-domain.co.ke/payments/thanks.html"> -->
-                <div class="dlg-grid" id="dlgFields"></div>
-                <div class="dlg-foot">
-                    <p class="dlg-disclaimer"><svg class="icon">
-                            <use href="#i-alert" />
-                        </svg><span>After paying, confirm with the <strong>transaction code from your M-Pesa
-                                message</strong> (Payment Confirmation form or WhatsApp 0769882553). A screenshot can be
-                            added as extra support — the code is what we verify.</span></p>
-                    <button type="submit" class="btn btn-primary btn-block" id="dlgSubmit">Send request</button>
-                </div>
-            </form>
+            <div class="dlg-inner">
+                <p class="dlg-intro" id="dlgIntro"></p>
+                <form id="dlgForm" action="https://formsubmit.co/vihigamarketplaceteam@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" id="dlgSubject" value="[Vihiga Times] New request">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_captcha" value="false"> <!-- UPDATE: "true" enables captcha -->
+                    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <!-- <input type="hidden" name="_next" value="https://vihigatimes.co.ke/payments/thanks.html"> -->
+                    <div class="dlg-grid" id="dlgFields"></div>
+                    <div class="dlg-foot">
+                        <p class="dlg-disclaimer"><svg class="icon">
+                                <use href="#i-alert" />
+                            </svg><span>After paying, confirm with the <strong>transaction code from your M-Pesa
+                                    message</strong> (Payment Confirmation form or WhatsApp 0769882553). A screenshot
+                                can be added as extra support — the code is what we verify. Advertising: pay only after
+                                approval.</span></p>
+                        <button type="submit" class="btn btn-primary btn-block" id="dlgSubmit">Send request</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </dialog>
 
     <script>
         'use strict';
         /* ==========================================================================
-           EDIT ME — SITE CONFIGURATION (single source for contacts + routing)
+           EDIT ME — SITE CONFIGURATION (contacts + routing in one place)
            ========================================================================== */
         const CONFIG = {
-            // Official WhatsApp / call line: 0769882553
-            whatsappNumber: '254769882553',   // UPDATE: international format, digits only
+            whatsappNumber: '254769882553',   // UPDATE: official WhatsApp / call line
             whatsappText: 'Hello Vihiga Times, I need help with a payment.',
             confirmText: 'Hello Vihiga Times, I have made a payment. My M-Pesa transaction code is: ',
             reportText: 'Hello Vihiga Times, I want to report a payment problem. My M-Pesa transaction code is: ',
@@ -3173,8 +3636,6 @@
             },
             formSubmitBase: 'https://formsubmit.co/'
         };
-
-        /* Payment-confirmation routing per category. UPDATE to re-route. */
         const CATEGORY_ROUTES = { marketplace: 'marketplace', advertising: 'advertising', media: 'advertising', partnerships: 'advertising' };
         const CATEGORY_LABELS = { marketplace: 'Marketplace', advertising: 'Advertising', media: 'Media & Publishing', partnerships: 'Partnerships' };
         const TEAM_LABELS = { marketplace: 'Marketplace team', advertising: 'Advertising team' };
@@ -3192,9 +3653,7 @@
             toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
         }
 
-        /* ==========================================================================
-           COPY BUTTONS — copy whatever number is displayed in the same card
-           ========================================================================== */
+        /* ---------- copy buttons (read the displayed number) ---------- */
         function copyText(text) {
             if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
             return new Promise((resolve, reject) => {
@@ -3222,9 +3681,7 @@
             });
         }
 
-        /* ==========================================================================
-           WHATSAPP — every [data-wa] link opens the user's WhatsApp with a message
-           ========================================================================== */
+        /* ---------- WhatsApp links (open the user's WhatsApp) ---------- */
         function initWhatsApp() {
             $$('[data-wa]').forEach(a => {
                 const kind = a.dataset.wa;
@@ -3234,9 +3691,7 @@
             });
         }
 
-        /* ==========================================================================
-           MOBILE MENU
-           ========================================================================== */
+        /* ---------- mobile menu ---------- */
         function initMenu() {
             const btn = $('#menuBtn'), panel = $('#mobileMenu');
             const close = () => { panel.classList.remove('open'); btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
@@ -3249,9 +3704,7 @@
             document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
         }
 
-        /* ==========================================================================
-           SCROLL-SPY — highlights + auto-centres the active quick-nav chip
-           ========================================================================== */
+        /* ---------- scroll-spy (auto-centres the active quick-nav chip) ---------- */
         function initScrollSpy() {
             const inner = $('#quicknavInner');
             const chips = $$('.qchip', inner);
@@ -3272,9 +3725,7 @@
             sections.forEach(s => io.observe(s));
         }
 
-        /* ==========================================================================
-           BACK TO TOP
-           ========================================================================== */
+        /* ---------- back to top ---------- */
         function initBackToTop() {
             const btn = $('#backToTop');
             const onScroll = () => btn.classList.toggle('show', window.scrollY > 600);
@@ -3285,9 +3736,8 @@
 
         /* ==========================================================================
            CAROUSELS — swipe + snap + peek + fades + arrows + dots + auto-scroll.
-           Auto-scroll pauses on hover/touch/keyboard, when off-screen, when a dialog
-           is open, and permanently after manual navigation (pause button toggles).
-           At ≥900px CSS turns tracks into grids and controls hide automatically.
+           Payment carousel auto-advances; pauses on interaction / off-screen /
+           open dialog; pause button toggles. ≥900px CSS switches tracks to grids.
            ========================================================================== */
         function initCarousels() {
             const gridMQ = window.matchMedia('(min-width: 900px)');
@@ -3309,7 +3759,6 @@
                     dotsWrap.appendChild(d);
                     return d;
                 });
-
                 function stop() {
                     stopped = true;
                     if (autoBtn) { autoBtn.classList.add('paused'); autoBtn.setAttribute('aria-label', 'Resume auto-scroll'); autoBtn.setAttribute('aria-pressed', 'true'); }
@@ -3365,9 +3814,7 @@
             });
         }
 
-        /* ==========================================================================
-           TABLES — arrows + fades appear only when the table actually overflows
-           ========================================================================== */
+        /* ---------- tables: arrows + fades only when they overflow ---------- */
         function initTableScroll() {
             $$('[data-tablescroll]').forEach(block => {
                 const wrap = $('.table-wrap', block), shell = $('.table-shell', block);
@@ -3387,9 +3834,10 @@
         }
 
         /* ==========================================================================
-           FORMS CONFIG — one entry per card. UPDATE: edit fields/subjects/routing.
-           team: 'marketplace' | 'advertising' | 'routed' (confirmation only).
-           Common fields (name, phone, optional email, message) are added for you.
+           FORMS CONFIG — one entry per card. UPDATE fields / prices / routing here.
+           team: 'marketplace' | 'advertising' | 'routed'.
+           Common fields (name, phone, optional email, message) are added for you
+           unless custom:true. Prices imported from vihigatimes.co.ke (Dec 2026).
            ========================================================================== */
         function f(name, label, type, opts) { return Object.assign({ name: name, label: label, type: type }, opts || {}); }
         const COMMON = [
@@ -3397,86 +3845,168 @@
             f('phone', 'Phone / WhatsApp number', 'tel', { req: 1, ph: '07XX XXX XXX', inputmode: 'tel' })
         ];
         const EMAIL_FIELD = f('email', 'Your email', 'email', { ph: 'you@example.com', autocomplete: 'email' });
-        const DURATIONS = ['1 week', '2 weeks', '1 month', '3 months', 'Custom'];
+        const MP_CATEGORIES = ['Agriculture', 'Electronics', 'Fashion', 'Furniture', 'Construction', 'Beauty', 'Food', 'Automotive', 'Education', 'Transport', 'Services', 'Other Businesses'];
+        const MP_MONTHS = ['1 month', '2 months', '3 months', '6 months'];
+        const AD_DAYS = ['30 days', '60 days', '90 days', 'Custom'];
+        const PACKAGES = [
+            'Starter — KES 1,500 / 30 days',
+            'Business — KES 3,500 / 30 days',
+            'Premium — KES 7,500 / 30 days',
+            'Platinum — KES 15,000 / 30 days',
+            'Custom / bundle — quoted per campaign'
+        ];
+        const AD_SERVICES = [
+            'Sponsored articles — quoted per article',
+            'Article writing — quoted per article',
+            'Premium sponsored article — quoted per campaign',
+            'Banner advertising — from package rates',
+            'Sidebar advertising — quoted per placement',
+            'Featured homepage placement — premium',
+            'Social media promotion — quoted per post',
+            'Event promotion — quoted per event',
+            'Job advertisements — quoted per vacancy',
+            'Business directory listing — quoted per listing',
+            'Sponsored category page — quoted per category',
+            'Campaign sponsorships — custom quotation',
+            'Advert design — quoted per design',
+            'Newsletter advertising — coming soon (register interest)',
+            'Sponsored videos — coming soon (register interest)'
+        ];
 
         const FORMS = {
-            product: {
-                title: 'Marketplace product submission', team: 'marketplace',
-                subject: 'Marketplace product submission', submit: 'Submit product',
-                intro: 'Submit your product for review. After approval we confirm the listing price — pay via the official channels, then confirm with your M-Pesa code.',
-                msgLabel: 'Product description', msgReq: true,
+            card: {
+                title: 'Advertising card booking', team: 'marketplace',
+                subject: 'Marketplace advertising card booking (KSh 10/card/month)', submit: 'Book cards',
+                intro: 'KSh 10 per card per month — 1 product, 1 photo, a WhatsApp button and category placement. Orders of 11+ cards unlock premium placement and social media promotion.',
                 fields: [
-                    f('product_name', 'Product name', 'text', { req: 1, ph: 'e.g. Samsung A15, 128GB' }),
-                    f('category', 'Category', 'select', { req: 1, options: ['Electronics', 'Fashion & Clothing', 'Home & Living', 'Food & Grocery', 'Health & Beauty', 'Farm & Garden', 'Services', 'Other'] }),
-                    f('price_kes', 'Price (KES)', 'number', { req: 1, min: 1, ph: 'e.g. 2500' })
-                ]
-            },
-            productcard: {
-                title: 'Product card booking', team: 'marketplace',
-                subject: 'Product card booking', submit: 'Send booking',
-                intro: 'Book an individual product card. Standard listing period is 30 days.',
-                fields: [
-                    f('item', 'Product / business name', 'text', { req: 1 }),
-                    f('duration', 'Listing period', 'select', { req: 1, options: ['30 days (standard)', '60 days', '90 days', 'Other'] })
+                    f('category', 'Category', 'select', { req: 1, options: MP_CATEGORIES }),
+                    f('cards', 'Number of cards', 'number', { req: 1, min: 1, max: 60, ph: 'e.g. 1', hint: 'KSh 10 each per month. 11+ = premium benefits.' }),
+                    f('duration', 'Duration', 'select', { req: 1, options: MP_MONTHS })
                 ]
             },
             minishop: {
                 title: 'Mini shop application', team: 'marketplace',
-                subject: 'Mini shop application', submit: 'Send application',
-                intro: 'Apply for a mini shop listing. We review, confirm the price, then you pay and confirm.',
+                subject: 'Mini shop application (KSh 100/month)', submit: 'Send application',
+                intro: 'KSh 100 per month — up to 6 product spaces, shop header with your business name, category placement and a shared WhatsApp button.',
                 fields: [
                     f('shop_name', 'Shop name', 'text', { req: 1 }),
-                    f('location', 'Location', 'text', { req: 1, ph: 'Town / area' }),
-                    f('products', 'What do you sell?', 'text', { req: 1 })
+                    f('location', 'Location', 'text', { req: 1, ph: 'Town / area, e.g. Mbale' }),
+                    f('category', 'Category', 'select', { req: 1, options: MP_CATEGORIES }),
+                    f('duration', 'Duration', 'select', { req: 1, options: MP_MONTHS })
                 ]
             },
             generalshop: {
                 title: 'General shop application', team: 'marketplace',
-                subject: 'General shop application', submit: 'Send application',
-                intro: 'Apply for a full shop listing. Business verification applies.',
+                subject: 'General shop application (KSh 250/month)', submit: 'Send application',
+                intro: 'KSh 250 per month — up to 20 product spaces, featured placement at the top of your category, priority support and monthly renewal reminders.',
                 fields: [
                     f('business_name', 'Business name', 'text', { req: 1 }),
                     f('location', 'Location', 'text', { req: 1, ph: 'Town / area' }),
-                    f('business_type', 'Business type', 'text', { req: 1, ph: 'e.g. Retail, services, wholesale' })
+                    f('category', 'Category', 'select', { req: 1, options: MP_CATEGORIES }),
+                    f('duration', 'Duration', 'select', { req: 1, options: MP_MONTHS })
                 ]
             },
-            advertising: {
-                title: 'Advertising booking', team: 'advertising',
-                subject: 'Advertising booking', submit: 'Send booking',
-                intro: 'Book a campaign or promotion. We confirm placement, duration and price before you pay.',
+            upload: {
+                title: 'Upload your product', team: 'marketplace',
+                subject: 'Marketplace product upload', submit: 'Submit product',
+                intro: 'Use this after booking and paying. Send clear photos via WhatsApp 0769882553 if the files are heavy. We review and publish your listing.',
+                msgLabel: 'Product description', msgReq: true,
+                fields: [
+                    f('product_title', 'Product title', 'text', { req: 1, ph: 'e.g. Samsung A15, 128GB' }),
+                    f('category', 'Category', 'select', { req: 1, options: MP_CATEGORIES }),
+                    f('price_kes', 'Price (KES)', 'number', { req: 1, min: 1, ph: 'e.g. 2500' }),
+                    f('mpesa_code', 'M-Pesa transaction code', 'text', { req: 1, id: 'dlgCode', pattern: '[A-Za-z0-9]{10}', minlen: 10, maxlen: 10, title: '10-character M-Pesa code', ph: 'e.g. QGH7W2XYZ1', hint: 'From your booking payment SMS.' }),
+                    f('booking_reference', 'Booking reference / space code', 'text', { ph: 'If available' })
+                ]
+            },
+            package: {
+                title: 'Book a 2027 package', team: 'advertising',
+                subject: '2027 advertising package booking', submit: 'Reserve package',
+                intro: 'Flat fee, 30 consecutive days. We review your advert, confirm availability, then send payment instructions — you pay only after approval.',
                 fields: [
                     f('business', 'Business / brand name', 'text', { req: 1 }),
-                    f('ad_type', 'Advertising type', 'select', { req: 1, options: ['Homepage banner', 'Category advertising', 'Sponsored banner', 'Business promotion', 'Special campaign'] }),
-                    f('duration', 'Campaign duration', 'select', { req: 1, options: DURATIONS })
+                    f('package', 'Package', 'select', { req: 1, options: PACKAGES }),
+                    f('duration', 'Campaign length', 'select', { req: 1, options: AD_DAYS }),
+                    f('artwork', 'Artwork', 'select', { req: 1, options: ['I will supply artwork (JPG/PNG/WebP)', 'Please design my advert (quoted separately)'] }),
+                    f('start_date', 'Preferred start date', 'text', { ph: 'e.g. 5 Jan 2027' })
                 ]
             },
-            banners: {
-                title: 'Banner & ad-space inquiry', team: 'advertising',
-                subject: 'Banner / ad-space inquiry', submit: 'Send inquiry',
-                intro: 'Ask about placements, sizes and availability. We reply with a quotation.',
+            individual: {
+                title: 'Individual advertising service', team: 'advertising',
+                subject: 'Individual advertising service request', submit: 'Send request',
+                intro: 'Buy exactly what you need — no monthly package required. Most services are quoted; paid links and landing pages have their own forms.',
                 fields: [
-                    f('placement', 'Preferred placement', 'select', { req: 1, options: ['Homepage', 'Category page', 'Article page', 'Other'] }),
-                    f('size', 'Preferred size', 'text', { ph: 'e.g. 970×250 (or ask us)' }),
-                    f('duration', 'Duration', 'select', { req: 1, options: DURATIONS })
+                    f('business', 'Business / brand name', 'text', { req: 1 }),
+                    f('service', 'Service', 'select', { req: 1, options: AD_SERVICES })
                 ]
             },
             sponsored: {
                 title: 'Sponsored article / interview', team: 'advertising',
                 subject: 'Sponsored content request', submit: 'Send request',
-                intro: 'Request sponsored content. All content passes editorial review and is labelled as sponsored.',
+                intro: 'All paid articles are labelled "Sponsored" and pass editorial review — publication is not automatic.',
                 fields: [
-                    f('content_type', 'Content type', 'select', { req: 1, options: ['Sponsored article', 'Business feature', 'Promotional article', 'Sponsored interview', 'Event coverage'] }),
+                    f('business', 'Business / brand name', 'text', { req: 1 }),
+                    f('option', 'How should we produce it?', 'select', { req: 1, options: ['Publish my supplied content', 'Vihiga Times writes it (article writing)', 'Premium — with homepage / social promotion'] }),
                     f('topic', 'Topic / working title', 'text', { req: 1 })
+                ]
+            },
+            links: {
+                title: 'Paid link insertion', team: 'advertising',
+                subject: 'Paid link insertion (KES 1,500/link)', submit: 'Request link',
+                intro: 'KES 1,500 per link inside an existing relevant article. All paid links carry rel="sponsored" — we do not sell dofollow links. We verify destination, anchor and target article.',
+                fields: [
+                    f('business', 'Business / brand name', 'text', { req: 1 }),
+                    f('destination_url', 'Destination URL', 'url', { req: 1, ph: 'https://…' }),
+                    f('anchor_text', 'Anchor text', 'text', { req: 1 }),
+                    f('target_article', 'Target article (URL or topic)', 'text', { req: 1 }),
+                    f('link_count', 'Number of links', 'number', { req: 1, min: 1, ph: 'e.g. 1' })
+                ]
+            },
+            landing: {
+                title: 'Dedicated landing page', team: 'advertising',
+                subject: 'Dedicated landing page quote', submit: 'Request quote',
+                intro: 'A standalone page on vihigatimes.co.ke for one advertiser and one goal — your branding, lead form, WhatsApp and call buttons. Custom quotation.',
+                fields: [
+                    f('business', 'Business / brand name', 'text', { req: 1 }),
+                    f('goal', 'Main goal', 'select', { req: 1, options: ['Enquiries / leads', 'Bookings', 'Sales', 'Event promotion', 'Other'] }),
+                    f('timeline', 'When do you need it?', 'text', { ph: 'e.g. within 2 weeks' })
+                ]
+            },
+            artwork: {
+                title: 'Advert artwork / design request', team: 'advertising',
+                subject: 'Advert artwork / design submission', submit: 'Send artwork details',
+                intro: 'Send artwork details here; attach files up to ~5MB by reply email, or use WhatsApp 0769882553 for larger files. Recommended sizes are in the Packages section.',
+                fields: [
+                    f('business', 'Business / brand name', 'text', { req: 1 }),
+                    f('booking_reference', 'Booking reference', 'text', { ph: 'If available' }),
+                    f('destination_url', 'Destination link for the advert', 'url', { ph: 'https://…' }),
+                    f('design', 'Artwork option', 'select', { req: 1, options: ['I will supply artwork (JPG/PNG/WebP)', 'Please design my advert (quoted)'] })
                 ]
             },
             collab: {
                 title: 'Business collaboration', team: 'advertising',
                 subject: 'Business collaboration proposal', submit: 'Send proposal',
-                intro: 'Propose a partnership or sponsored project. A written agreement follows.',
+                intro: 'Partnerships, campaign and event sponsorships, sponsored projects. A written agreement with agreed deliverables follows.',
                 msgLabel: 'Your proposal', msgReq: true,
                 fields: [
                     f('organisation', 'Organisation / business', 'text', { req: 1 }),
-                    f('collab_type', 'Collaboration type', 'select', { req: 1, options: ['Business partnership', 'Promotional collaboration', 'Campaign partnership', 'Sponsored project', 'Other'] })
+                    f('collab_type', 'Collaboration type', 'select', { req: 1, options: ['Business partnership', 'Promotional collaboration', 'Campaign partnership', 'Event sponsorship', 'Sponsored project', 'Other'] })
+                ]
+            },
+            renew: {
+                title: 'Renew a listing / campaign', team: 'routed', custom: true,
+                subject: 'Renewal request', submit: 'Send renewal',
+                intro: 'Marketplace: reply RENEW to our WhatsApp reminder and pay the same amount. Advertising: we confirm availability and send payment instructions.',
+                fields: [
+                    f('full_name', 'Full name', 'text', { req: 1, autocomplete: 'name' }),
+                    f('phone', 'Phone / WhatsApp number', 'tel', { req: 1, inputmode: 'tel', ph: '07XX XXX XXX' }),
+                    f('category', 'What are you renewing?', 'select', { req: 1, id: 'dlgCategory', options: [['marketplace', 'Marketplace listing (card / mini shop / general shop)'], ['advertising', 'Advertising campaign / package']] }),
+                    f('route_note', '', 'note', { id: 'dlgRouteNote', text: 'Choose a category — we send this to the matching Vihiga Times team.' }),
+                    f('item', 'Listing / campaign name', 'text', { req: 1, ph: 'e.g. Mini shop — Achieng Fashions, Mbale' }),
+                    f('booking_reference', 'Booking reference / space code', 'text', { req: 1 }),
+                    f('duration', 'Renewal period', 'select', { req: 1, options: ['1 month / 30 days', '2 months / 60 days', '3 months / 90 days'] }),
+                    f('mpesa_code', 'M-Pesa transaction code', 'text', { id: 'dlgCode', pattern: '[A-Za-z0-9]{10}', minlen: 10, maxlen: 10, title: '10-character M-Pesa code', ph: 'If already paid', hint: 'Optional — add it if you have already paid.' }),
+                    f('extra_info', 'Additional information', 'textarea', { full: 1, ph: 'Anything else we should know.' })
                 ]
             },
             confirmation: {
@@ -3488,9 +4018,9 @@
                     f('phone_used', 'Phone number used for payment', 'tel', { req: 1, inputmode: 'tel', ph: '07XX XXX XXX', hint: 'The exact M-Pesa number the money was sent from.' }),
                     f('mpesa_code', 'M-Pesa transaction code', 'text', { req: 1, id: 'dlgCode', pattern: '[A-Za-z0-9]{10}', minlen: 10, maxlen: 10, title: '10-character M-Pesa code', ph: 'e.g. QGH7W2XYZ1', hint: '10 characters from the M-Pesa SMS. Auto-capitalised.' }),
                     f('amount_kes', 'Amount paid (KES)', 'number', { req: 1, min: 1, ph: 'e.g. 1500' }),
-                    f('service_category', 'Service category', 'select', { req: 1, id: 'dlgCategory', options: [['marketplace', 'Marketplace (products & shops)'], ['advertising', 'Advertising (banners & ad spaces)'], ['media', 'Media & publishing'], ['partnerships', 'Partnerships & collaborations']] }),
+                    f('service_category', 'Service category', 'select', { req: 1, id: 'dlgCategory', options: [['marketplace', 'Marketplace (cards & shops)'], ['advertising', 'Advertising (packages & banners)'], ['media', 'Media & publishing'], ['partnerships', 'Partnerships & collaborations']] }),
                     f('route_note', '', 'note', { id: 'dlgRouteNote', text: 'Choose a category — we send this to the matching Vihiga Times team.' }),
-                    f('service_purchased', 'Service paid for', 'text', { req: 1, ph: 'e.g. Sponsored product, homepage banner…' }),
+                    f('service_purchased', 'Service paid for', 'text', { req: 1, ph: 'e.g. 2 advertising cards, Business package…' }),
                     f('booking_reference', 'Booking reference', 'text', { ph: 'e.g. VT-2026-0142' }),
                     f('extra_info', 'Additional information', 'textarea', { full: 1, ph: 'e.g. paying for several listings, or the payment came from a different name/number.' })
                 ]
@@ -3534,6 +4064,7 @@
                 if (fl.pattern) input.pattern = fl.pattern;
                 if (fl.title) input.title = fl.title;
                 if (fl.min != null) input.min = fl.min;
+                if (fl.max != null) input.max = fl.max;
                 if (fl.minlen) input.minLength = fl.minlen;
                 if (fl.maxlen) input.maxLength = fl.maxlen;
                 if (fl.autocomplete) input.autocomplete = fl.autocomplete;
@@ -3547,7 +4078,7 @@
         }
 
         /* ==========================================================================
-           DIALOG ENGINE — open the right form, route it, validate, submit
+           DIALOG ENGINE — full-screen sheet, tick close, presets, routing, submit
            ========================================================================== */
         let currentKey = null;
         function updateDialogRoute() {
@@ -3556,13 +4087,26 @@
             if (team) {
                 form.action = CONFIG.formSubmitBase + CONFIG.emails[team];
                 $('#dlgTeam').textContent = 'Goes to: ' + CONFIG.emails[team];
-                if (note) note.textContent = 'This confirmation goes to the ' + TEAM_LABELS[team] + ' (' + CONFIG.emails[team] + ').';
+                if (note) note.textContent = 'This goes to the ' + TEAM_LABELS[team] + ' (' + CONFIG.emails[team] + ').';
             } else {
-                $('#dlgTeam').textContent = 'Choose a category to route this confirmation.';
+                $('#dlgTeam').textContent = 'Choose a category to route this form.';
                 if (note) note.textContent = 'Choose a category — we send this to the matching Vihiga Times team.';
             }
         }
-        function openForm(key) {
+        /* Pre-select a service/package when a pricing or package button is used */
+        function applyPreset(grid, preset) {
+            if (!preset) return;
+            const names = ['package', 'service', 'category', 'listing_type', 'service_purchased', 'item'];
+            for (const n of names) {
+                const el = grid.querySelector('[name="' + n + '"]');
+                if (!el) continue;
+                if (el.tagName === 'SELECT') {
+                    const opt = Array.from(el.options).find(o => o.value === preset);
+                    if (opt) { el.value = preset; return; }
+                } else { el.value = preset; return; }
+            }
+        }
+        function openForm(key, preset) {
             const cfg = FORMS[key];
             if (!cfg) return;
             currentKey = key;
@@ -3582,22 +4126,25 @@
                 $('#dlgForm').action = CONFIG.formSubmitBase + CONFIG.emails[cfg.team];
                 $('#dlgTeam').textContent = 'Goes to: ' + CONFIG.emails[cfg.team];
             }
+            applyPreset(grid, preset);
+            if (cfg.team === 'routed') updateDialogRoute();
             const b = $('#dlgSubmit');
             b.disabled = false; b.textContent = cfg.submit || 'Send request';
             const dlg = $('#formDialog');
             if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
             else dlg.setAttribute('open', '');
             document.documentElement.classList.add('lock');
+            dlg.scrollTop = 0;
             const first = grid.querySelector('input,select,textarea');
             if (first) first.focus({ preventScroll: true });
         }
         function initDialog() {
             const dlg = $('#formDialog'), form = $('#dlgForm'), grid = $('#dlgFields');
-            $$('[data-form]').forEach(el => el.addEventListener('click', () => openForm(el.dataset.form)));
-            $('#dlgClose').addEventListener('click', () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
-            dlg.addEventListener('click', e => { if (e.target === dlg) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); } });
+            $$('[data-form]').forEach(el => el.addEventListener('click', () => openForm(el.dataset.form, el.dataset.preset)));
+            const closeDlg = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); document.documentElement.classList.remove('lock'); };
+            $('#dlgClose').addEventListener('click', closeDlg);           // TICK button
+            dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); }); // backdrop
             dlg.addEventListener('close', () => document.documentElement.classList.remove('lock'));
-            // Input hygiene: capitalise codes, clean phone characters (never PINs/OTPs)
             grid.addEventListener('input', e => {
                 const t = e.target;
                 if (t.id === 'dlgCode') t.value = t.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
@@ -3615,12 +4162,10 @@
                 }
                 form.action = CONFIG.formSubmitBase + CONFIG.emails[team];
                 let subj = '[Vihiga Times] ' + cfg.subject;
-                if (currentKey === 'confirmation') {
-                    const c = $('#dlgCode');
-                    if (c && c.value) subj += ' — ' + c.value;
-                    const cat = $('#dlgCategory');
-                    if (cat && cat.value) subj += ' (' + (CATEGORY_LABELS[cat.value] || cat.value) + ')';
-                }
+                const c = $('#dlgCode');
+                if (c && c.value) subj += ' — ' + c.value;
+                const cat = $('#dlgCategory');
+                if (cat && cat.value) subj += ' (' + (CATEGORY_LABELS[cat.value] || cat.value) + ')';
                 $('#dlgSubject').value = subj;
                 const b = $('#dlgSubmit');
                 b.disabled = true; b.textContent = 'Sending…';
