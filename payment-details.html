@@ -5,95 +5,85 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="The official Vihiga Times Payment Centre: verified M-Pesa payment details, service purchases, payment confirmation, pricing, refunds and payment safety.">
+        content="Official Vihiga Times Payment Centre: M-Pesa Till & Pochi la Biashara payments, bookings, payment confirmation, pricing, refunds and payment safety.">
     <meta name="theme-color" content="#102B24">
     <meta name="color-scheme" content="light">
     <title>Payment Centre — Vihiga Times</title>
 
     <!--
   ============================================================================
-  VIHIGA TIMES · OFFICIAL PAYMENT CENTRE
-  Single-file page: HTML + embedded CSS + embedded JavaScript. No frameworks.
-  Recommended location: payments/index.html
+  VIHIGA TIMES · OFFICIAL PAYMENT CENTRE  (v2 · fully responsive)
+  Single file: HTML + embedded CSS + embedded JS. No frameworks.
+  Save as: payments/index.html
 
-  HOW TO EDIT THIS PAGE
-  · Every editable spot is tagged with the word  UPDATE:  — just search for it.
-  · Colours, fonts, sizes: edit the variables in the ":root" block of the styles.
-  · Payment numbers: edit the visible numbers inside the three payment cards
-    in section "01 · Pay us". Each Copy button automatically copies whatever
-    number is displayed, so each number lives in ONE place only.
-  · WhatsApp number, receiving emails & form routing: edit CONFIG at the top
-    of the script block at the bottom of this file.
-  · Booking/page links: search  UPDATE (links)  and point them to real pages.
+  WHAT CHANGED IN v2
+  · No page overflow: fluid grids, clamp() type, minmax(0,1fr) everywhere.
+  · Payment methods / services / refunds become swipeable carousels on small
+    screens: PEEKING next card, edge fades, arrow buttons, dots and gentle
+    auto-scroll (pauses on any interaction; pause button included).
+  · New "Bookings & applications" hub: a grid of cards, each opening its own
+    form in a modal dialog, routed to the correct official inbox.
+  · Live payment details: Pochi la Biashara 0769882553 · Till 4133994.
+    Paybill shows "Not yet configured".
+  · WhatsApp floating button on ALL screens (opens the user's WhatsApp).
 
-  GO-LIVE CHECKLIST (do these in order)
-  1. Replace the placeholder payment numbers AND recipient names (section 01).
-     Recipient names must match EXACTLY what M-Pesa displays on the phone.
-  2. Disable or delete any payment channel you do not actually use
-     (instructions are commented on each card).
-  3. Set your real WhatsApp number in CONFIG (bottom script).
-  4. Replace placeholder links: home, marketplace, advertise, media, terms...
-  5. FormSubmit activation: publish the page, then submit ONE test
-     confirmation choosing a Marketplace service and ONE choosing an
-     Advertising service. Each inbox receives an activation email from
-     FormSubmit — click "Activate" in BOTH inboxes, then retest both routes.
-  6. Optional: create a thank-you page and uncomment the "_next" hidden input
-     inside the form to redirect there after a successful submission.
-  7. Delete the amber "Setup notice" banner in section 01.
-  8. Review and finalise the refund policy and service terms (section 06/07).
-     They are a proposed draft, structured for easy editing.
-  9. NEVER add fields for M-Pesa PINs or OTPs. Payment verification is manual.
+  HOW TO EDIT — search the word  UPDATE:
+  · Colours/sizes: ":root" tokens in the styles.
+  · Payment numbers: the .pay-number spans in section 01 (copy buttons read
+    whatever is displayed, so each number is edited in ONE place).
+  · WhatsApp / call number + emails + routing: CONFIG in the bottom script.
+  · Forms (fields, subjects, routing): FORMS config in the bottom script.
+  · Page links: search  UPDATE (links).
+
+  FORMSUBMIT ROUTING (official inboxes)
+  · Marketplace product submissions, product cards, mini/general shops,
+    marketplace payment confirmations  -> vihigamarketplaceteam@gmail.com
+  · Advertising bookings, banner/ad-space inquiries, sponsored articles &
+    interviews, collaborations, their payment confirmations
+                                       -> advertisingteamvihigatimes@gmail.com
+
+  GO-LIVE CHECKLIST
+  1. Confirm the recipient names shown by M-Pesa match the names on the cards.
+  2. Activate FormSubmit for BOTH inboxes: submit one test of each form;
+     click the activation email each inbox receives; then retest.
+  3. Replace placeholder page links (search UPDATE (links)).
+  4. Optional: create a thank-you page and uncomment "_next" in the dialog.
+  5. When Paybill is ready, follow the comment on the Paybill card.
+  6. Review refund policy + service terms (drafts) before launch.
+  7. NEVER collect M-Pesa PINs or OTPs. Verification stays manual.
   ============================================================================
 -->
 
     <style>
         /* ==========================================================================
-   1) DESIGN TOKENS — UPDATE: change the whole look from here.
-   Palette requested: deep forest, payment green, soft background, amber.
+   1) DESIGN TOKENS — UPDATE: retheme the whole page here.
    ========================================================================== */
         :root {
             --forest: #102B24;
-            /* header, hero, footer, major headings            */
             --forest-2: #1B3A30;
-            /* hero gradient / mobile menu                     */
             --green: #16834D;
-            /* primary actions + M-Pesa accents                */
             --green-dark: #0F6B3E;
-            /* hover state for primary buttons                 */
             --green-soft: #8FD8B0;
-            /* light green text on dark backgrounds            */
             --green-tint: #E7F3EC;
-            /* pale green fills (badges, icons, highlights)    */
             --bg: #F3F6F4;
-            /* page background                                 */
             --card: #FFFFFF;
-            /* card surfaces                                   */
             --line: #E2E8E4;
-            /* hairline borders                                */
             --amber: #D99B32;
-            /* warnings / important notices                    */
             --amber-tint: #FCF4E4;
-            /* warning background                              */
             --amber-ink: #7A5510;
-            /* readable warning text                           */
             --red: #B4433A;
-            /* "not eligible" markers                          */
             --ink: #182420;
-            /* body text                                       */
             --muted: #5C6B64;
-            /* secondary text                                  */
             --radius: 14px;
             --radius-sm: 10px;
             --shadow: 0 1px 2px rgba(16, 43, 36, .05), 0 4px 14px rgba(16, 43, 36, .06);
             --header-h: 58px;
-            /* sticky header height (kept in sync below)       */
             --nav-h: 47px;
-            /* sticky quick-nav height (approx, for offsets)   */
             --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, Menlo, monospace;
         }
 
         /* ==========================================================================
-   2) BASE — compact, mobile-first typography (body 14px as requested)
+   2) BASE — fluid and overflow-proof. clamp() keeps type readable at 320px.
    ========================================================================== */
         *,
         *::before,
@@ -105,19 +95,32 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: calc(var(--header-h) + var(--nav-h) + 14px)
+            scroll-padding-top: calc(var(--header-h) + var(--nav-h) + 14px);
+            overflow-x: hidden;
+            overflow-x: clip
         }
 
+        html.lock {
+            overflow: hidden
+        }
+
+        /* scroll lock while dialog is open */
         body {
-            font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: clamp(13px, .3vw + 12.5px, 14px);
+            line-height: 1.55;
             background: var(--bg);
             color: var(--ink);
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            overflow-x: clip;
+            min-width: 0;
         }
 
         img,
         svg {
-            display: block
+            display: block;
+            max-width: 100%
         }
 
         a {
@@ -139,8 +142,9 @@
         }
 
         .container {
-            width: min(1140px, 100% - 32px);
-            margin-inline: auto
+            width: min(1140px, 100% - clamp(20px, 4vw, 32px));
+            margin-inline: auto;
+            min-width: 0
         }
 
         .icon {
@@ -171,7 +175,7 @@
             top: 8px
         }
 
-        /* Buttons (shared) */
+        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -180,11 +184,12 @@
             border: 0;
             cursor: pointer;
             font-weight: 700;
-            font-size: 13.5px;
-            padding: 10px 16px;
+            font-size: 13px;
+            padding: 10px 15px;
             border-radius: var(--radius-sm);
             text-decoration: none;
-            transition: background .15s, border-color .15s, transform .15s
+            transition: background .15s, border-color .15s, transform .15s;
+            max-width: 100%
         }
 
         .btn:active {
@@ -239,7 +244,7 @@
         }
 
         /* ==========================================================================
-   3) HEADER — sticky, deep forest. UPDATE (links): nav destinations.
+   3) HEADER — sticky. UPDATE (links): nav destinations.
    ========================================================================== */
         .site-header {
             position: sticky;
@@ -252,8 +257,9 @@
         .header-inner {
             display: flex;
             align-items: center;
-            gap: 16px;
-            height: var(--header-h)
+            gap: 12px;
+            height: var(--header-h);
+            min-width: 0
         }
 
         .brand {
@@ -261,13 +267,15 @@
             align-items: baseline;
             gap: 10px;
             text-decoration: none;
-            color: #fff
+            color: #fff;
+            min-width: 0
         }
 
         .brand-word {
-            font-size: 16px;
+            font-size: clamp(14px, 2vw, 16px);
             font-weight: 800;
-            letter-spacing: .5px
+            letter-spacing: .5px;
+            white-space: nowrap
         }
 
         .brand-word span {
@@ -281,7 +289,8 @@
             letter-spacing: 1.2px;
             color: var(--green-soft);
             border-left: 1px solid rgba(255, 255, 255, .25);
-            padding-left: 10px
+            padding-left: 10px;
+            white-space: nowrap
         }
 
         .nav-desktop {
@@ -297,7 +306,8 @@
             font-size: 13px;
             font-weight: 600;
             padding: 8px 10px;
-            border-radius: 8px
+            border-radius: 8px;
+            white-space: nowrap
         }
 
         .nav-desktop a:hover {
@@ -320,7 +330,8 @@
             height: 38px;
             cursor: pointer;
             align-items: center;
-            justify-content: center
+            justify-content: center;
+            flex: 0 0 auto
         }
 
         .menu-btn .ic-close {
@@ -360,13 +371,13 @@
         }
 
         /* ==========================================================================
-   4) HERO — forest gradient panel with trust chips and two CTAs
+   4) HERO
    ========================================================================== */
         .hero {
             position: relative;
-            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-2) 100%);
+            background: linear-gradient(135deg, var(--forest), var(--forest-2));
             color: #fff;
-            padding: 38px 0 42px;
+            padding: clamp(26px, 5vw, 40px) 0;
             overflow: hidden
         }
 
@@ -384,7 +395,7 @@
         }
 
         .hero-eyebrow {
-            font-size: 11px;
+            font-size: clamp(10px, 1.5vw, 11px);
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1.6px;
@@ -393,7 +404,7 @@
         }
 
         .hero h1 {
-            font-size: clamp(27px, 4.5vw, 34px);
+            font-size: clamp(24px, 5.5vw, 34px);
             font-weight: 800;
             letter-spacing: -.5px;
             line-height: 1.15;
@@ -401,7 +412,7 @@
         }
 
         .hero-sub {
-            font-size: 14.5px;
+            font-size: clamp(13px, 1.8vw, 14.5px);
             color: rgba(255, 255, 255, .85);
             max-width: 560px;
             margin-bottom: 16px
@@ -411,14 +422,14 @@
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 20px
+            margin-bottom: 18px
         }
 
         .chip {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             color: #DFF3E8;
             background: rgba(22, 131, 77, .28);
@@ -428,8 +439,8 @@
         }
 
         .chip .icon {
-            width: 14px;
-            height: 14px
+            width: 13px;
+            height: 13px
         }
 
         .hero-ctas {
@@ -443,7 +454,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 12.5px;
+            font-size: 12px;
             color: rgba(255, 255, 255, .75)
         }
 
@@ -454,8 +465,8 @@
         }
 
         /* ==========================================================================
-   5) QUICK NAV — sticky pill bar (horizontal scroll on mobile).
-   The scroll-spy script highlights the section you are reading.
+   5) STICKY QUICK NAV — scrollable chips; the scroll-spy auto-centres the
+   active chip as you read (auto-scroll navigation).
    ========================================================================== */
         .quicknav {
             position: sticky;
@@ -501,19 +512,15 @@
         }
 
         /* ==========================================================================
-   6) LAYOUT — desktop: main column (~68%) + sticky sidebar (~32%).
-   Below 1024px the sidebar is hidden (its content also exists in the main
-   column, so nothing is lost on mobile).
+   6) SECTION SCAFFOLD — full-width professional grids, no wasted space
    ========================================================================== */
-        .layout {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 316px;
-            gap: 26px;
-            padding: 26px 0 40px
+        main {
+            padding: clamp(20px, 3vw, 28px) 0 40px
         }
 
         main section {
-            margin-bottom: 34px
+            margin-bottom: clamp(26px, 4vw, 36px);
+            min-width: 0
         }
 
         .sec-kicker {
@@ -530,21 +537,22 @@
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 4px
+            margin-bottom: 4px;
+            min-width: 0
         }
 
         .sec-head h2 {
-            font-size: 20px;
+            font-size: clamp(17px, 1.2vw + 12px, 20px);
             font-weight: 800;
             color: var(--forest);
             letter-spacing: -.2px
         }
 
         .sec-sub {
-            font-size: 13px;
+            font-size: clamp(12px, 1.6vw, 13px);
             color: var(--muted);
             margin-bottom: 14px;
-            max-width: 60ch
+            max-width: 64ch
         }
 
         .pill-verified {
@@ -574,50 +582,216 @@
         }
 
         /* ==========================================================================
-   7) PAYMENT CARDS — compact, copyable. UPDATE numbers inside each card.
+   7) CAROUSELS — mobile: swipe + snap + PEEK of the next card + edge fades
+      + arrows + dots (+ optional auto-scroll). ≥900px: clean grids.
    ========================================================================== */
-        .demo-banner {
+        .car-head {
             display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
             gap: 10px;
-            align-items: flex-start;
-            background: var(--amber-tint);
-            border: 1px solid rgba(217, 155, 50, .45);
-            color: var(--amber-ink);
-            border-radius: var(--radius-sm);
-            padding: 10px 12px;
-            font-size: 12.5px;
-            margin-bottom: 12px
+            min-width: 0
         }
 
-        .demo-banner .icon {
+        .car-nav {
+            display: flex;
+            gap: 6px;
+            flex: 0 0 auto;
+            padding-bottom: 2px
+        }
+
+        .car-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--forest);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color .15s, color .15s
+        }
+
+        .car-btn:hover {
+            border-color: var(--green);
+            color: var(--green-dark)
+        }
+
+        .car-btn .icon {
             width: 16px;
-            height: 16px;
-            margin-top: 1px
+            height: 16px
         }
 
-        .pay-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-            gap: 12px
+        .car-btn .ic-play {
+            display: none
         }
 
+        .car-btn.paused .ic-play {
+            display: block
+        }
+
+        .car-btn.paused .ic-pause {
+            display: none
+        }
+
+        .car-shell {
+            position: relative;
+            min-width: 0
+        }
+
+        .car-track {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 6px 2px 12px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            min-width: 0
+        }
+
+        .car-track::-webkit-scrollbar {
+            display: none
+        }
+
+        /* PEEK: each card leaves ~52px of the next card visible at the right edge */
+        .car-track>* {
+            flex: 0 0 calc(100% - 52px);
+            max-width: 330px;
+            min-width: 0;
+            scroll-snap-align: start
+        }
+
+        .car-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 2px
+        }
+
+        .car-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            border: 0;
+            padding: 0;
+            background: #C9D6CF;
+            cursor: pointer;
+            transition: width .2s, background .2s
+        }
+
+        .car-dot.active {
+            background: var(--green);
+            width: 18px
+        }
+
+        /* Edge fades hint that more content exists (shared with tables) */
+        .fade-x {
+            position: relative
+        }
+
+        .fade-x::before,
+        .fade-x::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 10px;
+            width: 26px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .2s;
+            z-index: 2
+        }
+
+        .fade-x::before {
+            left: 0;
+            background: linear-gradient(90deg, var(--bg), rgba(243, 246, 244, 0))
+        }
+
+        .fade-x::after {
+            right: 0;
+            background: linear-gradient(-90deg, var(--bg), rgba(243, 246, 244, 0))
+        }
+
+        .fade-x.can-left::before {
+            opacity: 1
+        }
+
+        .fade-x.can-right::after {
+            opacity: 1
+        }
+
+        .table-shell.fade-x::before,
+        .table-shell.fade-x::after {
+            bottom: 0;
+            border-radius: 12px
+        }
+
+        @media (min-width:900px) {
+            .car-track {
+                display: grid;
+                overflow: visible;
+                padding: 6px 0 0;
+                scroll-snap-type: none;
+                gap: 14px
+            }
+
+            .car-track>* {
+                max-width: none;
+                min-width: 0
+            }
+
+            [data-cols="3"] .car-track {
+                grid-template-columns: repeat(3, minmax(0, 1fr))
+            }
+
+            [data-cols="4"] .car-track {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .car-nav,
+            .car-dots {
+                display: none
+            }
+
+            .fade-x::before,
+            .fade-x::after {
+                display: none
+            }
+        }
+
+        @media (min-width:1100px) {
+            [data-cols="4"] .car-track {
+                grid-template-columns: repeat(4, minmax(0, 1fr))
+            }
+        }
+
+        /* ==========================================================================
+   8) PAYMENT CARDS — UPDATE numbers here (copy buttons follow automatically)
+   ========================================================================== */
         .pay-card {
             background: var(--card);
             border: 1px solid var(--line);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            padding: 14px
+            padding: 14px;
+            display: flex;
+            flex-direction: column
         }
 
         .pay-card.is-inactive {
-            opacity: .55
+            opacity: .62
         }
 
         .pay-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 8px
+            gap: 6px;
+            margin-bottom: 8px;
+            flex-wrap: wrap
         }
 
         .pay-type {
@@ -635,12 +809,13 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: .5px;
             padding: 3px 8px;
-            border-radius: 999px
+            border-radius: 999px;
+            white-space: nowrap
         }
 
         .status-pill::before {
@@ -669,7 +844,7 @@
         }
 
         .pay-label {
-            font-size: 11px;
+            font-size: 10.5px;
             color: var(--muted);
             text-transform: uppercase;
             letter-spacing: .6px;
@@ -687,10 +862,19 @@
 
         .pay-number {
             font-family: var(--mono);
-            font-size: clamp(19px, 2.2vw, 23px);
+            font-size: clamp(17px, 4.2vw, 22px);
             font-weight: 700;
             letter-spacing: .5px;
-            color: var(--forest)
+            color: var(--forest);
+            overflow-wrap: anywhere
+        }
+
+        .pay-number.pending {
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 0
         }
 
         .copy-btn {
@@ -719,7 +903,7 @@
 
         .copy-btn:disabled {
             cursor: not-allowed;
-            opacity: .6
+            opacity: .55
         }
 
         .copy-btn .icon {
@@ -739,7 +923,7 @@
 
         .pay-how {
             border-top: 1px dashed var(--line);
-            margin-top: 10px;
+            margin-top: auto;
             padding-top: 8px
         }
 
@@ -770,8 +954,7 @@
         .pay-how ol {
             margin: 8px 0 4px;
             padding-left: 18px;
-            font-size: 12.5px;
-            color: var(--ink)
+            font-size: 12.5px
         }
 
         .pay-how li {
@@ -803,7 +986,34 @@
             margin-top: 2px
         }
 
-        /* "Already paid?" strip (mobile-friendly duplicate of the sidebar CTA) */
+        /* After-payment disclaimer: transaction code + WhatsApp/call + screenshot */
+        .after-pay {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            background: var(--amber-tint);
+            border: 1px solid rgba(217, 155, 50, .45);
+            color: var(--amber-ink);
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            font-size: 12.5px;
+            margin-top: 14px
+        }
+
+        .after-pay .icon {
+            width: 16px;
+            height: 16px;
+            margin-top: 2px
+        }
+
+        .ap-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px
+        }
+
+        /* "Already paid?" strip */
         .cta-strip {
             display: flex;
             align-items: center;
@@ -814,7 +1024,7 @@
             border: 1px solid rgba(22, 131, 77, .25);
             border-radius: var(--radius);
             padding: 16px 18px;
-            margin-bottom: 34px
+            margin-bottom: clamp(26px, 4vw, 36px)
         }
 
         .cta-strip h3 {
@@ -830,14 +1040,8 @@
         }
 
         /* ==========================================================================
-   8) SERVICE CATEGORY CARDS — UPDATE (links): booking destinations.
+   9) SERVICE CARDS
    ========================================================================== */
-        .svc-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 12px
-        }
-
         .svc-card {
             background: var(--card);
             border: 1px solid var(--line);
@@ -879,8 +1083,7 @@
 
         .svc-list {
             list-style: none;
-            font-size: 12.5px;
-            color: var(--ink)
+            font-size: 12.5px
         }
 
         .svc-list li {
@@ -900,229 +1103,210 @@
             background: var(--green)
         }
 
-        .svc-link {
-            margin-top: auto;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--green-dark);
-            text-decoration: none
-        }
-
-        .svc-link:hover {
-            text-decoration: underline
-        }
-
-        .svc-link .icon {
-            width: 14px;
-            height: 14px
+        .svc-card .btn {
+            margin-top: auto
         }
 
         /* ==========================================================================
-   9) HOW PAYMENT WORKS — numbered vertical timeline
+   10) BOOKINGS HUB — grid of cards; each opens its own dialog form.
+   2 columns on the smallest screens, 3 on desktop. Compact = no waste.
    ========================================================================== */
-        .steps {
+        .forms-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px
+        }
+
+        @media (min-width:900px) {
+            .forms-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px
+            }
+        }
+
+        .form-card {
+            position: relative;
+            text-align: left;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            transition: transform .15s, border-color .15s;
+            min-width: 0
+        }
+
+        .form-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(22, 131, 77, .45)
+        }
+
+        .fc-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px
+        }
+
+        .fc-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: var(--green-tint);
+            color: var(--green-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .fc-icon .icon {
+            width: 16px;
+            height: 16px
+        }
+
+        .fc-team {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            padding: 3px 7px;
+            border-radius: 999px;
+            white-space: nowrap
+        }
+
+        .fc-team.mp {
+            color: var(--green-dark);
+            background: var(--green-tint)
+        }
+
+        .fc-team.ad {
+            color: var(--forest);
+            background: #E8EEEC
+        }
+
+        .fc-title {
+            display: block;
+            font-size: clamp(12.5px, 1.8vw, 13.5px);
+            font-weight: 800;
+            color: var(--forest);
+            line-height: 1.3
+        }
+
+        .fc-desc {
+            display: block;
+            font-size: 11.5px;
+            color: var(--muted);
+            line-height: 1.4
+        }
+
+        .fc-cta {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--green-dark)
+        }
+
+        .fc-cta .icon {
+            width: 13px;
+            height: 13px
+        }
+
+        .form-card.accent {
+            background: linear-gradient(135deg, var(--green-tint), #F2FAF5);
+            border-color: rgba(22, 131, 77, .35)
+        }
+
+        /* ==========================================================================
+   11) STEPS — compact grid cards (3-up desktop, 2-up tablet, list mobile)
+   ========================================================================== */
+        .steps-grid {
             list-style: none;
             display: grid;
-            gap: 14px
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+            counter-reset: s
         }
 
-        .steps li {
-            display: grid;
-            grid-template-columns: 28px 1fr;
-            gap: 12px;
-            position: relative
+        @media (min-width:560px) {
+            .steps-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
         }
 
-        .steps li:not(:last-child)::before {
-            content: "";
-            position: absolute;
-            left: 13px;
-            top: 30px;
-            bottom: -16px;
-            width: 2px;
-            background: var(--line)
+        @media (min-width:900px) {
+            .steps-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 14px
+            }
         }
 
-        .step-num {
-            width: 28px;
-            height: 28px;
+        .steps-grid li {
+            counter-increment: s;
+            display: flex;
+            gap: 10px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 12px;
+            min-width: 0
+        }
+
+        .steps-grid li::before {
+            content: counter(s);
+            flex: 0 0 auto;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             background: var(--green-tint);
             color: var(--green-dark);
             font-weight: 800;
-            font-size: 13px;
+            font-size: 12.5px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            position: relative;
-            z-index: 1
+            justify-content: center
         }
 
-        .steps h3 {
-            font-size: 14px;
+        .steps-grid h3 {
+            font-size: 13px;
             font-weight: 700;
             color: var(--forest);
             margin-bottom: 2px
         }
 
-        .steps p {
-            font-size: 12.5px;
+        .steps-grid p {
+            font-size: 12px;
             color: var(--muted)
         }
 
         /* ==========================================================================
-   10) CONFIRMATION FORM — routed by category via FormSubmit (see script)
+   12) CONFIRM PANEL — buttons open the routed dialog / WhatsApp / call
    ========================================================================== */
-        .form-card {
-            padding: 18px
+        .confirm-panel {
+            padding: clamp(14px, 2.5vw, 20px)
         }
 
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px
-        }
-
-        .field {
+        .confirm-actions {
             display: flex;
-            flex-direction: column;
-            gap: 5px
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0
         }
 
-        .field.full {
-            grid-column: 1/-1
-        }
-
-        .field label {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--ink)
-        }
-
-        .field label em {
-            font-style: normal;
-            font-weight: 500;
-            color: var(--muted)
-        }
-
-        .field input,
-        .field select,
-        .field textarea {
-            font: inherit;
-            font-size: 14px;
-            color: var(--ink);
-            background: #FBFDFC;
-            border: 1px solid var(--line);
-            border-radius: var(--radius-sm);
-            padding: 10px 12px;
-            width: 100%
-        }
-
-        .field input:focus,
-        .field select:focus,
-        .field textarea:focus {
-            outline: none;
-            border-color: var(--green);
-            box-shadow: 0 0 0 3px rgba(22, 131, 77, .15)
-        }
-
-        .field textarea {
-            resize: vertical;
-            min-height: 74px
-        }
-
-        .field .hint {
-            font-size: 11.5px;
-            color: var(--muted)
-        }
-
-        #mpesaCode {
-            font-family: var(--mono);
-            text-transform: uppercase;
-            letter-spacing: 1px
-        }
-
-        .route-note {
-            grid-column: 1/-1;
-            display: flex;
-            gap: 8px;
-            align-items: flex-start;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--green-dark);
-            background: var(--green-tint);
-            border-radius: var(--radius-sm);
-            padding: 8px 10px
-        }
-
-        .route-note .icon {
-            width: 14px;
-            height: 14px;
-            margin-top: 2px
-        }
-
-        .form-warning {
-            grid-column: 1/-1;
-            display: flex;
-            gap: 8px;
-            align-items: flex-start;
-            font-size: 12.5px;
-            color: var(--amber-ink);
-            background: var(--amber-tint);
-            border: 1px solid rgba(217, 155, 50, .45);
-            border-radius: var(--radius-sm);
-            padding: 10px 12px
-        }
-
-        .form-warning .icon {
-            width: 15px;
-            height: 15px;
-            margin-top: 2px
-        }
-
-        .consent {
-            grid-column: 1/-1;
-            display: flex;
-            gap: 8px;
-            align-items: flex-start;
-            font-size: 12.5px;
-            color: var(--ink)
-        }
-
-        .consent input {
-            width: 16px;
-            height: 16px;
-            margin-top: 2px;
-            accent-color: var(--green);
-            flex: 0 0 auto
-        }
-
-        .form-alt {
-            grid-column: 1/-1;
-            text-align: center;
-            font-size: 12.5px;
-            color: var(--muted)
-        }
-
-        .hp {
-            position: absolute;
-            left: -9999px;
-            width: 1px;
-            height: 1px;
-            overflow: hidden
-        }
-
-        /* spam honeypot */
         .pin-note {
             display: flex;
             gap: 8px;
             align-items: center;
             font-size: 12px;
             color: var(--muted);
-            margin-top: 12px
+            margin-top: 10px
         }
 
         .pin-note .icon {
@@ -1132,14 +1316,37 @@
         }
 
         /* ==========================================================================
-   11) TABLES (pricing + service terms) — scroll horizontally on small screens
+   13) TABLES — contained horizontal scroll + arrows + fades when needed
    ========================================================================== */
+        .table-tools {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px
+        }
+
+        .table-block.scrollable .table-tools {
+            display: flex
+        }
+
+        .scroll-hint {
+            font-size: 11.5px;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .table-shell {
+            min-width: 0
+        }
+
         .table-wrap {
             overflow-x: auto;
             background: var(--card);
             border: 1px solid var(--line);
             border-radius: 12px;
-            box-shadow: var(--shadow)
+            box-shadow: var(--shadow);
+            -webkit-overflow-scrolling: touch
         }
 
         table {
@@ -1148,6 +1355,7 @@
             min-width: 520px
         }
 
+        /* scrolls INSIDE the wrapper only */
         th {
             font-size: 11px;
             text-transform: uppercase;
@@ -1156,7 +1364,8 @@
             text-align: left;
             background: #F7FAF8;
             padding: 10px 12px;
-            border-bottom: 1px solid var(--line)
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap
         }
 
         td {
@@ -1175,8 +1384,7 @@
         }
 
         td:first-child {
-            font-weight: 600;
-            color: var(--ink)
+            font-weight: 600
         }
 
         td a {
@@ -1196,14 +1404,8 @@
         }
 
         /* ==========================================================================
-   12) REFUNDS + SAFETY — tick/cross lists, rules grid, disclaimer
+   14) REFUNDS / SAFETY / FAQ / SUPPORT
    ========================================================================== */
-        .refunds-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px
-        }
-
         .refund-card {
             background: var(--card);
             border: 1px solid var(--line);
@@ -1284,15 +1486,23 @@
 
         .rules {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px 16px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 8px;
             margin-bottom: 16px
+        }
+
+        @media (min-width:640px) {
+            .rules {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px 16px
+            }
         }
 
         .rule {
             display: flex;
             gap: 8px;
-            font-size: 12.5px
+            font-size: 12.5px;
+            min-width: 0
         }
 
         .rule .icon {
@@ -1321,10 +1531,6 @@
             margin-top: 2px
         }
 
-        /* ==========================================================================
-   13) FAQ — native <details> accordion (works even without JavaScript).
-   UPDATE: to add a question, copy one <details class="faq-item"> block.
-   ========================================================================== */
         .faq-item {
             background: var(--card);
             border: 1px solid var(--line);
@@ -1341,7 +1547,7 @@
             gap: 12px;
             cursor: pointer;
             padding: 12px 14px;
-            font-size: 13.5px;
+            font-size: clamp(12.5px, 1.8vw, 13.5px);
             font-weight: 700;
             color: var(--forest)
         }
@@ -1373,14 +1579,24 @@
             color: var(--muted)
         }
 
-        /* ==========================================================================
-   14) SUPPORT — contact cards + "report a problem" button
-   ========================================================================== */
         .support-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
             margin-bottom: 14px
+        }
+
+        @media (min-width:560px) {
+            .support-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media (min-width:1000px) {
+            .support-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 14px
+            }
         }
 
         .support-card {
@@ -1388,7 +1604,8 @@
             border: 1px solid var(--line);
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            padding: 16px
+            padding: 16px;
+            min-width: 0
         }
 
         .support-card h3 {
@@ -1419,7 +1636,8 @@
             align-items: flex-start;
             font-size: 12.5px;
             margin-bottom: 7px;
-            word-break: break-all
+            overflow-wrap: anywhere;
+            word-break: break-word
         }
 
         .support-line .icon {
@@ -1431,7 +1649,8 @@
 
         .support-line a {
             text-decoration: none;
-            font-weight: 600
+            font-weight: 600;
+            overflow-wrap: anywhere
         }
 
         .support-line a:hover {
@@ -1445,92 +1664,192 @@
         }
 
         /* ==========================================================================
-   15) SIDEBAR (desktop only) — sticky quick actions
+   15) DIALOG FORMS — one reusable modal; fields built from FORMS config
    ========================================================================== */
-        .side-stack {
-            position: sticky;
-            top: calc(var(--header-h) + var(--nav-h) + 14px);
-            display: grid;
-            gap: 14px
+        dialog.form-dialog {
+            border: 0;
+            border-radius: 16px;
+            padding: 0;
+            width: min(560px, calc(100vw - 20px));
+            max-height: min(88vh, 760px);
+            box-shadow: 0 24px 64px rgba(16, 43, 36, .4);
+            background: var(--card);
+            color: var(--ink);
+            overflow-y: auto
         }
 
-        .side-card {
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
+        dialog.form-dialog::backdrop {
+            background: rgba(16, 43, 36, .55)
+        }
+
+        .dlg-head {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: var(--forest);
+            color: #fff;
+            padding: 13px 16px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .dlg-head h3 {
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.3
+        }
+
+        .dlg-team {
+            font-size: 11px;
+            color: var(--green-soft);
+            margin-top: 3px;
+            overflow-wrap: anywhere
+        }
+
+        .dlg-close {
+            flex: 0 0 auto;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .3);
+            background: none;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .dlg-close:hover {
+            background: rgba(255, 255, 255, .12)
+        }
+
+        .dlg-body {
             padding: 16px
         }
 
-        .side-card h3 {
+        .dlg-intro {
+            font-size: 12.5px;
+            color: var(--muted);
+            margin-bottom: 12px
+        }
+
+        .dlg-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px
+        }
+
+        @media (min-width:560px) {
+            .dlg-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .dlg-grid .full {
+                grid-column: 1/-1
+            }
+        }
+
+        .dlg-foot {
+            display: grid;
+            gap: 12px;
+            margin-top: 14px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .field label em {
+            font-style: normal;
+            font-weight: 500;
+            color: var(--muted)
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            font: inherit;
             font-size: 14px;
-            font-weight: 800;
-            color: var(--forest);
-            margin-bottom: 6px
+            color: var(--ink);
+            background: #FBFDFC;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            width: 100%;
+            min-width: 0
         }
 
-        .side-card p {
-            font-size: 12.5px;
-            color: var(--muted);
-            margin-bottom: 10px
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(22, 131, 77, .15)
         }
 
-        .side-card .tiny {
+        .field textarea {
+            resize: vertical;
+            min-height: 74px
+        }
+
+        .field .hint {
             font-size: 11.5px;
-            color: var(--muted);
-            margin: 8px 0 0
+            color: var(--muted)
         }
 
-        .side-confirm {
-            background: linear-gradient(135deg, var(--green-tint), #F2FAF5);
-            border-color: rgba(22, 131, 77, .3)
-        }
-
-        .side-list {
-            list-style: none
-        }
-
-        .side-list li {
-            margin-bottom: 7px
-        }
-
-        .side-list a {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12.5px;
+        .route-note {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            font-size: 12px;
             font-weight: 600;
-            text-decoration: none
+            color: var(--green-dark);
+            background: var(--green-tint);
+            border-radius: var(--radius-sm);
+            padding: 8px 10px
         }
 
-        .side-list a:hover {
-            text-decoration: underline
-        }
-
-        .side-list .icon {
-            width: 13px;
-            height: 13px
-        }
-
-        .side-emails {
-            margin-top: 10px
-        }
-
-        .side-emails a {
-            display: block;
+        .dlg-disclaimer {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
             font-size: 11.5px;
-            font-weight: 600;
-            text-decoration: none;
-            word-break: break-all;
-            margin-bottom: 5px
+            color: var(--amber-ink);
+            background: var(--amber-tint);
+            border: 1px solid rgba(217, 155, 50, .4);
+            border-radius: var(--radius-sm);
+            padding: 9px 11px
         }
 
-        .side-emails a:hover {
-            text-decoration: underline
+        .dlg-disclaimer .icon {
+            width: 14px;
+            height: 14px;
+            margin-top: 2px
         }
+
+        .hp {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden
+        }
+
+        /* honeypot */
 
         /* ==========================================================================
-   16) FOOTER
+   16) FOOTER + FLOATING BUTTONS + TOAST
    ========================================================================== */
         .site-footer {
             background: var(--forest);
@@ -1540,9 +1859,16 @@
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 1.4fr 1fr 1.2fr;
-            gap: 24px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 20px;
             margin-bottom: 20px
+        }
+
+        @media (min-width:700px) {
+            .footer-grid {
+                grid-template-columns: 1.4fr 1fr 1.2fr;
+                gap: 24px
+            }
         }
 
         .footer-brand {
@@ -1605,27 +1931,40 @@
             color: rgba(255, 255, 255, .6)
         }
 
-        /* ==========================================================================
-   17) FLOATING BUTTONS + TOAST
-   ========================================================================== */
         .fab {
             position: fixed;
             right: 14px;
-            width: 46px;
-            height: 46px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 6px 18px rgba(16, 43, 36, .28);
+            box-shadow: 0 6px 18px rgba(16, 43, 36, .3);
             z-index: 60;
             border: 0;
             cursor: pointer;
             text-decoration: none
         }
 
-        .fab-top {
+        .fab-wa {
             bottom: 14px;
+            background: #1FA855;
+            color: #fff
+        }
+
+        /* WhatsApp: ALL screens */
+        .fab-wa:hover {
+            background: #178F49
+        }
+
+        .fab-wa .icon {
+            width: 22px;
+            height: 22px
+        }
+
+        .fab-top {
+            bottom: 72px;
             background: var(--card);
             color: var(--forest);
             border: 1px solid var(--line);
@@ -1641,18 +1980,12 @@
             transform: none
         }
 
-        .fab-wa {
-            bottom: 70px;
-            background: #1FA855;
-            color: #fff
-        }
-
         .toast {
             position: fixed;
             left: 16px;
             bottom: 16px;
             z-index: 100;
-            max-width: min(340px, calc(100vw - 96px));
+            max-width: min(340px, calc(100vw - 100px));
             background: var(--forest);
             color: #fff;
             font-size: 12.5px;
@@ -1671,34 +2004,7 @@
             transform: none
         }
 
-        /* ==========================================================================
-   18) RESPONSIVE BREAKPOINTS
-   ========================================================================== */
-        @media (max-width:1023px) {
-            .layout {
-                grid-template-columns: 1fr
-            }
-
-            .sidebar {
-                display: none
-            }
-
-            /* sidebar content is duplicated in main */
-            .site-footer {
-                padding-bottom: 84px
-            }
-
-            /* keep floating buttons off the content */
-        }
-
-        @media (min-width:1024px) {
-            .fab-wa {
-                display: none
-            }
-
-            /* WhatsApp float is mobile-only */
-        }
-
+        /* 17) Small-screen refinements + reduced motion */
         @media (max-width:860px) {
             :root {
                 --header-h: 54px
@@ -1713,25 +2019,18 @@
             }
         }
 
-        @media (max-width:640px) {
-            .form-grid {
-                grid-template-columns: 1fr
-            }
-
-            .rules {
-                grid-template-columns: 1fr
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr
-            }
-
+        @media (max-width:400px) {
             .brand-tag {
                 display: none
             }
+
+            .site-footer {
+                padding-bottom: 88px
+            }
+
+            /* keep FABs off footer content */
         }
 
-        /* 19) ACCESSIBILITY: respect users who prefer reduced motion */
         @media (prefers-reduced-motion:reduce) {
             html {
                 scroll-behavior: auto
@@ -1820,12 +2119,42 @@
             <path d="M2 12h20" />
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
         </symbol>
+        <symbol id="i-tag" viewBox="0 0 24 24">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.83z" />
+            <path d="M7 7h.01" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <path d="M9 22V12h6v10" />
+        </symbol>
+        <symbol id="i-monitor" viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M8 21h8" />
+            <path d="M12 17v4" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+            <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </symbol>
+        <symbol id="i-left" viewBox="0 0 24 24">
+            <path d="M15 18l-6-6 6-6" />
+        </symbol>
+        <symbol id="i-right" viewBox="0 0 24 24">
+            <path d="M9 18l6-6-6-6" />
+        </symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24">
+            <rect x="6" y="4" width="4" height="16" />
+            <rect x="14" y="4" width="4" height="16" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+        </symbol>
     </svg>
 
     <a class="skip-link" href="#pay">Skip to payment methods</a>
 
     <!-- ================= HEADER =================
-     UPDATE (links): point Home / Marketplace / Advertise to your real pages. -->
+     UPDATE (links): point Home / Marketplace / Advertise to real pages. -->
     <header class="site-header">
         <div class="container header-inner">
             <a class="brand" href="/">
@@ -1836,7 +2165,7 @@
                 <a href="/">Home</a>
                 <a href="/marketplace/">Marketplace</a>
                 <a href="/advertise/">Advertise</a>
-                <a class="btn btn-primary btn-sm" href="#confirm">Confirm payment</a>
+                <button class="btn btn-primary btn-sm" type="button" data-form="confirmation">Confirm payment</button>
             </nav>
             <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu"
                 aria-label="Open menu">
@@ -1876,7 +2205,7 @@
             </div>
             <div class="hero-ctas">
                 <a class="btn btn-primary" href="#pay">View payment methods</a>
-                <a class="btn btn-ghost" href="#confirm">Confirm a payment</a>
+                <a class="btn btn-ghost" href="#book">Book a service</a>
             </div>
             <p class="hero-verify"><svg class="icon">
                     <use href="#i-shield" />
@@ -1884,12 +2213,12 @@
         </div>
     </section>
 
-    <!-- ================= STICKY QUICK NAV =================
-     Each chip jumps to a section; the script highlights the active one. -->
+    <!-- ================= STICKY QUICK NAV ================= -->
     <nav class="quicknav" aria-label="Page sections">
         <div class="container quicknav-inner" id="quicknavInner">
             <a class="qchip" href="#pay">Pay us</a>
             <a class="qchip" href="#services">Services</a>
+            <a class="qchip" href="#book">Book</a>
             <a class="qchip" href="#steps">Steps</a>
             <a class="qchip" href="#confirm">Confirm</a>
             <a class="qchip" href="#pricing">Pricing</a>
@@ -1900,75 +2229,80 @@
         </div>
     </nav>
 
-    <div class="container layout">
-        <main id="main">
+    <main class="container" id="main">
 
-            <!-- ============ 01 · PAY US · Official payment methods ============
-       UPDATE: replace every placeholder number + recipient name below.
-       The Copy buttons read the displayed number automatically, so you
-       only edit each number ONCE (inside .pay-number).
-       TO DISABLE A CHANNEL: on its <article> add class "is-inactive",
-       change the status pill to  class="status-pill off"  with text
-       "Unavailable", and add  disabled  to its copy button. Or delete the
-       whole <article> card. Never show unverified channels as active. -->
-            <section id="pay">
-                <p class="sec-kicker">01 · Pay us</p>
+        <!-- ============ 01 · PAY US ============
+       Carousel on mobile (peek + arrows + dots + auto-scroll), 3-grid ≥900px.
+       UPDATE: numbers live in the .pay-number spans; copy buttons follow. -->
+        <section id="pay" data-carousel data-cols="3" data-autoplay="true">
+            <p class="sec-kicker">01 · Pay us</p>
+            <div class="car-head">
                 <div class="sec-head">
                     <h2>Official payment methods</h2>
                     <span class="pill-verified"><svg class="icon">
                             <use href="#i-check" />
                         </svg> Official channels</span>
                 </div>
-                <p class="sec-sub">These are the only payment channels published by Vihiga Times. Pay through one of
-                    them, then submit your confirmation below.</p>
-
-                <!-- UPDATE: DELETE this whole banner once real numbers are in place. -->
-                <div class="demo-banner">
-                    <svg class="icon">
-                        <use href="#i-alert" />
-                    </svg>
-                    <span><strong>Setup notice (remove before launch):</strong> the numbers below are placeholders.
-                        Replace them using the UPDATE comments, then delete this banner.</span>
+                <div class="car-nav">
+                    <button type="button" class="car-btn car-auto" aria-label="Pause auto-scroll" aria-pressed="false">
+                        <svg class="icon ic-pause">
+                            <use href="#i-pause" />
+                        </svg>
+                        <svg class="icon ic-play">
+                            <use href="#i-play" />
+                        </svg>
+                    </button>
+                    <button type="button" class="car-btn car-prev" aria-label="Previous payment method"><svg
+                            class="icon">
+                            <use href="#i-left" />
+                        </svg></button>
+                    <button type="button" class="car-btn car-next" aria-label="Next payment method"><svg class="icon">
+                            <use href="#i-right" />
+                        </svg></button>
                 </div>
+            </div>
+            <p class="sec-sub">These are the only payment channels published by Vihiga Times. Pay, then confirm with
+                your M-Pesa transaction code.</p>
 
-                <div class="pay-grid">
+            <div class="car-shell fade-x">
+                <div class="car-track" tabindex="0" aria-label="Payment methods, swipe or use arrows">
 
-                    <!-- CARD 1: M-PESA PAYBILL -->
-                    <article class="pay-card" data-channel="paybill">
+                    <!-- CARD 1: POCHI LA BIASHARA (also the WhatsApp / call line) -->
+                    <article class="pay-card" data-channel="pochi">
                         <div class="pay-top">
-                            <span class="pay-type">Paybill</span>
+                            <span class="pay-type">Pochi</span>
                             <span class="status-pill on">Active</span>
                         </div>
-                        <h3 class="pay-name">M-Pesa Paybill</h3>
-                        <p class="pay-label">Business number</p>
+                        <h3 class="pay-name">M-Pesa Pochi la Biashara</h3>
+                        <p class="pay-label">Business phone number</p>
                         <div class="pay-row">
-                            <span class="pay-number">XXXXXX</span> <!-- UPDATE: real Paybill number -->
-                            <button type="button" class="copy-btn" data-copy-label="Paybill number"
-                                aria-label="Copy Paybill business number">
+                            <span class="pay-number">0769 882 553</span>
+                            <!-- UPDATE: Pochi number (copy strips spaces) -->
+                            <button type="button" class="copy-btn" data-copy-label="Pochi number"
+                                aria-label="Copy Pochi la Biashara number">
                                 <svg class="icon">
                                     <use href="#i-copy" />
                                 </svg><span class="copy-label">Copy</span>
                             </button>
                         </div>
                         <!-- UPDATE: recipient must match EXACTLY what M-Pesa displays -->
-                        <p class="pay-meta">Recipient: <strong>VIHIGA TIMES</strong></p>
-                        <p class="pay-meta">Account no: <strong>Your phone number or booking reference</strong></p>
+                        <p class="pay-meta">Recipient: <strong>Vihiga Times</strong></p>
                         <details class="pay-how">
                             <summary>How to pay</summary>
                             <ol>
                                 <li>Open M-Pesa on your phone.</li>
-                                <li>Select <strong>Lipa na M-Pesa</strong>, then <strong>Pay Bill</strong>.</li>
+                                <li>Select <strong>Lipa na M-Pesa</strong>, then <strong>Pochi la Biashara</strong>.
+                                </li>
                                 <li>Enter the business number shown above.</li>
-                                <li>Account number: your phone number or booking reference.</li>
                                 <li>Enter the agreed amount, then your M-Pesa PIN, and confirm.</li>
                                 <li>Keep the confirmation SMS.</li>
                             </ol>
-                            <p class="pay-note">Charges: Paybill payments are usually free for the customer. Any charge
-                                is shown on your phone before you confirm.</p>
+                            <p class="pay-note">You can also use Send Money to this number. Any charge is shown on your
+                                phone before you confirm.</p>
                         </details>
                     </article>
 
-                    <!-- CARD 2: M-PESA BUY GOODS (TILL) -->
+                    <!-- CARD 2: BUY GOODS TILL -->
                     <article class="pay-card" data-channel="till">
                         <div class="pay-top">
                             <span class="pay-type">Till</span>
@@ -1977,7 +2311,7 @@
                         <h3 class="pay-name">M-Pesa Buy Goods</h3>
                         <p class="pay-label">Till number</p>
                         <div class="pay-row">
-                            <span class="pay-number">XXXXXX</span> <!-- UPDATE: real Till number -->
+                            <span class="pay-number">4133994</span> <!-- UPDATE: Till number -->
                             <button type="button" class="copy-btn" data-copy-label="Till number"
                                 aria-label="Copy Buy Goods till number">
                                 <svg class="icon">
@@ -1985,7 +2319,7 @@
                                 </svg><span class="copy-label">Copy</span>
                             </button>
                         </div>
-                        <p class="pay-meta">Recipient: <strong>VIHIGA TIMES</strong></p>
+                        <p class="pay-meta">Recipient: <strong>Vihiga Times</strong></p>
                         <!-- UPDATE: exact registered name -->
                         <details class="pay-how">
                             <summary>How to pay</summary>
@@ -1997,73 +2331,105 @@
                                 <li>Enter the agreed amount, then your M-Pesa PIN, and confirm.</li>
                                 <li>Keep the confirmation SMS.</li>
                             </ol>
-                            <p class="pay-note">Charges: Buy Goods payments are usually free for the customer. Any
-                                charge is shown before you confirm.</p>
+                            <p class="pay-note">Buy Goods payments are usually free for the customer. Any charge is
+                                shown before you confirm.</p>
                         </details>
                     </article>
 
-                    <!-- CARD 3: M-PESA SEND MONEY -->
-                    <article class="pay-card" data-channel="sendmoney">
+                    <!-- CARD 3: PAYBILL — NOT YET CONFIGURED
+             TO ACTIVATE LATER: remove "is-inactive" from the article, change
+             the pill to class="status-pill on" with text "Active", replace the
+             .pay-number.pending span with a normal .pay-number span holding
+             the real business number, remove "disabled" from the copy button,
+             and swap the note below for a details block like the other cards
+             (Lipa na M-Pesa > Pay Bill > business number > account number). -->
+                    <article class="pay-card is-inactive" data-channel="paybill">
                         <div class="pay-top">
-                            <span class="pay-type">Send Money</span>
-                            <span class="status-pill on">Active</span>
+                            <span class="pay-type">Paybill</span>
+                            <span class="status-pill off">Coming soon</span>
                         </div>
-                        <h3 class="pay-name">M-Pesa Send Money</h3>
-                        <p class="pay-label">Supported mobile number</p>
+                        <h3 class="pay-name">M-Pesa Paybill</h3>
+                        <p class="pay-label">Business number</p>
                         <div class="pay-row">
-                            <span class="pay-number">07XX XXX XXX</span> <!-- UPDATE: real supported line -->
-                            <button type="button" class="copy-btn" data-copy-label="Send Money number"
-                                aria-label="Copy Send Money mobile number">
+                            <span class="pay-number pending">Not yet configured</span>
+                            <button type="button" class="copy-btn" disabled aria-label="Paybill not yet configured">
                                 <svg class="icon">
                                     <use href="#i-copy" />
                                 </svg><span class="copy-label">Copy</span>
                             </button>
                         </div>
-                        <p class="pay-meta">Recipient: <strong>Vihiga Times registered line</strong></p>
-                        <!-- UPDATE: exact registered name -->
-                        <details class="pay-how">
-                            <summary>How to pay</summary>
-                            <ol>
-                                <li>Open M-Pesa on your phone.</li>
-                                <li>Select <strong>Send Money</strong>.</li>
-                                <li>Enter the number shown above and confirm the recipient name.</li>
-                                <li>Enter the agreed amount, then your M-Pesa PIN, and confirm.</li>
-                                <li>Keep the confirmation SMS.</li>
-                            </ol>
-                            <p class="pay-note">Charges: standard Send Money charges apply and are shown before you
-                                confirm.</p>
-                        </details>
+                        <p class="pay-meta">Recipient: <strong>—</strong></p>
+                        <p class="pay-note">Paybill is not available yet. Please use Till <strong>4133994</strong> or
+                            Pochi la Biashara <strong>0769 882 553</strong>.</p>
                     </article>
 
                 </div>
-
-                <p class="pay-verify"><svg class="icon">
-                        <use href="#i-shield" />
-                    </svg> Always confirm the recipient name on your phone matches the names above before completing
-                    payment. Transaction charges follow Safaricom's current M-Pesa tariff.</p>
-            </section>
-
-            <!-- "Already paid?" strip: keeps the confirmation CTA near the top on mobile -->
-            <div class="cta-strip">
-                <div>
-                    <h3>Already paid?</h3>
-                    <p>Submit your M-Pesa transaction details so we can verify and activate your service.</p>
-                </div>
-                <a class="btn btn-primary" href="#confirm">Submit payment confirmation <svg class="icon">
-                        <use href="#i-arrow" />
-                    </svg></a>
             </div>
+            <div class="car-dots" aria-hidden="false"></div>
 
-            <!-- ============ 02 · SERVICES · What you can purchase ============
-       UPDATE (links): point each card to its real booking page. -->
-            <section id="services">
-                <p class="sec-kicker">02 · Purchases</p>
+            <p class="pay-verify"><svg class="icon">
+                    <use href="#i-shield" />
+                </svg> Always confirm the recipient name on your phone matches the names above before completing
+                payment. Charges follow Safaricom's current M-Pesa tariff.</p>
+
+            <!-- AFTER-PAYMENT DISCLAIMER (transaction code + WhatsApp/call + screenshot) -->
+            <div class="after-pay">
+                <svg class="icon">
+                    <use href="#i-alert" />
+                </svg>
+                <div>
+                    <strong>After paying:</strong> send your confirmation using the <strong>transaction code from your
+                        M-Pesa message</strong> — via the Payment Confirmation form or WhatsApp. If possible, you can
+                    also contact us directly on WhatsApp or call <strong>0769882553</strong>, and even send a screenshot
+                    of the M-Pesa message. A screenshot alone is not proof of payment; we verify using the transaction
+                    code.
+                    <div class="ap-actions">
+                        <button type="button" class="btn btn-primary btn-sm" data-form="confirmation">Confirm with
+                            transaction code</button>
+                        <a class="btn btn-outline btn-sm" href="#" data-wa="confirm"><svg class="icon">
+                                <use href="#i-chat" />
+                            </svg> WhatsApp 0769882553</a>
+                        <a class="btn btn-outline btn-sm" href="tel:+254769882553"><svg class="icon">
+                                <use href="#i-phone" />
+                            </svg> Call</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- "Already paid?" strip -->
+        <div class="cta-strip">
+            <div>
+                <h3>Already paid?</h3>
+                <p>Submit your M-Pesa transaction details so we can verify and activate your service.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-form="confirmation">Submit payment confirmation <svg
+                    class="icon">
+                    <use href="#i-arrow" />
+                </svg></button>
+        </div>
+
+        <!-- ============ 02 · SERVICES ============
+       Carousel on mobile, 2x2 / 4-grid on desktop. Buttons open forms. -->
+        <section id="services" data-carousel data-cols="4">
+            <p class="sec-kicker">02 · Purchases</p>
+            <div class="car-head">
                 <div class="sec-head">
                     <h2>What you can purchase</h2>
                 </div>
-                <p class="sec-sub">Booking happens in each service's own section. This Payment Centre explains how to
-                    pay and confirm.</p>
-                <div class="svc-grid">
+                <div class="car-nav">
+                    <button type="button" class="car-btn car-prev" aria-label="Previous service"><svg class="icon">
+                            <use href="#i-left" />
+                        </svg></button>
+                    <button type="button" class="car-btn car-next" aria-label="Next service"><svg class="icon">
+                            <use href="#i-right" />
+                        </svg></button>
+                </div>
+            </div>
+            <p class="sec-sub">Each card opens the matching booking form. More forms are in the Bookings hub below.</p>
+
+            <div class="car-shell fade-x">
+                <div class="car-track" tabindex="0" aria-label="Service categories, swipe or use arrows">
 
                     <article class="svc-card">
                         <div class="svc-icon"><svg class="icon">
@@ -2073,13 +2439,14 @@
                         <p>Shops, products and listing services.</p>
                         <ul class="svc-list">
                             <li>Individual product cards</li>
-                            <li>Mini shop &amp; general shop listings</li>
+                            <li>Mini &amp; general shop listings</li>
                             <li>Sponsored products &amp; promotion</li>
-                            <li>Business &amp; service directory listings</li>
+                            <li>Business &amp; service directory</li>
                         </ul>
-                        <a class="svc-link" href="/marketplace/">Book in the Marketplace <svg class="icon">
+                        <button type="button" class="btn btn-outline btn-sm" data-form="product">Submit a product <svg
+                                class="icon">
                                 <use href="#i-arrow" />
-                            </svg></a>
+                            </svg></button>
                     </article>
 
                     <article class="svc-card">
@@ -2087,16 +2454,17 @@
                                 <use href="#i-ads" />
                             </svg></div>
                         <h3>Advertising</h3>
-                        <p>Banners, advertising spaces and promotions.</p>
+                        <p>Banners, ad spaces and promotions.</p>
                         <ul class="svc-list">
                             <li>Homepage banner advertising</li>
-                            <li>Website &amp; category advertising spaces</li>
-                            <li>Sponsored banners &amp; business promotions</li>
+                            <li>Website &amp; category ad spaces</li>
+                            <li>Sponsored banners &amp; promotions</li>
                             <li>Special advertising campaigns</li>
                         </ul>
-                        <a class="svc-link" href="/advertise/">Book advertising <svg class="icon">
+                        <button type="button" class="btn btn-outline btn-sm" data-form="advertising">Book advertising
+                            <svg class="icon">
                                 <use href="#i-arrow" />
-                            </svg></a>
+                            </svg></button>
                     </article>
 
                     <article class="svc-card">
@@ -2106,14 +2474,15 @@
                         <h3>Media &amp; publishing</h3>
                         <p>Sponsored content and editorial services.</p>
                         <ul class="svc-list">
-                            <li>Sponsored articles &amp; business features</li>
+                            <li>Sponsored articles &amp; features</li>
                             <li>Promotional articles &amp; interviews</li>
                             <li>Event coverage and promotions</li>
-                            <li>Special editorial collaborations</li>
+                            <li>Editorial collaborations</li>
                         </ul>
-                        <a class="svc-link" href="/media/">Book media services <svg class="icon">
+                        <button type="button" class="btn btn-outline btn-sm" data-form="sponsored">Request content <svg
+                                class="icon">
                                 <use href="#i-arrow" />
-                            </svg></a>
+                            </svg></button>
                     </article>
 
                     <article class="svc-card">
@@ -2121,321 +2490,329 @@
                                 <use href="#i-partners" />
                             </svg></div>
                         <h3>Partnerships</h3>
-                        <p>Business collaborations and sponsored projects.</p>
+                        <p>Collaborations and sponsored projects.</p>
                         <ul class="svc-list">
                             <li>Business &amp; campaign partnerships</li>
                             <li>Promotional collaborations</li>
                             <li>Sponsored projects</li>
-                            <li>Special negotiated arrangements</li>
+                            <li>Negotiated arrangements</li>
                         </ul>
-                        <a class="svc-link" href="/partnerships/">Start a partnership <svg class="icon">
+                        <button type="button" class="btn btn-outline btn-sm" data-form="collab">Propose a partnership
+                            <svg class="icon">
                                 <use href="#i-arrow" />
-                            </svg></a>
+                            </svg></button>
                     </article>
 
                 </div>
-            </section>
+            </div>
+            <div class="car-dots"></div>
+        </section>
 
-            <!-- ============ 03 · STEPS · How payment works ============ -->
-            <section id="steps">
-                <p class="sec-kicker">03 · Process</p>
-                <div class="sec-head">
-                    <h2>How payment works</h2>
+        <!-- ============ 03 · BOOK · Bookings & applications hub ============
+       Every card opens its own dialog form (FORMS config in the script).
+       Routing: mp = Marketplace inbox · ad = Advertising inbox.
+       UPDATE: add a card here + a matching entry in FORMS to add a form. -->
+        <section id="book">
+            <p class="sec-kicker">03 · Bookings &amp; applications</p>
+            <div class="sec-head">
+                <h2>Choose the form you need</h2>
+            </div>
+            <p class="sec-sub">Tap a card to open its form. It is sent directly to the right Vihiga Times team.</p>
+
+            <div class="forms-grid">
+                <button type="button" class="form-card" data-form="product">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-bag" />
+                            </svg></span><span class="fc-team mp">Marketplace</span></span>
+                    <span class="fc-title">Product submission</span>
+                    <span class="fc-desc">List a product for review.</span>
+                    <span class="fc-cta">Open form <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="productcard">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-tag" />
+                            </svg></span><span class="fc-team mp">Marketplace</span></span>
+                    <span class="fc-title">Product card booking</span>
+                    <span class="fc-desc">Book a 30-day product card.</span>
+                    <span class="fc-cta">Open form <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="minishop">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-home" />
+                            </svg></span><span class="fc-team mp">Marketplace</span></span>
+                    <span class="fc-title">Mini shop application</span>
+                    <span class="fc-desc">Apply for a mini shop listing.</span>
+                    <span class="fc-cta">Open form <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="generalshop">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-home" />
+                            </svg></span><span class="fc-team mp">Marketplace</span></span>
+                    <span class="fc-title">General shop application</span>
+                    <span class="fc-desc">Apply for a full shop listing.</span>
+                    <span class="fc-cta">Open form <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="advertising">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-ads" />
+                            </svg></span><span class="fc-team ad">Advertising</span></span>
+                    <span class="fc-title">Advertising booking</span>
+                    <span class="fc-desc">Book a campaign or promotion.</span>
+                    <span class="fc-cta">Open form <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="banners">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-monitor" />
+                            </svg></span><span class="fc-team ad">Advertising</span></span>
+                    <span class="fc-title">Banner &amp; ad-space inquiry</span>
+                    <span class="fc-desc">Ask about placements &amp; sizes.</span>
+                    <span class="fc-cta">Open form <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="sponsored">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-media" />
+                            </svg></span><span class="fc-team ad">Advertising</span></span>
+                    <span class="fc-title">Sponsored article / interview</span>
+                    <span class="fc-desc">Request sponsored content.</span>
+                    <span class="fc-cta">Open form <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card" data-form="collab">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-partners" />
+                            </svg></span><span class="fc-team ad">Advertising</span></span>
+                    <span class="fc-title">Business collaboration</span>
+                    <span class="fc-desc">Propose a partnership.</span>
+                    <span class="fc-cta">Open form <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+                <button type="button" class="form-card accent" data-form="confirmation">
+                    <span class="fc-top"><span class="fc-icon"><svg class="icon">
+                                <use href="#i-shield" />
+                            </svg></span><span class="fc-team mp">Payments</span></span>
+                    <span class="fc-title">Payment confirmation</span>
+                    <span class="fc-desc">Send your M-Pesa transaction code.</span>
+                    <span class="fc-cta">Confirm payment <svg class="icon">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </button>
+            </div>
+
+            <noscript>
+                <p class="disclaimer"><span>JavaScript is off, so forms cannot open here. Email us instead: <a
+                            href="mailto:vihigamarketplaceteam@gmail.com">vihigamarketplaceteam@gmail.com</a>
+                        (marketplace) or <a
+                            href="mailto:advertisingteamvihigatimes@gmail.com">advertisingteamvihigatimes@gmail.com</a>
+                        (advertising, media, partnerships).</span></p>
+            </noscript>
+        </section>
+
+        <!-- ============ 04 · STEPS ============ -->
+        <section id="steps">
+            <p class="sec-kicker">04 · Process</p>
+            <div class="sec-head">
+                <h2>How payment works</h2>
+            </div>
+            <p class="sec-sub">Six steps from choosing a service to activation.</p>
+            <ol class="steps-grid">
+                <li>
+                    <div>
+                        <h3>Choose a service</h3>
+                        <p>Pick the product, listing, ad space or media service you want.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Confirm the price</h3>
+                        <p>Use the published rate or request a quote before paying.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Make your payment</h3>
+                        <p>Pay via Till 4133994 or Pochi la Biashara 0769 882 553.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Keep the M-Pesa message</h3>
+                        <p>Save the confirmation SMS and its 10-character transaction code.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Send confirmation</h3>
+                        <p>Use the confirmation form or WhatsApp — the code is required.</p>
+                    </div>
+                </li>
+                <li>
+                    <div>
+                        <h3>Wait for verification</h3>
+                        <p>We verify manually, activate your service and confirm with you.</p>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <!-- ============ 05 · CONFIRM ============ -->
+        <section id="confirm">
+            <p class="sec-kicker">05 · Confirmation</p>
+            <div class="sec-head">
+                <h2>Confirm your payment</h2>
+            </div>
+            <p class="sec-sub">Use the transaction code from your M-Pesa message. Verification is manual — your service
+                is activated after we verify.</p>
+            <div class="card confirm-panel">
+                <div class="confirm-actions">
+                    <button type="button" class="btn btn-primary" data-form="confirmation"><svg class="icon">
+                            <use href="#i-mail" />
+                        </svg> Open confirmation form</button>
+                    <a class="btn btn-outline" href="#" data-wa="confirm"><svg class="icon">
+                            <use href="#i-chat" />
+                        </svg> Confirm via WhatsApp</a>
+                    <!-- UPDATE: call number (also set in CONFIG for WhatsApp) -->
+                    <a class="btn btn-outline" href="tel:+254769882553"><svg class="icon">
+                            <use href="#i-phone" />
+                        </svg> Call 0769882553</a>
                 </div>
-                <p class="sec-sub">Six simple steps from choosing a service to activation.</p>
-                <ol class="steps">
-                    <li><span class="step-num">1</span>
-                        <div>
-                            <h3>Choose a service</h3>
-                            <p>Select the product, listing, advertising space or promotional service you want.</p>
-                        </div>
-                    </li>
-                    <li><span class="step-num">2</span>
-                        <div>
-                            <h3>Confirm the price</h3>
-                            <p>Use the published rate or contact Vihiga Times to confirm the amount before paying.</p>
-                        </div>
-                    </li>
-                    <li><span class="step-num">3</span>
-                        <div>
-                            <h3>Make your payment</h3>
-                            <p>Send the agreed amount using one of the official M-Pesa channels above.</p>
-                        </div>
-                    </li>
-                    <li><span class="step-num">4</span>
-                        <div>
-                            <h3>Keep your transaction message</h3>
-                            <p>Save the M-Pesa confirmation SMS and the 10-character transaction code.</p>
-                        </div>
-                    </li>
-                    <li><span class="step-num">5</span>
-                        <div>
-                            <h3>Submit payment confirmation</h3>
-                            <p>Use the form below (or WhatsApp) with your transaction code and booking details.</p>
-                        </div>
-                    </li>
-                    <li><span class="step-num">6</span>
-                        <div>
-                            <h3>Wait for verification</h3>
-                            <p>Vihiga Times verifies the payment manually, then activates your service and confirms with
-                                you.</p>
-                        </div>
-                    </li>
-                </ol>
-            </section>
-
-            <!-- ============ 04 · CONFIRM · Payment confirmation form ============
-       ROUTING: the script switches the FormSubmit receiving email based on
-       the selected category:
-         Marketplace                         -> vihigamarketplaceteam@gmail.com
-         Advertising / Media / Partnerships  -> advertisingteamvihigatimes@gmail.com
-       UPDATE: emails + routing live in CONFIG / CATEGORY_ROUTES (script).
-       NOTE: never add PIN or OTP fields to this form. -->
-            <section id="confirm">
-                <p class="sec-kicker">04 · Confirmation</p>
-                <div class="sec-head">
-                    <h2>Submit payment confirmation</h2>
+                <div class="disclaimer">
+                    <svg class="icon">
+                        <use href="#i-alert" />
+                    </svg>
+                    <span><strong>Disclaimer:</strong> after payment, send your confirmation using the
+                        <strong>transaction code from the M-Pesa message</strong>. If possible, contact us directly via
+                        WhatsApp or call — and you may send a screenshot of the M-Pesa message as extra support. A
+                        screenshot alone is not proof of payment; submitting details does not automatically activate a
+                        service. All transactions are subject to verification.</span>
                 </div>
-                <p class="sec-sub">Already sent your payment? Fill this in and the right Vihiga Times team will verify
-                    it.</p>
+                <p class="pin-note"><svg class="icon">
+                        <use href="#i-shield" />
+                    </svg> Vihiga Times will never ask for your M-Pesa PIN or OTP.</p>
+                <noscript>
+                    <p class="pin-note">JavaScript is off: email your code to <a
+                            href="mailto:vihigamarketplaceteam@gmail.com">vihigamarketplaceteam@gmail.com</a>
+                        (marketplace) or <a
+                            href="mailto:advertisingteamvihigatimes@gmail.com">advertisingteamvihigatimes@gmail.com</a>
+                        (advertising).</p>
+                </noscript>
+            </div>
+        </section>
 
-                <div class="card form-card">
-                    <!-- Default action = Marketplace inbox (used if JavaScript is off).
-           The script re-routes it live when a category is chosen. -->
-                    <form id="confirmForm" action="https://formsubmit.co/vihigamarketplaceteam@gmail.com" method="POST">
-
-                        <!-- FormSubmit settings -->
-                        <input type="hidden" name="_subject" id="formSubject"
-                            value="[Vihiga Times Payments] New payment confirmation">
-                        <input type="hidden" name="_template" value="table"> <!-- neat table email -->
-                        <input type="hidden" name="_captcha" value="false">
-                        <!-- UPDATE: set "true" to enable a captcha -->
-                        <!-- Honeypot: hidden from humans, bots fill it and get discarded -->
-                        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                        <!-- UPDATE: optional thank-you redirect. Create the page first, then
-             uncomment and set the FULL absolute URL, e.g.
-             <input type="hidden" name="_next" value="https://your-domain.co.ke/payments/thanks.html">
-             Without it, FormSubmit shows its own default thank-you page. -->
-
-                        <div class="form-grid">
-                            <div class="field">
-                                <label for="fullName">Full name</label>
-                                <input id="fullName" name="full_name" type="text" required autocomplete="name"
-                                    placeholder="e.g. Jane Achieng">
-                            </div>
-                            <div class="field">
-                                <label for="payerPhone">Phone number used for payment</label>
-                                <input id="payerPhone" name="phone_used" type="tel" inputmode="tel" required
-                                    pattern="(?:\+?254|0)[17]\d{8}"
-                                    title="Enter the M-Pesa number used, e.g. 0712345678 or +254712345678"
-                                    placeholder="07XX XXX XXX">
-                                <span class="hint">The exact M-Pesa number the money was sent from.</span>
-                            </div>
-                            <div class="field">
-                                <label for="mpesaCode">M-Pesa transaction code</label>
-                                <input id="mpesaCode" name="mpesa_code" type="text" required minlength="10"
-                                    maxlength="10" pattern="[A-Za-z0-9]{10}"
-                                    title="10-character M-Pesa code from the confirmation SMS"
-                                    placeholder="e.g. QGH7W2XYZ1" autocomplete="off">
-                                <span class="hint">10 characters from your M-Pesa SMS. Auto-capitalised.</span>
-                            </div>
-                            <div class="field">
-                                <label for="amount">Amount paid (KES)</label>
-                                <input id="amount" name="amount_kes" type="number" inputmode="numeric" min="1" step="1"
-                                    required placeholder="e.g. 1500">
-                            </div>
-                            <div class="field">
-                                <label for="categorySelect">Service category</label>
-                                <select id="categorySelect" name="service_category" required>
-                                    <option value="">Choose a category…</option>
-                                    <option value="marketplace">Marketplace (products &amp; shops)</option>
-                                    <option value="advertising">Advertising (banners &amp; ad spaces)</option>
-                                    <option value="media">Media &amp; publishing (sponsored content)</option>
-                                    <option value="partnerships">Partnerships &amp; collaborations</option>
-                                </select>
-                                <span class="hint">This decides which team receives your confirmation.</span>
-                            </div>
-                            <div class="field">
-                                <label for="serviceSelect">Service purchased</label>
-                                <!-- UPDATE: edit/add options here. Keep each option inside the
-                 optgroup whose data-route matches its category. -->
-                                <select id="serviceSelect" name="service_purchased" required>
-                                    <option value="">Choose a service…</option>
-                                    <optgroup label="Marketplace" data-route="marketplace">
-                                        <option value="Individual product card">Individual product card</option>
-                                        <option value="Mini shop listing">Mini shop listing</option>
-                                        <option value="General shop listing">General shop listing</option>
-                                        <option value="Sponsored product">Sponsored product</option>
-                                        <option value="Product promotion / visibility">Product promotion / visibility
-                                        </option>
-                                        <option value="Business / service directory listing">Business / service
-                                            directory listing</option>
-                                    </optgroup>
-                                    <optgroup label="Advertising" data-route="advertising">
-                                        <option value="Homepage banner">Homepage banner</option>
-                                        <option value="Website advertising space">Website advertising space</option>
-                                        <option value="Category advertising">Category advertising</option>
-                                        <option value="Sponsored banner">Sponsored banner</option>
-                                        <option value="Business promotion">Business promotion</option>
-                                        <option value="Special advertising campaign">Special advertising campaign
-                                        </option>
-                                    </optgroup>
-                                    <optgroup label="Media and publishing" data-route="media">
-                                        <option value="Sponsored article">Sponsored article</option>
-                                        <option value="Paid business feature">Paid business feature</option>
-                                        <option value="Promotional article">Promotional article</option>
-                                        <option value="Sponsored interview">Sponsored interview</option>
-                                        <option value="Event coverage / promotion">Event coverage / promotion</option>
-                                        <option value="Editorial collaboration">Editorial collaboration</option>
-                                    </optgroup>
-                                    <optgroup label="Partnerships" data-route="partnerships">
-                                        <option value="Business partnership">Business partnership</option>
-                                        <option value="Promotional collaboration">Promotional collaboration</option>
-                                        <option value="Campaign partnership">Campaign partnership</option>
-                                        <option value="Sponsored project">Sponsored project</option>
-                                        <option value="Special negotiated arrangement">Special negotiated arrangement
-                                        </option>
-                                    </optgroup>
-                                    <option value="Other">Other (describe in the message below)</option>
-                                </select>
-                            </div>
-
-                            <!-- Live routing indicator (updated by the script) -->
-                            <p class="route-note" id="routeNote"><svg class="icon">
-                                    <use href="#i-mail" />
-                                </svg><span id="routeNoteText">Choose a category above — your confirmation is sent to
-                                    the matching Vihiga Times team.</span></p>
-
-                            <div class="field">
-                                <label for="bookingRef">Booking reference <em>(optional)</em></label>
-                                <input id="bookingRef" name="booking_reference" type="text"
-                                    placeholder="e.g. VT-2026-0142">
-                            </div>
-                            <div class="field">
-                                <label for="payerEmail">Your email <em>(optional, for follow-up)</em></label>
-                                <input id="payerEmail" name="email" type="email" autocomplete="email"
-                                    placeholder="you@example.com">
-                            </div>
-                            <div class="field full">
-                                <label for="extraInfo">Additional information <em>(optional)</em></label>
-                                <textarea id="extraInfo" name="extra_info" rows="3"
-                                    placeholder="e.g. paying for several listings at once, or the payment was sent from a different name/number."></textarea>
-                            </div>
-
-                            <div class="form-warning">
-                                <svg class="icon">
-                                    <use href="#i-alert" />
-                                </svg>
-                                <span><strong>Submitting payment details does not automatically activate a
-                                        service.</strong> All transactions are subject to verification.</span>
-                            </div>
-
-                            <label class="consent">
-                                <input type="checkbox" name="confirmation" value="Details confirmed accurate" required>
-                                <span>I confirm these details are accurate, and I understand my service is activated
-                                    only after Vihiga Times verifies the payment.</span>
-                            </label>
-
-                            <div class="field full">
-                                <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Submit payment
-                                    confirmation</button>
-                            </div>
-                            <p class="form-alt">Prefer WhatsApp? <a href="#" data-wa="support">Send your confirmation
-                                    via WhatsApp instead</a>.</p>
-
-                            <noscript>
-                                <p class="form-warning"><span>JavaScript is off, so this form goes to the Marketplace
-                                        team. For advertising payments, email advertisingteamvihigatimes@gmail.com
-                                        directly.</span></p>
-                            </noscript>
-                        </div>
-                    </form>
-                    <p class="pin-note"><svg class="icon">
-                            <use href="#i-shield" />
-                        </svg> Vihiga Times will never ask for your M-Pesa PIN or OTP. Never enter them anywhere on this
-                        page.</p>
+        <!-- ============ 06 · PRICING ============
+       UPDATE (links): booking destinations. Prices live on booking pages. -->
+        <section id="pricing">
+            <p class="sec-kicker">06 · Pricing</p>
+            <div class="sec-head">
+                <h2>Pricing &amp; service activation</h2>
+            </div>
+            <p class="sec-sub">The current price always lives on the service's own booking page.</p>
+            <div class="table-block" data-tablescroll>
+                <div class="table-tools">
+                    <span class="scroll-hint">Swipe or use arrows to see more →</span>
+                    <div class="car-nav">
+                        <button type="button" class="car-btn t-prev" aria-label="Scroll table left"><svg class="icon">
+                                <use href="#i-left" />
+                            </svg></button>
+                        <button type="button" class="car-btn t-next" aria-label="Scroll table right"><svg class="icon">
+                                <use href="#i-right" />
+                            </svg></button>
+                    </div>
                 </div>
-            </section>
-
-            <!-- ============ 05 · PRICING ============
-       Prices are NOT duplicated here: each row links to the booking page
-       that owns the price. UPDATE (links): booking destinations. -->
-            <section id="pricing">
-                <p class="sec-kicker">05 · Pricing</p>
-                <div class="sec-head">
-                    <h2>Pricing &amp; service activation</h2>
+                <div class="table-shell fade-x">
+                    <div class="table-wrap" tabindex="0">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Pricing arrangement</th>
+                                    <th>Where to book</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Individual product card</td>
+                                    <td>Published rate</td>
+                                    <td><a href="/marketplace/">Marketplace →</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Mini shop</td>
+                                    <td>Published rate</td>
+                                    <td><a href="/marketplace/">Marketplace →</a></td>
+                                </tr>
+                                <tr>
+                                    <td>General shop</td>
+                                    <td>Published rate</td>
+                                    <td><a href="/marketplace/">Marketplace →</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Sponsored product</td>
+                                    <td>Published rate</td>
+                                    <td><a href="/marketplace/">Marketplace →</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Website banner</td>
+                                    <td>Placement &amp; duration based</td>
+                                    <td><a href="/advertise/">Advertising →</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Advertising space</td>
+                                    <td>Selected placement based</td>
+                                    <td><a href="/advertise/">Advertising →</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Sponsored article</td>
+                                    <td>Quotation / agreed rate</td>
+                                    <td><a href="/media/">Media →</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Collaboration</td>
+                                    <td>Individually negotiated</td>
+                                    <td><a href="/partnerships/">Partnerships →</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-                <p class="sec-sub">Different services use different pricing arrangements. The current price always lives
-                    on the service's own booking page.</p>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Service</th>
-                                <th>Pricing arrangement</th>
-                                <th>Where to book</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Individual product card</td>
-                                <td>Published rate</td>
-                                <td><a href="/marketplace/">Marketplace →</a></td>
-                            </tr>
-                            <tr>
-                                <td>Mini shop</td>
-                                <td>Published rate</td>
-                                <td><a href="/marketplace/">Marketplace →</a></td>
-                            </tr>
-                            <tr>
-                                <td>General shop</td>
-                                <td>Published rate</td>
-                                <td><a href="/marketplace/">Marketplace →</a></td>
-                            </tr>
-                            <tr>
-                                <td>Sponsored product</td>
-                                <td>Published rate</td>
-                                <td><a href="/marketplace/">Marketplace →</a></td>
-                            </tr>
-                            <tr>
-                                <td>Website banner</td>
-                                <td>Based on placement &amp; duration</td>
-                                <td><a href="/advertise/">Advertising →</a></td>
-                            </tr>
-                            <tr>
-                                <td>Advertising space</td>
-                                <td>Based on selected placement</td>
-                                <td><a href="/advertise/">Advertising →</a></td>
-                            </tr>
-                            <tr>
-                                <td>Sponsored article</td>
-                                <td>Quotation or agreed rate</td>
-                                <td><a href="/media/">Media →</a></td>
-                            </tr>
-                            <tr>
-                                <td>Collaboration</td>
-                                <td>Individually negotiated</td>
-                                <td><a href="/partnerships/">Partnerships →</a></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <!-- UPDATE: adjust the expiry period if your marketplace rules change -->
-                <p class="table-note">Marketplace listings run for 30 days unless stated otherwise, and can be renewed.
-                    Services are activated only after payment verification.</p>
-            </section>
+            </div>
+            <p class="table-note">Marketplace listings run for 30 days unless stated otherwise, and can be renewed.
+                Services activate only after payment verification.</p>
+        </section>
 
-            <!-- ============ 06 · REFUNDS ============
-       UPDATE: this is a PROPOSED draft policy. Review and finalise the
-       wording (ideally with legal advice) before publishing. -->
-            <section id="refunds">
-                <p class="sec-kicker">06 · Refunds</p>
+        <!-- ============ 07 · REFUNDS ============
+       UPDATE: proposed draft policy — review before publishing. -->
+        <section id="refunds" data-carousel data-cols="3">
+            <p class="sec-kicker">07 · Refunds</p>
+            <div class="car-head">
                 <div class="sec-head">
                     <h2>Refunds &amp; cancellations</h2>
                 </div>
-                <p class="sec-sub">What happens if you change your mind, a service cannot be delivered, or a payment was
-                    made incorrectly.</p>
-                <div class="refunds-grid">
+                <div class="car-nav">
+                    <button type="button" class="car-btn car-prev" aria-label="Previous refund card"><svg class="icon">
+                            <use href="#i-left" />
+                        </svg></button>
+                    <button type="button" class="car-btn car-next" aria-label="Next refund card"><svg class="icon">
+                            <use href="#i-right" />
+                        </svg></button>
+                </div>
+            </div>
+            <p class="sec-sub">What happens if you change your mind, a service cannot be delivered, or a payment was
+                incorrect.</p>
+            <div class="car-shell fade-x">
+                <div class="car-track" tabindex="0" aria-label="Refund policy cards, swipe or use arrows">
                     <div class="refund-card">
                         <h3>Refund eligibility</h3>
                         <ul class="tick-list">
@@ -2444,7 +2821,7 @@
                                 </svg> Duplicate payments may qualify after verification.</li>
                             <li><svg class="icon ok">
                                     <use href="#i-check" />
-                                </svg> Payments for services Vihiga Times cannot deliver may qualify.</li>
+                                </svg> Services Vihiga Times cannot deliver may qualify.</li>
                             <li><svg class="icon ok">
                                     <use href="#i-check" />
                                 </svg> Incorrect payments are reviewed individually.</li>
@@ -2461,299 +2838,246 @@
                                 </svg> A service has already been delivered.</li>
                             <li><svg class="icon no">
                                     <use href="#i-x" />
-                                </svg> An advertisement is published or its campaign has commenced.</li>
+                                </svg> An ad is published or its campaign has commenced.</li>
                             <li><svg class="icon no">
                                     <use href="#i-x" />
-                                </svg> A listing or promotion is already active for the agreed period.</li>
+                                </svg> A listing or promotion is active for the agreed period.</li>
                             <li><svg class="icon no">
                                     <use href="#i-x" />
-                                </svg> Change of mind after work has started, subject to agreed terms.</li>
+                                </svg> Change of mind after work started, per agreed terms.</li>
                         </ul>
                     </div>
                     <div class="refund-card">
                         <h3>How to request a refund</h3>
                         <ol class="mini-steps">
-                            <li>Contact Vihiga Times (see Support below).</li>
+                            <li>Contact Vihiga Times (Support below).</li>
                             <li>Provide your M-Pesa transaction code.</li>
                             <li>Explain the reason for the request.</li>
                             <li>Wait for review and confirmation.</li>
-                            <li>Approved refunds are sent through an agreed payment channel.</li>
+                            <li>Approved refunds go via an agreed channel.</li>
                         </ol>
                     </div>
                 </div>
-                <p class="refund-note">Refund requests must include transaction evidence. Approval is never automatic —
-                    every request is verified against our records first.</p>
-            </section>
+            </div>
+            <div class="car-dots"></div>
+            <p class="refund-note">Refund requests must include transaction evidence. Approval is never automatic —
+                every request is verified against our records.</p>
+        </section>
 
-            <!-- ============ 07 · SAFETY + SERVICE TERMS ============
-       UPDATE: review terms wording before launch (proposed draft). -->
-            <section id="safety">
-                <p class="sec-kicker">07 · Policies</p>
-                <div class="sec-head">
-                    <h2>Payment safety &amp; service terms</h2>
-                </div>
-                <p class="sec-sub">These rules protect both you and Vihiga Times.</p>
-
-                <div class="rules">
-                    <p class="rule"><svg class="icon">
-                            <use href="#i-check" />
-                        </svg> Only use payment details published on the official Vihiga Times website.</p>
-                    <p class="rule"><svg class="icon">
-                            <use href="#i-check" />
-                        </svg> Always confirm the recipient before sending money.</p>
-                    <p class="rule"><svg class="icon">
-                            <use href="#i-check" />
-                        </svg> <strong>Vihiga Times will never request your M-Pesa PIN or OTP.</strong></p>
-                    <p class="rule"><svg class="icon">
-                            <use href="#i-check" />
-                        </svg> Never share your PIN with anyone claiming to be a Vihiga Times representative.</p>
-                    <p class="rule"><svg class="icon">
-                            <use href="#i-check" />
-                        </svg> Keep transaction messages until your service is activated.</p>
-                    <p class="rule"><svg class="icon">
-                            <use href="#i-check" />
-                        </svg> A payment screenshot alone is not proof of a successful transaction.</p>
-                    <p class="rule"><svg class="icon">
-                            <use href="#i-check" />
-                        </svg> Payment does not guarantee approval of content that violates publishing policies.</p>
-                    <p class="rule"><svg class="icon">
-                            <use href="#i-check" />
-                        </svg> Advertisements and sponsored content are subject to approval.</p>
-                </div>
-
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Service</th>
-                                <th>Important conditions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Product cards</td>
-                                <td>30-day listing period, content requirements and expiry apply.</td>
-                            </tr>
-                            <tr>
-                                <td>Mini shops</td>
-                                <td>Shop details, listing duration and renewal terms apply.</td>
-                            </tr>
-                            <tr>
-                                <td>General shops</td>
-                                <td>Business verification and listing conditions apply.</td>
-                            </tr>
-                            <tr>
-                                <td>Banners</td>
-                                <td>Placement, dimensions and campaign duration are agreed before payment.</td>
-                            </tr>
-                            <tr>
-                                <td>Sponsored articles</td>
-                                <td>Editorial review applies; published content is labelled as sponsored.</td>
-                            </tr>
-                            <tr>
-                                <td>Collaborations</td>
-                                <td>Written agreement with agreed deliverables is required.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="disclaimer">
-                    <svg class="icon">
-                        <use href="#i-alert" />
-                    </svg>
-                    <span><strong>Important:</strong> paying does not guarantee publication. Content that violates
-                        Vihiga Times publishing policies will not be published, even if paid for. Verification uses your
-                        M-Pesa transaction code — not screenshots.</span>
-                </div>
-            </section>
-
-            <!-- ============ 08 · FAQ ============
-       UPDATE: to add a question, copy one <details class="faq-item"> block. -->
-            <section id="faq">
-                <p class="sec-kicker">08 · FAQ</p>
-                <div class="sec-head">
-                    <h2>Frequently asked questions</h2>
-                </div>
-                <p class="sec-sub">Quick answers about paying on Vihiga Times.</p>
-
-                <details class="faq-item">
-                    <summary>Which M-Pesa payment methods do you accept?</summary>
-                    <p class="faq-a">The active channels listed in section 01 above — M-Pesa Paybill, Buy Goods (Till)
-                        and Send Money. Only channels marked "Active" are officially supported.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Can I pay using someone else's M-Pesa account?</summary>
-                    <p class="faq-a">Yes. Submit the confirmation using the phone number the money was actually sent
-                        from, and mention the sender's name in "Additional information" so we can match the payment.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>How long does payment verification take?</summary>
-                    <!-- UPDATE: adjust this timeframe to your real verification SLA -->
-                    <p class="faq-a">Most confirmations are verified within a few business hours, and always within 24
-                        hours of submission. You will be contacted once your service is activated.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>What happens if I pay but my listing does not appear?</summary>
-                    <p class="faq-a">First check that you submitted your confirmation and that the verification window
-                        has passed. If it still has not appeared, contact support with your transaction code. Do not pay
-                        again — we will trace the original payment.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Can I request a refund?</summary>
-                    <p class="faq-a">In some cases, yes — for example duplicate payments or services we cannot deliver.
-                        Delivered services and running campaigns are non-refundable. See the full Refunds &amp;
-                        cancellations section above.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Can I renew an expired product card?</summary>
-                    <p class="faq-a">Yes. Book a renewal in the Marketplace, pay for the new 30-day period, then submit
-                        your confirmation. Renewals are activated after verification, just like new listings.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Can I pay for multiple advertising spaces at once?</summary>
-                    <p class="faq-a">Yes. Agree the total with the advertising team first, make one payment for the
-                        total, then list every space and its duration in "Additional information" when confirming.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Do sponsored articles require approval?</summary>
-                    <p class="faq-a">Yes. All sponsored content passes editorial review and is clearly labelled as
-                        sponsored. Payment does not guarantee publication of content that violates our policies.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>How do I confirm that my payment was received?</summary>
-                    <p class="faq-a">Keep your M-Pesa confirmation SMS and submit the transaction code through the form.
-                        After manual verification, the team confirms receipt and activates your service.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Can I negotiate advertising packages?</summary>
-                    <p class="faq-a">Yes. Bundles, longer campaigns and partnerships are individually negotiated.
-                        Contact the advertising team to agree a package and price before paying.</p>
-                </details>
-            </section>
-
-            <!-- ============ 09 · SUPPORT ============
-       UPDATE: business hours + the website link. WhatsApp links are built
-       from CONFIG in the script (one edit point). -->
-            <section id="help">
-                <p class="sec-kicker">09 · Support</p>
-                <div class="sec-head">
-                    <h2>Contact &amp; payment support</h2>
-                </div>
-                <p class="sec-sub">Questions about a payment, a booking or a refund? Reach the right team directly.</p>
-                <div class="support-grid">
-                    <div class="support-card">
-                        <h3><svg class="icon">
-                                <use href="#i-chat" />
-                            </svg> WhatsApp support</h3>
-                        <p>Fastest for payment questions and confirmations during business hours.</p>
-                        <a class="btn btn-primary btn-sm" href="#" data-wa="support">Chat on WhatsApp</a>
-                    </div>
-                    <div class="support-card">
-                        <h3><svg class="icon">
-                                <use href="#i-mail" />
-                            </svg> Email support</h3>
-                        <p class="support-line"><svg class="icon">
-                                <use href="#i-mail" />
-                            </svg><span><a
-                                    href="mailto:vihigamarketplaceteam@gmail.com">vihigamarketplaceteam@gmail.com</a><small>Marketplace
-                                    payments &amp; listings</small></span></p>
-                        <p class="support-line"><svg class="icon">
-                                <use href="#i-mail" />
-                            </svg><span><a
-                                    href="mailto:advertisingteamvihigatimes@gmail.com">advertisingteamvihigatimes@gmail.com</a><small>Advertising,
-                                    media &amp; partnerships</small></span></p>
-                    </div>
-                    <div class="support-card">
-                        <h3><svg class="icon">
-                                <use href="#i-globe" />
-                            </svg> Website &amp; hours</h3>
-                        <p class="support-line"><svg class="icon">
-                                <use href="#i-globe" />
-                            </svg><a href="/">Vihiga Times main website</a></p>
-                        <!-- UPDATE: your real business hours -->
-                        <p class="support-line"><svg class="icon">
-                                <use href="#i-clock" />
-                            </svg><span>Mon–Sat · 8:00–18:00 EAT</span></p>
+        <!-- ============ 08 · SAFETY + TERMS ============ -->
+        <section id="safety">
+            <p class="sec-kicker">08 · Policies</p>
+            <div class="sec-head">
+                <h2>Payment safety &amp; service terms</h2>
+            </div>
+            <p class="sec-sub">These rules protect both you and Vihiga Times.</p>
+            <div class="rules">
+                <p class="rule"><svg class="icon">
+                        <use href="#i-check" />
+                    </svg> Only use payment details published on the official Vihiga Times website.</p>
+                <p class="rule"><svg class="icon">
+                        <use href="#i-check" />
+                    </svg> Always confirm the recipient before sending money.</p>
+                <p class="rule"><svg class="icon">
+                        <use href="#i-check" />
+                    </svg> <strong>Vihiga Times will never request your M-Pesa PIN or OTP.</strong></p>
+                <p class="rule"><svg class="icon">
+                        <use href="#i-check" />
+                    </svg> Never share your PIN with anyone claiming to represent us.</p>
+                <p class="rule"><svg class="icon">
+                        <use href="#i-check" />
+                    </svg> Keep transaction messages until your service is activated.</p>
+                <p class="rule"><svg class="icon">
+                        <use href="#i-check" />
+                    </svg> Screenshots help, but the transaction code is what we verify.</p>
+                <p class="rule"><svg class="icon">
+                        <use href="#i-check" />
+                    </svg> Payment does not guarantee approval of policy-violating content.</p>
+                <p class="rule"><svg class="icon">
+                        <use href="#i-check" />
+                    </svg> Advertisements and sponsored content are subject to approval.</p>
+            </div>
+            <div class="table-block" data-tablescroll>
+                <div class="table-tools">
+                    <span class="scroll-hint">Swipe or use arrows to see more →</span>
+                    <div class="car-nav">
+                        <button type="button" class="car-btn t-prev" aria-label="Scroll table left"><svg class="icon">
+                                <use href="#i-left" />
+                            </svg></button>
+                        <button type="button" class="car-btn t-next" aria-label="Scroll table right"><svg class="icon">
+                                <use href="#i-right" />
+                            </svg></button>
                     </div>
                 </div>
-                <a class="btn btn-amber" href="#" data-wa="report"><svg class="icon">
-                        <use href="#i-alert" />
-                    </svg> Report a payment problem</a>
-            </section>
-
-        </main>
-
-        <!-- ================= SIDEBAR (desktop only) =================
-     Sticky quick actions. Hidden below 1024px because the same content
-     exists in the main column (CTA strip, safety, support). -->
-        <aside class="sidebar" aria-label="Quick actions">
-            <div class="side-stack">
-                <div class="side-card side-confirm">
-                    <h3>Already paid?</h3>
-                    <p>Submit your M-Pesa transaction details for payment verification.</p>
-                    <a class="btn btn-primary btn-block" href="#confirm">Submit confirmation</a>
-                    <p class="tiny">All transactions are verified manually before activation.</p>
-                </div>
-                <div class="side-card">
-                    <h3>Payment safety</h3>
-                    <ul class="tick-list">
-                        <li><svg class="icon ok">
-                                <use href="#i-check" />
-                            </svg> Only pay to details published on this page.</li>
-                        <li><svg class="icon ok">
-                                <use href="#i-check" />
-                            </svg> We never ask for your M-Pesa PIN or OTP.</li>
-                        <li><svg class="icon ok">
-                                <use href="#i-check" />
-                            </svg> Keep your M-Pesa SMS until activation.</li>
-                    </ul>
-                    <a class="svc-link" href="#safety">All safety rules <svg class="icon">
-                            <use href="#i-arrow" />
-                        </svg></a>
-                </div>
-                <div class="side-card">
-                    <h3>Need help?</h3>
-                    <a class="btn btn-outline btn-sm btn-block" href="#" data-wa="support"><svg class="icon">
-                            <use href="#i-chat" />
-                        </svg> WhatsApp payment support</a>
-                    <div class="side-emails">
-                        <a href="mailto:vihigamarketplaceteam@gmail.com">vihigamarketplaceteam@gmail.com</a>
-                        <a href="mailto:advertisingteamvihigatimes@gmail.com">advertisingteamvihigatimes@gmail.com</a>
+                <div class="table-shell fade-x">
+                    <div class="table-wrap" tabindex="0">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Important conditions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Product cards</td>
+                                    <td>30-day listing period, content requirements and expiry apply.</td>
+                                </tr>
+                                <tr>
+                                    <td>Mini shops</td>
+                                    <td>Shop details, listing duration and renewal terms apply.</td>
+                                </tr>
+                                <tr>
+                                    <td>General shops</td>
+                                    <td>Business verification and listing conditions apply.</td>
+                                </tr>
+                                <tr>
+                                    <td>Banners</td>
+                                    <td>Placement, dimensions and campaign duration agreed before payment.</td>
+                                </tr>
+                                <tr>
+                                    <td>Sponsored articles</td>
+                                    <td>Editorial review applies; content is labelled as sponsored.</td>
+                                </tr>
+                                <tr>
+                                    <td>Collaborations</td>
+                                    <td>Written agreement with agreed deliverables is required.</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                </div>
-                <div class="side-card">
-                    <h3>Quick links</h3>
-                    <ul class="side-list">
-                        <li><a href="/marketplace/"><svg class="icon">
-                                    <use href="#i-arrow" />
-                                </svg> Marketplace bookings</a></li>
-                        <li><a href="/advertise/"><svg class="icon">
-                                    <use href="#i-arrow" />
-                                </svg> Advertising bookings</a></li>
-                        <li><a href="#refunds"><svg class="icon">
-                                    <use href="#i-arrow" />
-                                </svg> Refund policy</a></li>
-                        <li><a href="#faq"><svg class="icon">
-                                    <use href="#i-arrow" />
-                                </svg> FAQ</a></li>
-                    </ul>
                 </div>
             </div>
-        </aside>
-    </div>
+            <div class="disclaimer">
+                <svg class="icon">
+                    <use href="#i-alert" />
+                </svg>
+                <span><strong>Important:</strong> paying does not guarantee publication. Content that violates Vihiga
+                    Times publishing policies will not be published, even if paid for.</span>
+            </div>
+        </section>
 
-    <!-- ================= FOOTER =================
-     UPDATE (links): Terms / Privacy destinations. -->
+        <!-- ============ 09 · FAQ ============
+       UPDATE: copy a details block to add a question. -->
+        <section id="faq">
+            <p class="sec-kicker">09 · FAQ</p>
+            <div class="sec-head">
+                <h2>Frequently asked questions</h2>
+            </div>
+            <p class="sec-sub">Quick answers about paying on Vihiga Times.</p>
+            <details class="faq-item">
+                <summary>Which M-Pesa payment methods do you accept?</summary>
+                <p class="faq-a">Buy Goods Till <strong>4133994</strong> and Pochi la Biashara <strong>0769 882
+                        553</strong>. Paybill is not yet configured — only channels marked "Active" are supported.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Can I pay using someone else's M-Pesa account?</summary>
+                <p class="faq-a">Yes. Confirm using the number the money was actually sent from, and mention the
+                    sender's name in "Additional information" so we can match it.</p>
+            </details>
+            <details class="faq-item">
+                <summary>How long does payment verification take?</summary>
+                <!-- UPDATE: adjust to your real verification timeframe -->
+                <p class="faq-a">Most confirmations are verified within a few business hours, and always within 24
+                    hours. For faster help, WhatsApp or call 0769882553 after paying.</p>
+            </details>
+            <details class="faq-item">
+                <summary>What happens if I pay but my listing does not appear?</summary>
+                <p class="faq-a">Check that you sent your transaction code and that the verification window has passed.
+                    If it still has not appeared, contact us with the code. Do not pay again — we trace the original
+                    payment.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Can I send a screenshot instead of the code?</summary>
+                <p class="faq-a">You may send a screenshot on WhatsApp as extra support, but the transaction code from
+                    the M-Pesa message is required — a screenshot alone is not proof of payment.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Can I request a refund?</summary>
+                <p class="faq-a">In some cases, yes — e.g. duplicate payments or services we cannot deliver. Delivered
+                    services and running campaigns are non-refundable. See the Refunds section.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Can I renew an expired product card?</summary>
+                <p class="faq-a">Yes. Book a renewal, pay for the new 30-day period, then confirm with your transaction
+                    code. Renewals activate after verification.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Can I pay for multiple advertising spaces at once?</summary>
+                <p class="faq-a">Yes. Agree the total with the advertising team, make one payment, then list every space
+                    and duration in "Additional information" when confirming.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Do sponsored articles require approval?</summary>
+                <p class="faq-a">Yes. All sponsored content passes editorial review and is labelled as sponsored.
+                    Payment does not guarantee publication.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Can I negotiate advertising packages?</summary>
+                <p class="faq-a">Yes. Bundles, longer campaigns and partnerships are individually negotiated — use the
+                    collaboration or advertising form, or WhatsApp us.</p>
+            </details>
+        </section>
+
+        <!-- ============ 10 · SUPPORT ============
+       UPDATE: hours + website link. WhatsApp built from CONFIG. -->
+        <section id="help">
+            <p class="sec-kicker">10 · Support</p>
+            <div class="sec-head">
+                <h2>Contact &amp; payment support</h2>
+            </div>
+            <p class="sec-sub">Questions about a payment, booking or refund? Reach us directly.</p>
+            <div class="support-grid">
+                <div class="support-card">
+                    <h3><svg class="icon">
+                            <use href="#i-chat" />
+                        </svg> WhatsApp</h3>
+                    <p>Fastest for payments and confirmations. Send your code — and a screenshot if possible.</p>
+                    <a class="btn btn-primary btn-sm" href="#" data-wa="support">Chat · 0769882553</a>
+                </div>
+                <div class="support-card">
+                    <h3><svg class="icon">
+                            <use href="#i-phone" />
+                        </svg> Call us</h3>
+                    <p>Prefer talking? Call the same official line after paying.</p>
+                    <a class="btn btn-outline btn-sm" href="tel:+254769882553">Call 0769882553</a>
+                </div>
+                <div class="support-card">
+                    <h3><svg class="icon">
+                            <use href="#i-mail" />
+                        </svg> Email</h3>
+                    <p class="support-line"><svg class="icon">
+                            <use href="#i-mail" />
+                        </svg><span><a
+                                href="mailto:vihigamarketplaceteam@gmail.com">vihigamarketplaceteam@gmail.com</a><small>Marketplace
+                                payments &amp; listings</small></span></p>
+                    <p class="support-line"><svg class="icon">
+                            <use href="#i-mail" />
+                        </svg><span><a
+                                href="mailto:advertisingteamvihigatimes@gmail.com">advertisingteamvihigatimes@gmail.com</a><small>Advertising,
+                                media &amp; partnerships</small></span></p>
+                </div>
+                <div class="support-card">
+                    <h3><svg class="icon">
+                            <use href="#i-globe" />
+                        </svg> Website &amp; hours</h3>
+                    <p class="support-line"><svg class="icon">
+                            <use href="#i-globe" />
+                        </svg><a href="/">Vihiga Times main website</a></p>
+                    <!-- UPDATE: real business hours -->
+                    <p class="support-line"><svg class="icon">
+                            <use href="#i-clock" />
+                        </svg><span>Mon–Sat · 8:00–18:00 EAT</span></p>
+                </div>
+            </div>
+            <a class="btn btn-amber" href="#" data-wa="report"><svg class="icon">
+                    <use href="#i-alert" />
+                </svg> Report a payment problem</a>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
     <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
@@ -2772,8 +3096,8 @@
                 </div>
                 <div>
                     <h4>Payment safety</h4>
-                    <p class="footer-note">Vihiga Times will never ask for your M-Pesa PIN or OTP. Pay only through
-                        details published on this page and keep your confirmation SMS.</p>
+                    <p class="footer-note">We never ask for your M-Pesa PIN or OTP. Pay only through details on this
+                        page and keep your confirmation SMS.</p>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -2783,8 +3107,9 @@
         </div>
     </footer>
 
-    <!-- Floating buttons: WhatsApp (mobile only) + back-to-top (all screens) -->
-    <a class="fab fab-wa" href="#" data-wa="support" aria-label="WhatsApp payment support">
+    <!-- Floating buttons: WhatsApp (ALL screens, opens user's WhatsApp) + top -->
+    <a class="fab fab-wa" href="#" data-wa="support" aria-label="Chat on WhatsApp: 0769882553"
+        title="WhatsApp 0769882553">
         <svg class="icon">
             <use href="#i-chat" />
         </svg>
@@ -2795,28 +3120,53 @@
         </svg>
     </button>
 
-    <!-- Toast notifications (copy feedback etc.) -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ================= REUSABLE FORM DIALOG =================
+     Fields are generated from FORMS (script). One dialog serves all cards.
+     UPDATE: optional "_next" thank-you redirect below (uncomment + set URL). -->
+    <dialog class="form-dialog" id="formDialog" aria-labelledby="dlgTitle">
+        <div class="dlg-head">
+            <div>
+                <h3 id="dlgTitle">Form</h3>
+                <p class="dlg-team" id="dlgTeam"></p>
+            </div>
+            <button type="button" class="dlg-close" id="dlgClose" aria-label="Close form"><svg class="icon">
+                    <use href="#i-x" />
+                </svg></button>
+        </div>
+        <div class="dlg-body">
+            <p class="dlg-intro" id="dlgIntro"></p>
+            <form id="dlgForm" action="https://formsubmit.co/vihigamarketplaceteam@gmail.com" method="POST">
+                <input type="hidden" name="_subject" id="dlgSubject" value="[Vihiga Times] New request">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false"> <!-- UPDATE: "true" enables captcha -->
+                <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <!-- <input type="hidden" name="_next" value="https://your-domain.co.ke/payments/thanks.html"> -->
+                <div class="dlg-grid" id="dlgFields"></div>
+                <div class="dlg-foot">
+                    <p class="dlg-disclaimer"><svg class="icon">
+                            <use href="#i-alert" />
+                        </svg><span>After paying, confirm with the <strong>transaction code from your M-Pesa
+                                message</strong> (Payment Confirmation form or WhatsApp 0769882553). A screenshot can be
+                            added as extra support — the code is what we verify.</span></p>
+                    <button type="submit" class="btn btn-primary btn-block" id="dlgSubmit">Send request</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
 
     <script>
         'use strict';
         /* ==========================================================================
-           EDIT ME — SITE CONFIGURATION
-           This is the single place to change WhatsApp details, receiving emails,
-           and how the confirmation form is routed between the two teams.
+           EDIT ME — SITE CONFIGURATION (single source for contacts + routing)
            ========================================================================== */
         const CONFIG = {
-            // UPDATE: your real WhatsApp number in international format, DIGITS ONLY
-            // (no "+", no spaces). Example: "254712345678".
-            whatsappNumber: '2547XXXXXXXX',
-
-            // UPDATE: pre-filled WhatsApp messages (keep them short and clear)
+            // Official WhatsApp / call line: 0769882553
+            whatsappNumber: '254769882553',   // UPDATE: international format, digits only
             whatsappText: 'Hello Vihiga Times, I need help with a payment.',
+            confirmText: 'Hello Vihiga Times, I have made a payment. My M-Pesa transaction code is: ',
             reportText: 'Hello Vihiga Times, I want to report a payment problem. My M-Pesa transaction code is: ',
-
-            // Official FormSubmit receiving inboxes (provided by Vihiga Times).
-            // UPDATE only if the official addresses change. Remember to activate any
-            // new address with FormSubmit (first submission sends an activation email).
             emails: {
                 marketplace: 'vihigamarketplaceteam@gmail.com',
                 advertising: 'advertisingteamvihigatimes@gmail.com'
@@ -2824,30 +3174,15 @@
             formSubmitBase: 'https://formsubmit.co/'
         };
 
-        /* Which inbox receives each service category.
-           UPDATE: change a value to 'marketplace' or 'advertising' to re-route it. */
-        const CATEGORY_ROUTES = {
-            marketplace: 'marketplace',
-            advertising: 'advertising',
-            media: 'advertising',
-            partnerships: 'advertising'
-        };
-        const CATEGORY_LABELS = {
-            marketplace: 'Marketplace',
-            advertising: 'Advertising',
-            media: 'Media & Publishing',
-            partnerships: 'Partnerships'
-        };
-        const TEAM_LABELS = {
-            marketplace: 'Marketplace team',
-            advertising: 'Advertising team'
-        };
+        /* Payment-confirmation routing per category. UPDATE to re-route. */
+        const CATEGORY_ROUTES = { marketplace: 'marketplace', advertising: 'advertising', media: 'advertising', partnerships: 'advertising' };
+        const CATEGORY_LABELS = { marketplace: 'Marketplace', advertising: 'Advertising', media: 'Media & Publishing', partnerships: 'Partnerships' };
+        const TEAM_LABELS = { marketplace: 'Marketplace team', advertising: 'Advertising team' };
 
-        /* ---------- tiny helpers ---------- */
         const $ = (s, c) => (c || document).querySelector(s);
         const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
 
-        /* ---------- toast: small bottom-left notification ---------- */
+        /* ---------- toast ---------- */
         let toastTimer;
         function toast(msg) {
             const t = $('#toast');
@@ -2858,23 +3193,15 @@
         }
 
         /* ==========================================================================
-           COPY BUTTONS
-           Each button copies the .pay-number text inside its own card, so you only
-           ever edit the number in the HTML (one place). Spaces are stripped.
+           COPY BUTTONS — copy whatever number is displayed in the same card
            ========================================================================== */
         function copyText(text) {
-            if (navigator.clipboard && window.isSecureContext) {
-                return navigator.clipboard.writeText(text);
-            }
-            // Fallback for older browsers / non-secure contexts
+            if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
             return new Promise((resolve, reject) => {
                 const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.left = '-9999px';
-                document.body.appendChild(ta);
-                ta.select();
+                ta.value = text; ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed'; ta.style.left = '-9999px';
+                document.body.appendChild(ta); ta.select();
                 try { document.execCommand('copy') ? resolve() : reject(new Error('copy failed')); }
                 catch (err) { reject(err); }
                 finally { ta.remove(); }
@@ -2884,55 +3211,35 @@
             $$('.copy-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const card = btn.closest('.pay-card');
-                    const raw = $('.pay-number', card).textContent.trim();
-                    const clean = raw.replace(/\s+/g, '');
+                    const clean = $('.pay-number', card).textContent.trim().replace(/\s+/g, '');
                     copyText(clean).then(() => {
                         const label = $('.copy-label', btn);
-                        btn.classList.add('copied');
-                        label.textContent = 'Copied';
+                        btn.classList.add('copied'); label.textContent = 'Copied';
                         setTimeout(() => { btn.classList.remove('copied'); label.textContent = 'Copy'; }, 2000);
-                        // Warn while the page still contains placeholder numbers
-                        if (/X{2,}/i.test(clean)) {
-                            toast('Placeholder copied — replace it with your real number before launch.');
-                        } else {
-                            toast((btn.dataset.copyLabel || 'Number') + ' copied: ' + clean);
-                        }
+                        toast((btn.dataset.copyLabel || 'Number') + ' copied: ' + clean);
                     }).catch(() => toast('Copy failed. Long-press the number to copy it manually.'));
                 });
             });
         }
 
         /* ==========================================================================
-           WHATSAPP LINKS — every element with data-wa gets its href built from
-           CONFIG, so the number is edited in ONE place. data-wa="report" uses the
-           "report a problem" message.
+           WHATSAPP — every [data-wa] link opens the user's WhatsApp with a message
            ========================================================================== */
         function initWhatsApp() {
-            const isPlaceholder = /X/i.test(CONFIG.whatsappNumber);
             $$('[data-wa]').forEach(a => {
-                const msg = a.dataset.wa === 'report' ? CONFIG.reportText : CONFIG.whatsappText;
+                const kind = a.dataset.wa;
+                const msg = kind === 'report' ? CONFIG.reportText : kind === 'confirm' ? CONFIG.confirmText : CONFIG.whatsappText;
                 a.href = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + encodeURIComponent(msg);
-                a.target = '_blank';
-                a.rel = 'noopener';
-                a.addEventListener('click', e => {
-                    if (isPlaceholder) {
-                        e.preventDefault();
-                        toast('UPDATE: add your real WhatsApp number in CONFIG (bottom script).');
-                    }
-                });
+                a.target = '_blank'; a.rel = 'noopener';
             });
         }
 
         /* ==========================================================================
-           MOBILE MENU — hamburger toggle; closes on link click or Escape.
+           MOBILE MENU
            ========================================================================== */
         function initMenu() {
             const btn = $('#menuBtn'), panel = $('#mobileMenu');
-            const close = () => {
-                panel.classList.remove('open');
-                btn.classList.remove('open');
-                btn.setAttribute('aria-expanded', 'false');
-            };
+            const close = () => { panel.classList.remove('open'); btn.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
             btn.addEventListener('click', () => {
                 const open = panel.classList.toggle('open');
                 btn.classList.toggle('open', open);
@@ -2943,8 +3250,7 @@
         }
 
         /* ==========================================================================
-           SCROLL-SPY — highlights the quick-nav chip of the section in view and
-           keeps that chip visible inside the horizontally scrollable bar.
+           SCROLL-SPY — highlights + auto-centres the active quick-nav chip
            ========================================================================== */
         function initScrollSpy() {
             const inner = $('#quicknavInner');
@@ -2957,7 +3263,6 @@
                 const chip = map[id];
                 if (!chip) return;
                 chip.classList.add('active');
-                // centre the active chip within the bar (without moving the page)
                 const left = chip.offsetLeft - (inner.clientWidth - chip.offsetWidth) / 2;
                 inner.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
             }
@@ -2968,7 +3273,7 @@
         }
 
         /* ==========================================================================
-           BACK TO TOP — appears after scrolling 600px.
+           BACK TO TOP
            ========================================================================== */
         function initBackToTop() {
             const btn = $('#backToTop');
@@ -2979,75 +3284,348 @@
         }
 
         /* ==========================================================================
-           CONFIRMATION FORM — the important part.
-           · Category select re-routes the FormSubmit action to the correct inbox.
-           · Service options are filtered to match the chosen category.
-           · M-Pesa code is auto-capitalised; phone accepts 07../01../+254.. formats.
-           · A descriptive email subject is built at submit time for easy triage.
+           CAROUSELS — swipe + snap + peek + fades + arrows + dots + auto-scroll.
+           Auto-scroll pauses on hover/touch/keyboard, when off-screen, when a dialog
+           is open, and permanently after manual navigation (pause button toggles).
+           At ≥900px CSS turns tracks into grids and controls hide automatically.
            ========================================================================== */
-        function initForm() {
-            const form = $('#confirmForm');
-            if (!form) return;
-            const category = $('#categorySelect');
-            const service = $('#serviceSelect');
-            const noteText = $('#routeNoteText');
-            const subject = $('#formSubject');
-            const code = $('#mpesaCode');
-            const phone = $('#payerPhone');
-            const btn = $('#submitBtn');
+        function initCarousels() {
+            const gridMQ = window.matchMedia('(min-width: 900px)');
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            $$('[data-carousel]').forEach(root => {
+                const track = $('.car-track', root);
+                const shell = $('.car-shell', root);
+                const cards = Array.from(track.children);
+                const prev = $('.car-prev', root), next = $('.car-next', root);
+                const autoBtn = $('.car-auto', root);
+                const dotsWrap = $('.car-dots', root);
+                let idx = 0, stopped = false, hover = false, visible = true, ticking = false;
 
-            const route = () => category.value ? CATEGORY_ROUTES[category.value] : null;
-
-            function refresh() {
-                const cat = category.value;
-                const team = route();
-                // Filter service options so they match the chosen category
-                $$('optgroup', service).forEach(g => {
-                    const match = !cat || g.dataset.route === cat;
-                    $$('option', g).forEach(o => { o.disabled = !match; o.hidden = !match; });
+                const dots = cards.map((_, i) => {
+                    const d = document.createElement('button');
+                    d.type = 'button'; d.className = 'car-dot';
+                    d.setAttribute('aria-label', 'Go to item ' + (i + 1));
+                    d.addEventListener('click', () => { stop(); go(i); });
+                    dotsWrap.appendChild(d);
+                    return d;
                 });
-                const sel = service.selectedOptions[0];
-                if (sel && sel.disabled) service.value = '';
-                // Re-route + explain where the confirmation will go
-                if (team) {
-                    form.action = CONFIG.formSubmitBase + CONFIG.emails[team];
-                    noteText.textContent = 'This confirmation goes to the ' + TEAM_LABELS[team] +
-                        ' (' + CONFIG.emails[team] + ').';
-                } else {
-                    noteText.textContent = 'Choose a category above — your confirmation is sent to the matching Vihiga Times team.';
+
+                function stop() {
+                    stopped = true;
+                    if (autoBtn) { autoBtn.classList.add('paused'); autoBtn.setAttribute('aria-label', 'Resume auto-scroll'); autoBtn.setAttribute('aria-pressed', 'true'); }
                 }
+                function resume() {
+                    stopped = false;
+                    if (autoBtn) { autoBtn.classList.remove('paused'); autoBtn.setAttribute('aria-label', 'Pause auto-scroll'); autoBtn.setAttribute('aria-pressed', 'false'); }
+                }
+                function go(i) {
+                    const n = cards.length;
+                    idx = ((i % n) + n) % n;
+                    track.scrollTo({ left: cards[idx].offsetLeft - cards[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+                }
+                function paint() {
+                    const max = track.scrollWidth - track.clientWidth;
+                    if (max < 1) {
+                        dots.forEach((d, i) => d.classList.toggle('active', i === 0));
+                        shell.classList.remove('can-left', 'can-right');
+                        return;
+                    }
+                    const step = cards.length > 1 ? (cards[1].offsetLeft - cards[0].offsetLeft) : track.clientWidth;
+                    idx = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / step)));
+                    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+                    shell.classList.toggle('can-left', track.scrollLeft > 4);
+                    shell.classList.toggle('can-right', track.scrollLeft < max - 4);
+                }
+                track.addEventListener('scroll', () => {
+                    if (ticking) return;
+                    ticking = true;
+                    requestAnimationFrame(() => { paint(); ticking = false; });
+                }, { passive: true });
+                prev.addEventListener('click', () => { stop(); go(idx - 1); });
+                next.addEventListener('click', () => { stop(); go(idx + 1); });
+                if (autoBtn) autoBtn.addEventListener('click', () => { stopped ? resume() : stop(); });
+                root.addEventListener('pointerenter', () => { hover = true; });
+                root.addEventListener('pointerleave', () => { hover = false; });
+                root.addEventListener('touchstart', stop, { passive: true });
+                root.addEventListener('focusin', stop);
+                if ('IntersectionObserver' in window) {
+                    new IntersectionObserver(en => { visible = en[0].isIntersecting; }, { threshold: 0.25 }).observe(root);
+                }
+                if (root.dataset.autoplay === 'true' && !reduce) {
+                    setInterval(() => {
+                        if (gridMQ.matches || stopped || hover || !visible || document.hidden) return;
+                        const d = $('#formDialog');
+                        if (d && d.open) return;
+                        go(idx + 1);
+                    }, 4200);
+                }
+                window.addEventListener('resize', paint);
+                if (gridMQ.addEventListener) gridMQ.addEventListener('change', paint); else gridMQ.addListener(paint);
+                requestAnimationFrame(paint);
+            });
+        }
+
+        /* ==========================================================================
+           TABLES — arrows + fades appear only when the table actually overflows
+           ========================================================================== */
+        function initTableScroll() {
+            $$('[data-tablescroll]').forEach(block => {
+                const wrap = $('.table-wrap', block), shell = $('.table-shell', block);
+                const prev = $('.t-prev', block), next = $('.t-next', block);
+                function check() {
+                    const max = wrap.scrollWidth - wrap.clientWidth;
+                    block.classList.toggle('scrollable', max > 2);
+                    shell.classList.toggle('can-left', wrap.scrollLeft > 4);
+                    shell.classList.toggle('can-right', max > 2 && wrap.scrollLeft < max - 4);
+                }
+                prev.addEventListener('click', () => wrap.scrollBy({ left: -wrap.clientWidth * 0.6, behavior: 'smooth' }));
+                next.addEventListener('click', () => wrap.scrollBy({ left: wrap.clientWidth * 0.6, behavior: 'smooth' }));
+                wrap.addEventListener('scroll', () => requestAnimationFrame(check), { passive: true });
+                window.addEventListener('resize', check);
+                check();
+            });
+        }
+
+        /* ==========================================================================
+           FORMS CONFIG — one entry per card. UPDATE: edit fields/subjects/routing.
+           team: 'marketplace' | 'advertising' | 'routed' (confirmation only).
+           Common fields (name, phone, optional email, message) are added for you.
+           ========================================================================== */
+        function f(name, label, type, opts) { return Object.assign({ name: name, label: label, type: type }, opts || {}); }
+        const COMMON = [
+            f('full_name', 'Full name', 'text', { req: 1, ph: 'e.g. Jane Achieng', autocomplete: 'name' }),
+            f('phone', 'Phone / WhatsApp number', 'tel', { req: 1, ph: '07XX XXX XXX', inputmode: 'tel' })
+        ];
+        const EMAIL_FIELD = f('email', 'Your email', 'email', { ph: 'you@example.com', autocomplete: 'email' });
+        const DURATIONS = ['1 week', '2 weeks', '1 month', '3 months', 'Custom'];
+
+        const FORMS = {
+            product: {
+                title: 'Marketplace product submission', team: 'marketplace',
+                subject: 'Marketplace product submission', submit: 'Submit product',
+                intro: 'Submit your product for review. After approval we confirm the listing price — pay via the official channels, then confirm with your M-Pesa code.',
+                msgLabel: 'Product description', msgReq: true,
+                fields: [
+                    f('product_name', 'Product name', 'text', { req: 1, ph: 'e.g. Samsung A15, 128GB' }),
+                    f('category', 'Category', 'select', { req: 1, options: ['Electronics', 'Fashion & Clothing', 'Home & Living', 'Food & Grocery', 'Health & Beauty', 'Farm & Garden', 'Services', 'Other'] }),
+                    f('price_kes', 'Price (KES)', 'number', { req: 1, min: 1, ph: 'e.g. 2500' })
+                ]
+            },
+            productcard: {
+                title: 'Product card booking', team: 'marketplace',
+                subject: 'Product card booking', submit: 'Send booking',
+                intro: 'Book an individual product card. Standard listing period is 30 days.',
+                fields: [
+                    f('item', 'Product / business name', 'text', { req: 1 }),
+                    f('duration', 'Listing period', 'select', { req: 1, options: ['30 days (standard)', '60 days', '90 days', 'Other'] })
+                ]
+            },
+            minishop: {
+                title: 'Mini shop application', team: 'marketplace',
+                subject: 'Mini shop application', submit: 'Send application',
+                intro: 'Apply for a mini shop listing. We review, confirm the price, then you pay and confirm.',
+                fields: [
+                    f('shop_name', 'Shop name', 'text', { req: 1 }),
+                    f('location', 'Location', 'text', { req: 1, ph: 'Town / area' }),
+                    f('products', 'What do you sell?', 'text', { req: 1 })
+                ]
+            },
+            generalshop: {
+                title: 'General shop application', team: 'marketplace',
+                subject: 'General shop application', submit: 'Send application',
+                intro: 'Apply for a full shop listing. Business verification applies.',
+                fields: [
+                    f('business_name', 'Business name', 'text', { req: 1 }),
+                    f('location', 'Location', 'text', { req: 1, ph: 'Town / area' }),
+                    f('business_type', 'Business type', 'text', { req: 1, ph: 'e.g. Retail, services, wholesale' })
+                ]
+            },
+            advertising: {
+                title: 'Advertising booking', team: 'advertising',
+                subject: 'Advertising booking', submit: 'Send booking',
+                intro: 'Book a campaign or promotion. We confirm placement, duration and price before you pay.',
+                fields: [
+                    f('business', 'Business / brand name', 'text', { req: 1 }),
+                    f('ad_type', 'Advertising type', 'select', { req: 1, options: ['Homepage banner', 'Category advertising', 'Sponsored banner', 'Business promotion', 'Special campaign'] }),
+                    f('duration', 'Campaign duration', 'select', { req: 1, options: DURATIONS })
+                ]
+            },
+            banners: {
+                title: 'Banner & ad-space inquiry', team: 'advertising',
+                subject: 'Banner / ad-space inquiry', submit: 'Send inquiry',
+                intro: 'Ask about placements, sizes and availability. We reply with a quotation.',
+                fields: [
+                    f('placement', 'Preferred placement', 'select', { req: 1, options: ['Homepage', 'Category page', 'Article page', 'Other'] }),
+                    f('size', 'Preferred size', 'text', { ph: 'e.g. 970×250 (or ask us)' }),
+                    f('duration', 'Duration', 'select', { req: 1, options: DURATIONS })
+                ]
+            },
+            sponsored: {
+                title: 'Sponsored article / interview', team: 'advertising',
+                subject: 'Sponsored content request', submit: 'Send request',
+                intro: 'Request sponsored content. All content passes editorial review and is labelled as sponsored.',
+                fields: [
+                    f('content_type', 'Content type', 'select', { req: 1, options: ['Sponsored article', 'Business feature', 'Promotional article', 'Sponsored interview', 'Event coverage'] }),
+                    f('topic', 'Topic / working title', 'text', { req: 1 })
+                ]
+            },
+            collab: {
+                title: 'Business collaboration', team: 'advertising',
+                subject: 'Business collaboration proposal', submit: 'Send proposal',
+                intro: 'Propose a partnership or sponsored project. A written agreement follows.',
+                msgLabel: 'Your proposal', msgReq: true,
+                fields: [
+                    f('organisation', 'Organisation / business', 'text', { req: 1 }),
+                    f('collab_type', 'Collaboration type', 'select', { req: 1, options: ['Business partnership', 'Promotional collaboration', 'Campaign partnership', 'Sponsored project', 'Other'] })
+                ]
+            },
+            confirmation: {
+                title: 'Payment confirmation', team: 'routed', custom: true,
+                subject: 'Payment confirmation', submit: 'Submit confirmation',
+                intro: 'Send the transaction code from your M-Pesa message. Choosing a category routes this to the right team.',
+                fields: [
+                    f('full_name', 'Full name', 'text', { req: 1, autocomplete: 'name', ph: 'e.g. Jane Achieng' }),
+                    f('phone_used', 'Phone number used for payment', 'tel', { req: 1, inputmode: 'tel', ph: '07XX XXX XXX', hint: 'The exact M-Pesa number the money was sent from.' }),
+                    f('mpesa_code', 'M-Pesa transaction code', 'text', { req: 1, id: 'dlgCode', pattern: '[A-Za-z0-9]{10}', minlen: 10, maxlen: 10, title: '10-character M-Pesa code', ph: 'e.g. QGH7W2XYZ1', hint: '10 characters from the M-Pesa SMS. Auto-capitalised.' }),
+                    f('amount_kes', 'Amount paid (KES)', 'number', { req: 1, min: 1, ph: 'e.g. 1500' }),
+                    f('service_category', 'Service category', 'select', { req: 1, id: 'dlgCategory', options: [['marketplace', 'Marketplace (products & shops)'], ['advertising', 'Advertising (banners & ad spaces)'], ['media', 'Media & publishing'], ['partnerships', 'Partnerships & collaborations']] }),
+                    f('route_note', '', 'note', { id: 'dlgRouteNote', text: 'Choose a category — we send this to the matching Vihiga Times team.' }),
+                    f('service_purchased', 'Service paid for', 'text', { req: 1, ph: 'e.g. Sponsored product, homepage banner…' }),
+                    f('booking_reference', 'Booking reference', 'text', { ph: 'e.g. VT-2026-0142' }),
+                    f('extra_info', 'Additional information', 'textarea', { full: 1, ph: 'e.g. paying for several listings, or the payment came from a different name/number.' })
+                ]
             }
+        };
 
-            category.addEventListener('change', refresh);
+        /* ---------- build one field element from config ---------- */
+        function fieldEl(fl) {
+            if (fl.type === 'note') {
+                const note = document.createElement('p');
+                note.className = 'route-note full';
+                const span = document.createElement('span');
+                span.id = fl.id; span.textContent = fl.text;
+                note.appendChild(span);
+                return note;
+            }
+            const wrap = document.createElement('div');
+            wrap.className = 'field' + (fl.full || fl.type === 'textarea' ? ' full' : '');
+            const id = fl.id || ('dlg_' + fl.name);
+            const label = document.createElement('label');
+            label.htmlFor = id;
+            label.textContent = fl.label;
+            if (!fl.req) { const em = document.createElement('em'); em.textContent = ' (optional)'; label.appendChild(em); }
+            let input;
+            if (fl.type === 'select') {
+                input = document.createElement('select');
+                const ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Choose…';
+                input.appendChild(ph);
+                fl.options.forEach(o => {
+                    const op = document.createElement('option');
+                    if (Array.isArray(o)) { op.value = o[0]; op.textContent = o[1]; }
+                    else { op.value = o; op.textContent = o; }
+                    input.appendChild(op);
+                });
+            } else if (fl.type === 'textarea') {
+                input = document.createElement('textarea'); input.rows = 3;
+                if (fl.ph) input.placeholder = fl.ph;
+            } else {
+                input = document.createElement('input'); input.type = fl.type;
+                if (fl.ph) input.placeholder = fl.ph;
+                if (fl.pattern) input.pattern = fl.pattern;
+                if (fl.title) input.title = fl.title;
+                if (fl.min != null) input.min = fl.min;
+                if (fl.minlen) input.minLength = fl.minlen;
+                if (fl.maxlen) input.maxLength = fl.maxlen;
+                if (fl.autocomplete) input.autocomplete = fl.autocomplete;
+                if (fl.inputmode) input.inputMode = fl.inputmode;
+            }
+            input.name = fl.name; input.id = id;
+            if (fl.req) input.required = true;
+            wrap.appendChild(label); wrap.appendChild(input);
+            if (fl.hint) { const h = document.createElement('span'); h.className = 'hint'; h.textContent = fl.hint; wrap.appendChild(h); }
+            return wrap;
+        }
 
-            // Input hygiene (never touches PINs/OTPs — those are never collected)
-            code.addEventListener('input', () => {
-                code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
-            });
-            phone.addEventListener('input', () => {
-                phone.value = phone.value.replace(/[^0-9+ ]/g, '');
-            });
-            phone.addEventListener('blur', () => {
-                phone.value = phone.value.replace(/\s+/g, '');
-            });
-
-            form.addEventListener('submit', () => {
-                // Native validation has already passed when this event fires.
-                const team = route() || 'marketplace';
+        /* ==========================================================================
+           DIALOG ENGINE — open the right form, route it, validate, submit
+           ========================================================================== */
+        let currentKey = null;
+        function updateDialogRoute() {
+            const sel = $('#dlgCategory'), note = $('#dlgRouteNote'), form = $('#dlgForm');
+            const team = sel && CATEGORY_ROUTES[sel.value];
+            if (team) {
                 form.action = CONFIG.formSubmitBase + CONFIG.emails[team];
-                subject.value = '[Vihiga Times Payments] ' +
-                    (CATEGORY_LABELS[category.value] || 'General') + ' — ' +
-                    (service.value || 'Service') + ' — ' + code.value;
-                // Prevent double submits; re-enable as a safety net if navigation fails
-                btn.disabled = true;
-                btn.textContent = 'Submitting…';
-                setTimeout(() => {
-                    btn.disabled = false;
-                    btn.textContent = 'Submit payment confirmation';
-                }, 8000);
+                $('#dlgTeam').textContent = 'Goes to: ' + CONFIG.emails[team];
+                if (note) note.textContent = 'This confirmation goes to the ' + TEAM_LABELS[team] + ' (' + CONFIG.emails[team] + ').';
+            } else {
+                $('#dlgTeam').textContent = 'Choose a category to route this confirmation.';
+                if (note) note.textContent = 'Choose a category — we send this to the matching Vihiga Times team.';
+            }
+        }
+        function openForm(key) {
+            const cfg = FORMS[key];
+            if (!cfg) return;
+            currentKey = key;
+            $('#dlgTitle').textContent = cfg.title;
+            $('#dlgIntro').textContent = cfg.intro;
+            $('#dlgSubject').value = '[Vihiga Times] ' + cfg.subject;
+            const grid = $('#dlgFields');
+            grid.innerHTML = '';
+            const fields = cfg.custom ? cfg.fields : COMMON.concat(cfg.fields, [
+                EMAIL_FIELD,
+                f('message', cfg.msgLabel || 'Additional information', 'textarea', { ph: 'Tell us more…', req: cfg.msgReq ? 1 : 0, full: 1 })
+            ]);
+            fields.forEach(fl => grid.appendChild(fieldEl(fl)));
+            if (cfg.team === 'routed') {
+                updateDialogRoute();
+            } else {
+                $('#dlgForm').action = CONFIG.formSubmitBase + CONFIG.emails[cfg.team];
+                $('#dlgTeam').textContent = 'Goes to: ' + CONFIG.emails[cfg.team];
+            }
+            const b = $('#dlgSubmit');
+            b.disabled = false; b.textContent = cfg.submit || 'Send request';
+            const dlg = $('#formDialog');
+            if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); }
+            else dlg.setAttribute('open', '');
+            document.documentElement.classList.add('lock');
+            const first = grid.querySelector('input,select,textarea');
+            if (first) first.focus({ preventScroll: true });
+        }
+        function initDialog() {
+            const dlg = $('#formDialog'), form = $('#dlgForm'), grid = $('#dlgFields');
+            $$('[data-form]').forEach(el => el.addEventListener('click', () => openForm(el.dataset.form)));
+            $('#dlgClose').addEventListener('click', () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
+            dlg.addEventListener('click', e => { if (e.target === dlg) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); } });
+            dlg.addEventListener('close', () => document.documentElement.classList.remove('lock'));
+            // Input hygiene: capitalise codes, clean phone characters (never PINs/OTPs)
+            grid.addEventListener('input', e => {
+                const t = e.target;
+                if (t.id === 'dlgCode') t.value = t.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+                if (t.type === 'tel') t.value = t.value.replace(/[^0-9+ ]/g, '');
             });
-
-            refresh();
+            grid.addEventListener('focusout', e => { if (e.target.type === 'tel') e.target.value = e.target.value.replace(/\s+/g, ''); });
+            grid.addEventListener('change', e => { if (e.target.id === 'dlgCategory') updateDialogRoute(); });
+            form.addEventListener('submit', () => {
+                const cfg = FORMS[currentKey];
+                if (!cfg) return;
+                let team = cfg.team;
+                if (team === 'routed') {
+                    const sel = $('#dlgCategory');
+                    team = (sel && CATEGORY_ROUTES[sel.value]) || 'marketplace';
+                }
+                form.action = CONFIG.formSubmitBase + CONFIG.emails[team];
+                let subj = '[Vihiga Times] ' + cfg.subject;
+                if (currentKey === 'confirmation') {
+                    const c = $('#dlgCode');
+                    if (c && c.value) subj += ' — ' + c.value;
+                    const cat = $('#dlgCategory');
+                    if (cat && cat.value) subj += ' (' + (CATEGORY_LABELS[cat.value] || cat.value) + ')';
+                }
+                $('#dlgSubject').value = subj;
+                const b = $('#dlgSubmit');
+                b.disabled = true; b.textContent = 'Sending…';
+                setTimeout(() => { b.disabled = false; b.textContent = (FORMS[currentKey] && FORMS[currentKey].submit) || 'Send request'; }, 8000);
+            });
         }
 
         /* ---------- run everything ---------- */
@@ -3056,15 +3634,10 @@
         initMenu();
         initScrollSpy();
         initBackToTop();
-        initForm();
-        $('#year').textContent = new Date().getFullYear(); // auto copyright year
-
-        /* OPTIONAL: make the FAQ behave like a strict accordion (only one answer
-           open at a time). Uncomment the block below to enable it.
-        $$('.faq-item').forEach(d => d.addEventListener('toggle', () => {
-          if (d.open) $$('.faq-item[open]').forEach(o => { if (o !== d) o.open = false; });
-        }));
-        */
+        initCarousels();
+        initTableScroll();
+        initDialog();
+        $('#year').textContent = new Date().getFullYear();
     </script>
 </body>
 
